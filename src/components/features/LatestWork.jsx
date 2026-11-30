@@ -398,66 +398,83 @@ function tabFromCategory(category) {
 // ── "Browse. By category." header for the Work page: big headline + pillar tabs ──
 const BROWSE_EASE = [0.16, 1, 0.3, 1];
 
-const BrowseHeader = ({ value, onChange, isLightMode }) => (
-  <div className="mb-8 md:mb-14">
-    <motion.h2
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.6 }}
-      transition={{ duration: 0.8, ease: BROWSE_EASE }}
-      style={{ fontFamily: "var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" }}
-      className="text-[40px] sm:text-6xl md:text-7xl lg:text-[88px] font-semibold tracking-[-0.045em] leading-[1] mb-7 md:mb-10"
-    >
-      <span className={isLightMode ? 'text-zinc-900' : 'text-white'}>
-        Browse<span className="text-[#4169E1]">.</span> By category.
-      </span>
-    </motion.h2>
+const BrowseHeader = ({ value, onChange, isLightMode, subtitle = '', isHero = false }) => {
+  const HeadingTag = isHero ? motion.h1 : motion.h2;
+  const headingAnim = isHero
+    ? { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 } }
+    : { initial: { opacity: 0, y: 28 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.6 } };
 
-    <div
-      role="tablist"
-      aria-label="Filter projects by category"
-      className="flex gap-2 sm:gap-3 overflow-x-auto md:flex-wrap pt-2 pb-6 -mt-2 -mb-5 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-    >
-      {PILLAR_TABS.map((t, i) => {
-        const active = t.key === value;
-        return (
-          <motion.button
-            key={t.key}
-            type="button"
-            role="tab"
-            aria-selected={active}
-            onClick={() => onChange(t.key)}
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: BROWSE_EASE, delay: 0.15 + i * 0.07 }}
-            style={{ color: active ? '#ffffff' : undefined }}
-            className={`relative shrink-0 inline-flex items-center justify-center h-10 sm:h-11 md:h-12 px-5 sm:px-6 md:px-7 rounded-full text-xs sm:text-sm md:text-[15px] font-medium whitespace-nowrap cursor-pointer transition-all duration-300 ${active
-              ? '!text-white text-white font-semibold'
-              : isLightMode
-                ? 'bg-zinc-100 border border-zinc-200 text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/80'
-                : 'bg-[#121214] border border-white/10 text-zinc-300 hover:text-white hover:bg-white/10 hover:border-white/20'
-              }`}
-          >
-            {active && (
-              <motion.span
-                layoutId="browse-active-pill"
-                transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                className="absolute inset-0 rounded-full bg-[#3558D4] shadow-none"
-              />
-            )}
-            <span
+  return (
+    <div className={`mb-8 md:mb-10 ${isHero ? 'text-center flex flex-col items-center' : ''}`}>
+      <HeadingTag
+        {...headingAnim}
+        transition={{ duration: 0.7, ease: BROWSE_EASE }}
+        style={{ fontFamily: "var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" }}
+        className={`text-[40px] sm:text-6xl md:text-7xl lg:text-[84px] font-semibold tracking-[-0.045em] leading-[1.02] ${subtitle ? 'mb-4 sm:mb-5' : 'mb-7 md:mb-10'}`}
+      >
+        <span className={isLightMode ? 'text-zinc-900' : 'text-white'}>
+          Browse<span className="text-[#4169E1]">.</span> By category.
+        </span>
+      </HeadingTag>
+
+      {subtitle && (
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: BROWSE_EASE, delay: 0.08 }}
+          className={`text-sm sm:text-base md:text-lg max-w-2xl leading-[1.7] font-normal mb-6 md:mb-8 ${isHero ? 'mx-auto text-center' : ''} ${isLightMode ? 'text-zinc-600' : 'text-zinc-400'}`}
+        >
+          {subtitle}
+        </motion.p>
+      )}
+
+      <div
+        role="tablist"
+        aria-label="Filter projects by category"
+        className={`flex gap-2 sm:gap-3 overflow-x-auto md:flex-wrap pt-2 pb-6 -mt-2 -mb-5 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${isHero ? 'w-full justify-start sm:justify-center' : ''}`}
+      >
+        {PILLAR_TABS.map((t, i) => {
+          const active = t.key === value;
+          return (
+            <motion.button
+              key={t.key}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => onChange(t.key)}
+              initial={{ opacity: 0, y: 14 }}
+              animate={isHero ? { opacity: 1, y: 0 } : undefined}
+              whileInView={isHero ? undefined : { opacity: 1, y: 0 }}
+              viewport={isHero ? undefined : { once: true }}
+              transition={{ duration: 0.5, ease: BROWSE_EASE, delay: 0.12 + i * 0.06 }}
               style={{ color: active ? '#ffffff' : undefined }}
-              className={`relative z-10 transition-colors duration-200 ${active ? '!text-white text-white font-semibold' : ''}`}
+              className={`relative shrink-0 inline-flex items-center justify-center h-10 sm:h-11 md:h-12 px-5 sm:px-6 md:px-7 rounded-full text-xs sm:text-sm md:text-[15px] font-medium whitespace-nowrap cursor-pointer transition-all duration-300 ${active
+                ? '!text-white text-white font-semibold'
+                : isLightMode
+                  ? 'bg-zinc-100 border border-zinc-200 text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/80'
+                  : 'bg-[#121214] border border-white/10 text-zinc-300 hover:text-white hover:bg-white/10 hover:border-white/20'
+                }`}
             >
-              {t.label}
-            </span>
-          </motion.button>
-        );
-      })}
+              {active && (
+                <motion.span
+                  layoutId="browse-active-pill"
+                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                  className="absolute inset-0 rounded-full bg-[#3558D4] shadow-none"
+                />
+              )}
+              <span
+                style={{ color: active ? '#ffffff' : undefined }}
+                className={`relative z-10 transition-colors duration-200 ${active ? '!text-white text-white font-semibold' : ''}`}
+              >
+                {t.label}
+              </span>
+            </motion.button>
+          );
+        })}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 /**
  * portfolioPreview: show at most 6 cards per tab and a "View Portfolio" link instead of
@@ -467,7 +484,7 @@ const BrowseHeader = ({ value, onChange, isLightMode }) => (
  * showcase: Work page opener — "Latest Work" heading and the first 6 projects only
  * (no filter, no button); the browse section follows it.
  */
-const LatestWorkContent = ({ isLight = undefined, initialProjects = null, portfolioPreview = false, browseLayout = false, showcase = false, paths = null }) => {
+const LatestWorkContent = ({ isLight = undefined, initialProjects = null, portfolioPreview = false, browseLayout = false, browseHero = false, browseSubtitle = '', showcase = false, paths = null }) => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const themeContext = useTheme();
@@ -542,9 +559,10 @@ const LatestWorkContent = ({ isLight = undefined, initialProjects = null, portfo
 
   return (
     <section
-      id={showcase ? 'work-showcase' : 'latest-work'}
+      id={browseHero ? 'hero' : showcase ? 'work-showcase' : 'latest-work'}
+      data-nav={browseHero ? (isLightMode ? 'light' : 'dark') : undefined}
       className={`relative transition-colors duration-300 ${isLightMode ? 'bg-white text-zinc-900' : 'bg-black text-white'
-        } pt-6 sm:pt-8 md:pt-10 lg:pt-12 pb-3 sm:pb-6 md:pb-16`}
+        } ${browseHero ? 'pt-28 sm:pt-36 md:pt-40 pb-12 sm:pb-16 md:pb-20' : 'pt-6 sm:pt-8 md:pt-10 lg:pt-12 pb-3 sm:pb-6 md:pb-16'}`}
     >
       {/* Light mode: fade into the black section that follows (not under the showcase,
           which is followed by the white browse section). */}
@@ -552,13 +570,19 @@ const LatestWorkContent = ({ isLight = undefined, initialProjects = null, portfo
         <div className="absolute bottom-0 left-0 w-full h-24 md:h-32 bg-gradient-to-b from-transparent to-black pointer-events-none"></div>
       )}
 
-      <div className="home-container pt-1 md:pt-4">
+      <div className={`home-container ${browseHero ? '' : 'pt-1 md:pt-4'}`}>
         {showcase ? (
           <h2 className="text-2xl md:text-4xl lg:text-[44px] font-semibold tracking-[-0.02em] leading-[1.1] mb-6 md:mb-10">
             Latest Work
           </h2>
         ) : browseLayout ? (
-          <BrowseHeader value={activeTab} onChange={handleTabChange} isLightMode={isLightMode} />
+          <BrowseHeader
+            value={activeTab}
+            onChange={handleTabChange}
+            isLightMode={isLightMode}
+            subtitle={browseSubtitle}
+            isHero={browseHero}
+          />
         ) : (
           <div className="flex items-center justify-between gap-4 mb-6 md:mb-10">
             <h2 className="text-2xl md:text-4xl lg:text-[44px] font-semibold tracking-[-0.02em] leading-[1.1]">
@@ -629,16 +653,22 @@ const LatestWorkContent = ({ isLight = undefined, initialProjects = null, portfo
   );
 };
 
-const LatestWorkFallback = ({ isLight = false }) => (
+const LatestWorkFallback = ({ isLight = false, browseHero = false }) => (
   <section
-    id="latest-work"
-    className={`relative transition-colors duration-300 ${isLight ? 'bg-white pt-8 md:pt-16 pb-10 md:pb-16' : 'bg-black pt-8 md:pt-12 pb-10'
-      }`}
+    id={browseHero ? 'hero' : 'latest-work'}
+    className={`relative transition-colors duration-300 ${isLight ? 'bg-white' : 'bg-black'} ${browseHero ? 'pt-28 sm:pt-36 md:pt-40 pb-12 md:pb-20' : 'pt-8 md:pt-12 pb-10 md:pb-16'}`}
   >
     <div className="home-container">
-      <h2 className="text-2xl md:text-4xl lg:text-[44px] font-semibold tracking-[-0.02em] leading-[1.1]">
-        Latest Work
-      </h2>
+      {browseHero ? (
+        <div className="mb-8 md:mb-10 space-y-4">
+          <div className={`h-12 sm:h-16 md:h-20 w-80 max-w-full rounded-xl animate-pulse ${isLight ? 'bg-zinc-200' : 'bg-zinc-800/80'}`} />
+          <div className={`h-5 w-96 max-w-full rounded animate-pulse ${isLight ? 'bg-zinc-200/80' : 'bg-zinc-800/50'}`} />
+        </div>
+      ) : (
+        <h2 className="text-2xl md:text-4xl lg:text-[44px] font-semibold tracking-[-0.02em] leading-[1.1]">
+          Latest Work
+        </h2>
+      )}
       <div className="mt-8 w-full grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 2xl:gap-10">
         {[0, 1].map((i) => (
           <div
@@ -664,7 +694,7 @@ const LatestWorkFallback = ({ isLight = false }) => (
 
 const LatestWork = (props) => {
   return (
-    <Suspense fallback={<LatestWorkFallback isLight={props.isLight} />}>
+    <Suspense fallback={<LatestWorkFallback isLight={props.isLight} browseHero={props.browseHero} />}>
       <LatestWorkContent {...props} />
     </Suspense>
   );

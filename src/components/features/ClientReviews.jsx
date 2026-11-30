@@ -46,18 +46,37 @@ const getYouTubeId = (url) => {
   return m ? m[1] : null;
 };
 
+// Reviews uploaded as YouTube Shorts whose actual footage is landscape (letterboxed inside 9:16).
+const WIDE_REVIEW_IDS = new Set(['aXMLo86Amuk']);
+
+const getFormatOverride = (url) => {
+  if (!url || typeof url !== 'string') return null;
+  if (/#wide\b/i.test(url)) return 'wide';
+  if (/#reel\b/i.test(url)) return 'tall';
+  const ytId = getYouTubeId(url);
+  if (ytId && WIDE_REVIEW_IDS.has(ytId)) return 'wide';
+  return null;
+};
+
+const stripFormatHash = (url) =>
+  typeof url === 'string' ? url.replace(/#(?:wide|reel)\b/gi, '').trim() : url;
+
 // ── Per-review card shape ─────────────────────────────────────────────
 // Reviews are a mix of reels (9:16) and HD videos (16:9). 'tall' = reel card,
 // 'wide' = HD card. guessAspect() is a sync first guess so the layout is right on
 // first paint; detectAspect() then confirms it from the real video size.
 const guessAspect = (url) => {
   if (!url) return 'tall';
+  const forced = getFormatOverride(url);
+  if (forced) return forced;
   if (/youtube\.com\/shorts\//i.test(url)) return 'tall';
   if (getYouTubeId(url)) return 'wide';
   return 'tall'; // uploaded files are confirmed from their metadata below
 };
 
 const detectAspect = async (url) => {
+  const forced = getFormatOverride(url);
+  if (forced) return forced;
   const guess = guessAspect(url);
   if (!url) return guess;
   const ytId = getYouTubeId(url);
@@ -81,7 +100,7 @@ const detectAspect = async (url) => {
     v.onloadedmetadata = () => done(v.videoWidth && v.videoHeight && v.videoWidth > v.videoHeight ? 'wide' : 'tall');
     v.onerror = () => done(guess);
     setTimeout(() => done(guess), 6000);
-    v.src = url;
+    v.src = stripFormatHash(url);
   });
 };
 
@@ -119,6 +138,10 @@ const StageSlide = ({ review, isActive, isMuted, onToggleMute, wide = false }) =
     return () => clearTimeout(t);
   }, [isActive, wide]);
   const ytId = getYouTubeId(review.video);
+  // Shorts whose footage is landscape have baked-in black bars top & bottom; when
+  // displayed inside a 16:9 HD card we zoom vertically to crop those black bars out.
+  const isLetterboxedShort =
+    expanded && Boolean(ytId) && (/youtube\.com\/shorts\//i.test(review.video) || WIDE_REVIEW_IDS.has(ytId));
   // mqdefault is a true 16:9 frame (no baked-in black bars) for HD videos.
   const poster = ytId ? `https://i.ytimg.com/vi/${ytId}/${wide ? 'mqdefault' : 'hqdefault'}.jpg` : null;
 
@@ -159,11 +182,14 @@ const StageSlide = ({ review, isActive, isMuted, onToggleMute, wide = false }) =
         <img src={poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
       )}
 
-      {/* 9:16 short fills the 9:16 card exactly */}
+      {/* Active player: fills 9:16 or 16:9 HD card (cropping baked-in top/bottom bars on letterboxed Shorts) */}
       {isActive && ready && review.video && (
-        <div className="absolute inset-0 w-full h-full">
+        <div
+          className={isLetterboxedShort ? 'absolute inset-x-0 w-full' : 'absolute inset-0 w-full h-full'}
+          style={isLetterboxedShort ? { top: '50%', height: '208%', transform: 'translateY(-51%)' } : undefined}
+        >
           <MediaFacade
-            videoUrl={review.video}
+            videoUrl={stripFormatHash(review.video)}
             title={`${review.clientName} review`}
             isActive={true}
             autoPlay={true}
@@ -255,6 +281,7 @@ html.light .voices-arrow:hover{background:#4169E1;color:#fff;border-color:#4169E
 @media (max-width:767px){.voice-card{clip-path:inset(0 round 18px);-webkit-clip-path:inset(0 round 18px)}}
 html.light .voices-card-shadow{box-shadow:0 10px 30px -4px rgba(0,0,0,.08),0 4px 12px -2px rgba(0,0,0,.04) !important}
 html.light .voice-card{background:transparent !important}
+html.light .voice-card-wide{background:#000 !important}
 @media (max-width:767px){
   .voices-slide[data-on="0"]{opacity:0 !important;visibility:hidden !important;pointer-events:none !important}
   .voices-fade{display:none !important}

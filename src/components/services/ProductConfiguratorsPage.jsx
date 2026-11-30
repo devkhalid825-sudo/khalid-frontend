@@ -733,9 +733,10 @@ const ProductConfiguratorsPage = () => {
       {/* 2. RECENT CONFIGURATOR BUILDS (MAIN SHOWCASE GALLERY)    */}
       {/* ======================================================== */}
       <section
-        className="w-full px-4 sm:px-6 md:px-8 py-16 sm:py-24 border-b border-white/10 bg-black"
+        className="w-full py-16 sm:py-24 border-b border-white/10 bg-black"
         id="configurator-gallery"
       >
+        <div className="home-container">
         <div className="mb-8 sm:mb-10 text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase font-mono bg-[#3558D4]/10 border border-[#4169E1]/25 text-[#4169E1] mb-3">
             <span>Proven Track Record</span>
@@ -749,7 +750,7 @@ const ProductConfiguratorsPage = () => {
         </div>
 
         {/* Interactive Category Filter Tabs */}
-        <div className="w-full max-w-5xl mx-auto flex justify-center px-3 mt-7 sm:mt-9">
+        <div className="w-full max-w-5xl mx-auto flex justify-center mt-7 sm:mt-9">
           <div className="max-w-full overflow-x-auto no-scrollbar flex flex-nowrap items-center gap-1 sm:gap-1.5 p-1.5 sm:p-2 rounded-full bg-[#0E0E10] border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-xl">
             {CONFIGURATOR_TABS.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -773,11 +774,11 @@ const ProductConfiguratorsPage = () => {
           </div>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-6 md:gap-8 mt-10 sm:mt-12">
+        <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 2xl:gap-10 mt-10 sm:mt-12">
           {visibleBuilds.map((item, idx) => (
             <div
               key={idx}
-              className="w-full md:w-[calc(50%-1rem)] lg:w-[calc((100%-4rem)/3)] group relative rounded-2xl overflow-hidden border transition-all duration-500 hover:shadow-[0_12px_40px_rgba(65,105,225,0.18)] flex flex-col justify-between bg-[#0E0E10] border-white/10 hover:border-[#4169E1]/60"
+              className="group relative flex flex-col w-full h-full border rounded-xl md:rounded-2xl overflow-hidden transition-all duration-300 cursor-pointer shadow-md hover:shadow-2xl bg-[#0E0E10] border-zinc-800/90 hover:border-zinc-700 hover:shadow-black/60"
             >
               {/* Whole card opens the project; the action buttons sit above this link. */}
               {item.projectPath && (
@@ -789,44 +790,45 @@ const ProductConfiguratorsPage = () => {
                 />
               )}
 
-              {/* Image Preview Container (16:9 HD Size) */}
-              <div className="relative aspect-video overflow-hidden bg-black/40">
+              {/* 16:9 HD Media Container */}
+              <div className="relative w-full aspect-[16/9] overflow-hidden bg-zinc-900 shrink-0">
                 <img
                   src={item.image}
                   alt={item.title}
                   width="1280"
                   height="720"
-                  loading={idx < 3 ? "eager" : "lazy"}
+                  loading={idx < 2 ? "eager" : "lazy"}
                   decoding="async"
                   fetchPriority={idx === 0 ? "high" : "auto"}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 will-change-transform"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] will-change-transform"
                 />
               </div>
 
-              {/* Card Body */}
-              <div className="p-5 sm:p-6 flex flex-col justify-between flex-grow">
-                <div>
-                  <h3 className="text-xl sm:text-2xl font-medium group-hover:text-[#4169E1] transition-colors duration-300 text-white">
+              {/* Content Details */}
+              <div className="flex flex-col flex-1 p-5 md:p-6 2xl:p-8 justify-between gap-4">
+                <div className="space-y-2">
+                  <h3 className="text-lg md:text-xl 2xl:text-2xl font-bold tracking-[-0.02em] leading-snug text-white group-hover:text-[#4169E1] transition-colors duration-200">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed font-light text-zinc-400">
+                  <p className="text-xs md:text-sm 2xl:text-base line-clamp-2 font-serif leading-[1.75] text-zinc-400">
                     {item.desc}
                   </p>
                 </div>
 
-                {/* Card Action Section & Buttons */}
-                <div className="mt-6 pt-4 border-t border-white/10 flex flex-col gap-3.5">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-[#4169E1] font-semibold">{item.tech}</span>
-                  </div>
+                {/* Bottom Row: Category on Left, Pill Actions on Right */}
+                <div className="relative z-[2] flex items-center justify-between gap-3 pt-3 mt-auto border-t border-zinc-800/80 flex-wrap sm:flex-nowrap">
+                  <span className="text-[11px] md:text-xs 2xl:text-sm font-semibold uppercase tracking-wider text-zinc-500 truncate max-w-[42%]">
+                    {item.category || item.tech}
+                  </span>
 
-                  <div className="relative z-[2] flex items-center gap-2.5">
+                  <div className="flex items-center gap-2 ml-auto shrink-0 flex-wrap justify-end">
                     {item.liveLink && (
                       <a
                         href={item.liveLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 min-w-[120px] flex items-center justify-center gap-1.5 py-2.5 px-3.5 rounded-xl text-xs font-semibold bg-[#3558D4] hover:bg-[#2A48B8] text-white shadow-md hover:shadow-lg hover:shadow-[#4169E1]/30 hover:scale-[1.02] transition-all duration-300 cursor-pointer text-center"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs 2xl:text-sm font-semibold uppercase tracking-wider bg-[#2563EB] hover:bg-[#1D4ED8] !text-white border border-[#2563EB] transition-all duration-300 shrink-0"
                       >
                         <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -839,13 +841,12 @@ const ProductConfiguratorsPage = () => {
                       <Link
                         href={item.projectPath}
                         onClick={(e) => e.stopPropagation()}
-                        className="flex-1 min-w-[120px] flex items-center justify-center gap-1.5 py-2.5 px-3.5 rounded-xl text-xs font-semibold border transition-all duration-300 hover:scale-[1.02] cursor-pointer text-center bg-white/5 hover:bg-white/10 border-white/15 hover:border-white/30 text-white"
+                        className="latest-work-cta inline-flex items-center gap-2 px-3.5 sm:px-4 2xl:px-5 py-1.5 sm:py-2 2xl:py-2.5 rounded-full text-xs 2xl:text-sm font-semibold uppercase tracking-wider transition-all duration-300 shrink-0 bg-zinc-900 text-zinc-200 border border-zinc-700/80 hover:bg-[#2563EB] hover:!text-white hover:border-[#2563EB]"
                       >
-                        <svg className="w-3.5 h-3.5 text-[#4169E1] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        <span>View Case Study</span>
+                        <svg className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                         </svg>
-                        <span>View Project</span>
                       </Link>
                     )}
                   </div>
@@ -868,6 +869,7 @@ const ProductConfiguratorsPage = () => {
             </button>
           </div>
         )}
+        </div>
 
         {/* 2 CTAs Directly Below Portfolio Gallery */}
         <div className="mt-14 sm:mt-16 flex flex-row flex-wrap items-center justify-center gap-3.5 sm:gap-4 w-full">

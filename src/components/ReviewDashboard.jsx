@@ -254,6 +254,38 @@ const ReviewDashboard = () => {
                     </span>
                   )}
                 </div>
+                {form.video && (
+                  <div className="mt-3">
+                    <label className="block text-[#0D0D0D]/60 text-[8px] uppercase tracking-widest mb-1.5 font-bold">Card Format</label>
+                    <div className="flex flex-wrap gap-2">
+                      {[
+                        { id: 'auto', label: 'Auto' },
+                        { id: 'wide', label: 'HD Wide (16:9)' },
+                        { id: 'reel', label: 'Reel (9:16)' },
+                      ].map((opt) => {
+                        const currentFmt = /#wide\b/i.test(form.video) ? 'wide' : /#reel\b/i.test(form.video) ? 'reel' : 'auto';
+                        const active = currentFmt === opt.id;
+                        return (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => {
+                              const clean = form.video.replace(/#(?:wide|reel)\b/gi, '').trim();
+                              const next = opt.id === 'auto' ? clean : `${clean}#${opt.id}`;
+                              setForm((prev) => ({ ...prev, video: next }));
+                            }}
+                            className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider border transition-all ${active
+                              ? 'bg-[#3558D4] text-white border-[#3558D4]'
+                              : 'bg-[#0D0D0D]/5 text-[#0D0D0D]/60 border-[#0D0D0D]/15 hover:border-[#4169E1]'
+                              }`}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
               </div>
               <div>
                 <label className="block text-[#0D0D0D]/60 text-[8px] uppercase tracking-widest mb-2 font-bold">Client Logo</label>
