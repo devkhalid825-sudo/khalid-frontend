@@ -403,6 +403,26 @@ const BrowseHeader = ({ value, onChange, isLightMode, subtitle = '', isHero = fa
   const headingAnim = isHero
     ? { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 } }
     : { initial: { opacity: 0, y: 28 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.6 } };
+  const tabsRef = useRef(null);
+  const [fade, setFade] = useState({ left: false, right: true });
+
+  const updateFade = () => {
+    const el = tabsRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    const nextLeft = el.scrollLeft > 4;
+    const nextRight = maxScroll > 4 && el.scrollLeft < maxScroll - 4;
+    setFade((prev) => (prev.left === nextLeft && prev.right === nextRight ? prev : { left: nextLeft, right: nextRight }));
+  };
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(updateFade);
+    window.addEventListener('resize', updateFade, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', updateFade);
+    };
+  }, []);
 
   return (
     <div className={`mb-8 md:mb-10 ${isHero ? 'text-center flex flex-col items-center' : ''}`}>
@@ -428,49 +448,61 @@ const BrowseHeader = ({ value, onChange, isLightMode, subtitle = '', isHero = fa
         </motion.p>
       )}
 
-      <div
-        role="tablist"
-        aria-label="Filter projects by category"
-        className={`flex gap-2 sm:gap-3 overflow-x-auto md:flex-wrap pt-2 pb-6 -mt-2 -mb-5 -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${isHero ? 'w-full justify-start sm:justify-center' : ''}`}
-      >
-        {PILLAR_TABS.map((t, i) => {
-          const active = t.key === value;
-          return (
-            <motion.button
-              key={t.key}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => onChange(t.key)}
-              initial={{ opacity: 0, y: 14 }}
-              animate={isHero ? { opacity: 1, y: 0 } : undefined}
-              whileInView={isHero ? undefined : { opacity: 1, y: 0 }}
-              viewport={isHero ? undefined : { once: true }}
-              transition={{ duration: 0.5, ease: BROWSE_EASE, delay: 0.12 + i * 0.06 }}
-              style={{ color: active ? '#ffffff' : undefined }}
-              className={`relative shrink-0 inline-flex items-center justify-center h-10 sm:h-11 md:h-12 px-5 sm:px-6 md:px-7 rounded-full text-xs sm:text-sm md:text-[15px] font-medium whitespace-nowrap cursor-pointer transition-all duration-300 ${active
-                ? '!text-white text-white font-semibold'
-                : isLightMode
-                  ? 'bg-zinc-100 border border-zinc-200 text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/80'
-                  : 'bg-[#121214] border border-white/10 text-zinc-300 hover:text-white hover:bg-white/10 hover:border-white/20'
-                }`}
-            >
-              {active && (
-                <motion.span
-                  layoutId="browse-active-pill"
-                  transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                  className="absolute inset-0 rounded-full bg-[#3558D4] shadow-none"
-                />
-              )}
-              <span
+      <div className="relative w-full">
+        <div
+          ref={tabsRef}
+          onScroll={updateFade}
+          role="tablist"
+          aria-label="Filter projects by category"
+          style={
+            fade.left || fade.right
+              ? {
+                  WebkitMaskImage: `linear-gradient(to right, ${fade.left ? 'transparent 0%, black 36px' : 'black 0%'}, ${fade.right ? 'black calc(100% - 44px), transparent 100%' : 'black 100%'})`,
+                  maskImage: `linear-gradient(to right, ${fade.left ? 'transparent 0%, black 36px' : 'black 0%'}, ${fade.right ? 'black calc(100% - 44px), transparent 100%' : 'black 100%'})`,
+                }
+              : undefined
+          }
+          className={`flex gap-2 sm:gap-3 overflow-x-auto md:flex-wrap pt-2 pb-6 -mt-2 -mb-5 pr-8 md:pr-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${isHero ? 'w-full justify-start md:justify-center' : ''}`}
+        >
+          {PILLAR_TABS.map((t, i) => {
+            const active = t.key === value;
+            return (
+              <motion.button
+                key={t.key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => onChange(t.key)}
+                initial={{ opacity: 0, y: 14 }}
+                animate={isHero ? { opacity: 1, y: 0 } : undefined}
+                whileInView={isHero ? undefined : { opacity: 1, y: 0 }}
+                viewport={isHero ? undefined : { once: true }}
+                transition={{ duration: 0.5, ease: BROWSE_EASE, delay: 0.12 + i * 0.06 }}
                 style={{ color: active ? '#ffffff' : undefined }}
-                className={`relative z-10 transition-colors duration-200 ${active ? '!text-white text-white font-semibold' : ''}`}
+                className={`relative shrink-0 inline-flex items-center justify-center h-10 sm:h-11 md:h-12 px-5 sm:px-6 md:px-7 rounded-full text-xs sm:text-sm md:text-[15px] font-medium whitespace-nowrap cursor-pointer transition-all duration-300 ${active
+                  ? '!text-white text-white font-semibold'
+                  : isLightMode
+                    ? 'bg-zinc-100 border border-zinc-200 text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200/80'
+                    : 'bg-[#121214] border border-white/10 text-zinc-300 hover:text-white hover:bg-white/10 hover:border-white/20'
+                  }`}
               >
-                {t.label}
-              </span>
-            </motion.button>
-          );
-        })}
+                {active && (
+                  <motion.span
+                    layoutId="browse-active-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute inset-0 rounded-full bg-[#3558D4] shadow-none"
+                  />
+                )}
+                <span
+                  style={{ color: active ? '#ffffff' : undefined }}
+                  className={`relative z-10 transition-colors duration-200 ${active ? '!text-white text-white font-semibold' : ''}`}
+                >
+                  {t.label}
+                </span>
+              </motion.button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

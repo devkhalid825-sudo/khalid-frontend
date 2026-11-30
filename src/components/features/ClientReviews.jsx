@@ -108,14 +108,14 @@ const reviewKey = (r) => String(r.id ?? r.video);
 
 const SoundIcon = ({ muted }) =>
   muted ? (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-      <line x1="23" y1="9" x2="17" y2="15" />
-      <line x1="17" y1="9" x2="23" y2="15" />
+    <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 md:w-5 md:h-5">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#ffffff" />
+      <line x1="22" y1="9" x2="16" y2="15" />
+      <line x1="16" y1="9" x2="22" y2="15" />
     </svg>
   ) : (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+    <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 md:w-5 md:h-5">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#ffffff" />
       <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" />
     </svg>
   );
@@ -203,24 +203,38 @@ const StageSlide = ({ review, isActive, isMuted, onToggleMute, wide = false }) =
         </div>
       )}
 
+      {/* Clean poster cover while paused: hides YouTube's cluttered pause icons (title, prev/next, link, logo) */}
+      {isActive && paused && poster && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={poster}
+          alt=""
+          className="absolute inset-0 z-[8] w-full h-full object-cover"
+        />
+      )}
+
       {isActive && review.video && (
         <>
           <button
             type="button"
             onClick={togglePlay}
-            className="absolute inset-0 z-10 cursor-pointer flex items-center justify-center"
+            className={`absolute inset-0 z-10 cursor-pointer flex items-center justify-center focus:outline-none ${paused ? 'bg-black/30' : ''}`}
             aria-label={paused ? 'Play video' : 'Pause video'}
           >
             {paused && (
-              <span className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-black/55 backdrop-blur-md border border-white/20 flex items-center justify-center">
-                <svg className="w-7 h-7 md:w-8 md:h-8 fill-white ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              <span
+                style={{ backgroundColor: 'rgba(255,255,255,0.92)' }}
+                className="w-14 h-14 md:w-18 md:h-18 rounded-full shadow-xl flex items-center justify-center transition-transform hover:scale-105"
+              >
+                <svg className="w-6 h-6 md:w-7 md:h-7 ml-0.5" fill="#111111" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
               </span>
             )}
           </button>
           <button
             type="button"
             onClick={(e) => { e.stopPropagation(); onToggleMute(); }}
-            className="absolute bottom-4 right-4 md:bottom-5 md:right-5 z-20 w-11 h-11 md:w-12 md:h-12 rounded-full bg-black/55 backdrop-blur-md border border-white/15 flex items-center justify-center text-white hover:bg-black/80 transition-colors"
+            data-on={isMuted ? '0' : '1'}
+            className="voices-mute-btn absolute bottom-3 left-3 md:bottom-4 md:left-4 z-20 w-9 h-9 md:w-10 md:h-10 rounded-full backdrop-blur-md flex items-center justify-center cursor-pointer"
             aria-label={isMuted ? 'Unmute video' : 'Mute video'}
           >
             <SoundIcon muted={isMuted} />
@@ -259,7 +273,7 @@ html.light .voices-thumb{border-color:rgba(11,13,20,.4)}
 .voices-thumb[data-on="0"]{border-color:transparent;filter:blur(2px) brightness(.9)}
 .voices-thumb[data-on="0"]:hover{filter:blur(0.5px) brightness(1)}
 .voices-stage{--w:230px;--step:240px;--wl:min(calc(100vw - 32px),400px);--aw:var(--w);position:relative;width:100%;height:var(--sh,calc(var(--w)*16/9 + 80px))}
-@media (min-width:768px){.voices-stage{--w:310px;--step:335px;--wl:min(calc(var(--w)*16/9*16/9),calc(100vw - 96px))}}
+@media (min-width:768px){.voices-stage{--w:310px;--step:335px;--wl:min(calc(var(--w)*16/9*16/9),calc(100vw - 148px))}}
 .voices-slide{position:absolute;left:50%;top:0;width:var(--sw,var(--w));margin-left:calc(var(--sw,var(--w))/-2);display:flex;flex-direction:column;align-items:center;transform-origin:center center;transform:translateX(var(--x,0px)) scale(calc(1 - var(--abs)*.13));transition:transform .6s cubic-bezier(.22,1,.36,1),width .6s cubic-bezier(.22,1,.36,1),margin-left .6s cubic-bezier(.22,1,.36,1),filter .6s ease,opacity .6s ease;z-index:calc(10 - var(--abs))}
 .voices-slide[data-on="0"]{filter:blur(9px) brightness(.7);opacity:calc(1 - var(--abs)*.5);cursor:pointer}
 .voices-slide[data-hide="1"]{opacity:0;pointer-events:none;transition:opacity .35s ease}
@@ -268,10 +282,25 @@ html.light .voices-thumb{border-color:rgba(11,13,20,.4)}
 .voices-fade{position:absolute;top:-10px;bottom:-10px;width:calc(50% - var(--aw)/2 - 8px);z-index:20;pointer-events:none;opacity:.5}
 .voices-fade-l{left:0;background:linear-gradient(to right,var(--v-bg) 0%,var(--v-bg) 62%,transparent 100%)}
 .voices-fade-r{right:0;background:linear-gradient(to left,var(--v-bg) 0%,var(--v-bg) 62%,transparent 100%)}
-.voices-arrow{position:absolute;top:50%;z-index:30;width:44px;height:44px;border-radius:9999px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.75);border:1px solid rgba(255,255,255,.25);color:#fff;cursor:pointer;transform:translateY(-50%);transition:background .2s ease}
+.voices-arrow{position:absolute;top:calc(50% + 28px);z-index:30;width:44px;height:44px;border-radius:9999px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.75);border:1px solid rgba(255,255,255,.25);color:#fff;cursor:pointer;transform:translateY(-50%);transition:background .2s ease,border-color .2s ease,color .2s ease;outline:none}
 .voices-arrow:hover{background:rgba(65,105,225,.85)}
-html.light .voices-arrow{background:rgba(255,255,255,.9);border:1px solid rgba(0,0,0,.15);color:#0b0d14;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.voices-arrow:focus-visible{box-shadow:0 0 0 2px #4169E1}
+html.light .voices-arrow{background:#ffffff;border:1px solid rgba(0,0,0,.14);color:#0b0d14;box-shadow:0 4px 14px rgba(0,0,0,.08)}
 html.light .voices-arrow:hover{background:#4169E1;color:#fff;border-color:#4169E1}
+.voices-nav-btn{width:40px;height:40px;border-radius:9999px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .15s ease;outline:none}
+.voices-nav-btn:hover{background:#3558D4;border-color:#3558D4;color:#fff}
+.voices-nav-btn:active{transform:scale(.94)}
+.voices-nav-btn:focus-visible{box-shadow:0 0 0 2px #4169E1}
+html.light .voices-nav-btn{background:#fff;border:1px solid rgba(15,23,42,.15);color:#0b0d14;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+html.light .voices-nav-btn:hover{background:#3558D4;border-color:#3558D4;color:#fff}
+.voices-dot{height:6px;width:6px;border-radius:9999px;background:rgba(255,255,255,.28);border:0;padding:0;cursor:pointer;transition:width .25s ease,background .25s ease;outline:none}
+html.light .voices-dot{background:rgba(15,23,42,.22)}
+.voices-dot[data-on="1"]{width:22px;background:#3558D4}
+.voices-mute-btn{background:rgba(0,0,0,.68) !important;border:1px solid rgba(255,255,255,.26) !important;color:#fff !important;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:background .2s ease,border-color .2s ease,transform .15s ease;outline:none}
+.voices-mute-btn:hover{background:#3558D4 !important;border-color:#4169E1 !important}
+.voices-mute-btn[data-on="1"]{background:#3558D4 !important;border-color:#4169E1 !important}
+.voices-mute-btn:active{transform:scale(.94)}
+.voices-mute-btn:focus-visible{box-shadow:0 0 0 2px #4169E1}
 .voices-stage{--ch-tall:calc(var(--w)*16/9);--ch-wide:calc(var(--wl)*9/16);transition:height .6s cubic-bezier(.22,1,.36,1)}
 @media (min-width:768px){.voices-stage{--ch-wide:min(calc(var(--w)*16/9),calc(var(--wl)*9/16))}}
 .voice-card{height:var(--ch-tall);transition:height .6s cubic-bezier(.22,1,.36,1)}
@@ -285,6 +314,10 @@ html.light .voice-card-wide{background:#000 !important}
 @media (max-width:767px){
   .voices-slide[data-on="0"]{opacity:0 !important;visibility:hidden !important;pointer-events:none !important}
   .voices-fade{display:none !important}
+  .voices-arrow{display:none !important}
+}
+@media (min-width:768px){
+  .voices-nav-btn{display:none !important}
 }
 html.light .voices-slide[data-on="0"]{filter:blur(9px) brightness(.92)}
 @keyframes voicesCardIn{from{opacity:0;transform:translateY(22px) scale(.93)}to{opacity:1;transform:none}}
@@ -528,11 +561,35 @@ const ClientReviews = ({ initialReviews = null }) => {
         <div className="voices-fade voices-fade-l" aria-hidden="true" />
         <div className="voices-fade voices-fade-r" aria-hidden="true" />
 
-        <button type="button" onClick={() => goTo(activeIdx - 1)} className="voices-arrow left-2 md:left-4" aria-label="Previous review">
+        <button type="button" onClick={() => goTo(activeIdx - 1)} className="voices-arrow left-4" aria-label="Previous review">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5"><polyline points="15 18 9 12 15 6" /></svg>
         </button>
-        <button type="button" onClick={() => goTo(activeIdx + 1)} className="voices-arrow right-2 md:right-4" aria-label="Next review">
+        <button type="button" onClick={() => goTo(activeIdx + 1)} className="voices-arrow right-4" aria-label="Next review">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5"><polyline points="9 18 15 12 9 6" /></svg>
+        </button>
+      </div>
+
+      {/* Mobile navigation bar below the video card so arrows never overlap the video */}
+      <div className="flex md:hidden items-center justify-center gap-4 mt-2 px-4">
+        <button type="button" onClick={() => goTo(activeIdx - 1)} className="voices-nav-btn" aria-label="Previous review">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4"><polyline points="15 18 9 12 15 6" /></svg>
+        </button>
+        <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose review">
+          {reviews.map((r, i) => (
+            <button
+              key={r.id ?? i}
+              type="button"
+              role="tab"
+              aria-selected={i === activeIdx}
+              aria-label={`Review ${i + 1}: ${r.clientName}`}
+              onClick={() => goTo(i)}
+              className="voices-dot"
+              data-on={i === activeIdx ? '1' : '0'}
+            />
+          ))}
+        </div>
+        <button type="button" onClick={() => goTo(activeIdx + 1)} className="voices-nav-btn" aria-label="Next review">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4"><polyline points="9 18 15 12 9 6" /></svg>
         </button>
       </div>
 
