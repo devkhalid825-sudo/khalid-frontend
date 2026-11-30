@@ -40,6 +40,7 @@ import matterportCardRaw from '../../assets/About-page/nevegan-hd.webp';
 import pakStreamingCardRaw from '../../assets/blogs-image/elipsestudio.com.hyperrealestate-20260522-223251.webp';
 import headwearCardRaw from '../../assets/web-app-ui/cap.webp';
 import mrTrainingCardRaw from '../../assets/blogs-image/elipsestudio.com.hyperrealestate-20260522-223450.jpg';
+import luxuryDoorsCardRaw from '../../assets/About-page/modern-villas.webp';
 
 const configuratorBlogsImg = getImgSrc(configuratorBlogsRaw);
 const kumarImg = getImgSrc(kumarRaw);
@@ -70,6 +71,7 @@ const marineImg = getImgSrc(marineRaw);
 const mrTrainingCard = getImgSrc(mrTrainingCardRaw);
 const headwearCard = getImgSrc(headwearCardRaw);
 const pakStreamingCard = getImgSrc(pakStreamingCardRaw);
+const luxuryDoorsCard = getImgSrc(luxuryDoorsCardRaw);
 const matterportCard = getImgSrc(matterportCardRaw);
 const timBarth = getImgSrc(timBarthRaw);
 
@@ -136,6 +138,15 @@ const News = ({ initialBlogs = null }) => {
   }, []);
 
   const staticPosts = [
+    {
+      id: 'custom-door-millwork-window-3d-configurator-2026',
+      title: '3D Configurators for Luxury Doors, Architectural Millwork & Custom Windows: Wood Grain PBR, Hardware & Dealer Quotes',
+      image: luxuryDoorsCard,
+      date: 'NOVEMBER 30, 2026',
+      category: '3D Configurators',
+      readTime: '8 min read',
+      url: '/blog/custom-door-millwork-window-3d-configurator-2026',
+    },
     {
       id: 'cross-platform-vr-architecture-runtime-pak-streaming-quest-3-2026',
       title: 'Cross-Platform VR Architecture & Remote Client Walkthroughs: How Runtime PAK Streaming Solves Standalone Quest 3 Limits',

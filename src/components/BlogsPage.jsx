@@ -55,6 +55,7 @@ import matterportCardRaw from '../assets/About-page/nevegan-hd.webp';
 import pakStreamingCardRaw from '../assets/blogs-image/elipsestudio.com.hyperrealestate-20260522-223251.webp';
 import headwearCardRaw from '../assets/web-app-ui/cap.webp';
 import mrTrainingCardRaw from '../assets/blogs-image/elipsestudio.com.hyperrealestate-20260522-223450.jpg';
+import luxuryDoorsCardRaw from '../assets/About-page/modern-villas.webp';
 
 const configuratorBlogs = getImgSrc(configuratorBlogsRaw);
 const golfCart = getImgSrc(golfCartRaw);
@@ -75,6 +76,7 @@ const marine = getImgSrc(marineRaw);
 const mrTrainingCard = getImgSrc(mrTrainingCardRaw);
 const headwearCard = getImgSrc(headwearCardRaw);
 const pakStreamingCard = getImgSrc(pakStreamingCardRaw);
+const luxuryDoorsCard = getImgSrc(luxuryDoorsCardRaw);
 const matterportCard = getImgSrc(matterportCardRaw);
 const timBarth = getImgSrc(timBarthRaw);
 const leapCard = getImgSrc(leapCardRaw);
@@ -106,6 +108,15 @@ const staticImages = {
 };
 
 const staticPosts = [
+    {
+        id: 'static-custom-door-millwork-window-3d-configurator-2026',
+        title: '3D Configurators for Luxury Doors, Architectural Millwork & Custom Windows: Wood Grain PBR, Hardware & Dealer Quotes',
+        excerpt: 'Commercial scoping guide for custom entry door manufacturers, millwork shops, and luxury window brands: parametric stile/rail rules, world-space wood grain PBR, patina hardware, frosted glass, and automated dealer spec sheets in PlayCanvas WebGL.',
+        image: luxuryDoorsCard,
+        date: 'NOVEMBER 30, 2026',
+        category: '3D Configurators',
+        url: '/blog/custom-door-millwork-window-3d-configurator-2026',
+    },
     {
         id: 'static-cross-platform-vr-architecture-runtime-pak-streaming-quest-3-2026',
         title: 'Cross-Platform VR Architecture & Remote Client Walkthroughs: How Runtime PAK Streaming Solves Standalone Quest 3 Limits',

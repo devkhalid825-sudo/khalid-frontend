@@ -63,6 +63,7 @@ const staticArticles = {
   'apparel-configurator-fashion-brands-2026': dynamic(() => import('@/components/articles/ApparelConfiguratorArticle')),
   'custom-headwear-teamwear-3d-configurator-playcanvas-2026': dynamic(() => import('@/components/articles/HeadwearTeamwearConfiguratorArticle')),
   'cross-platform-vr-architecture-runtime-pak-streaming-quest-3-2026': dynamic(() => import('@/components/articles/CrossPlatformVrPakStreamingArticle')),
+  'custom-door-millwork-window-3d-configurator-2026': dynamic(() => import('@/components/articles/LuxuryDoorsMillworkConfiguratorArticle')),
   'why-product-photography-budget-3d-rendering-2026': dynamic(() => import('@/components/articles/WhyProductPhotographyBudgetArticle')),
   '3d-animation-services-uk-2026': dynamic(() => import('@/components/articles/UkAnimationServicesArticle')),
   'interactive-web-experiences-au-2026': dynamic(() => import('@/components/articles/AuInteractiveWebArticle')),
@@ -129,6 +130,21 @@ const staticArticleMetadata = {
     ],
     canonical: `${SITE_URL}/blog/cross-platform-vr-architecture-runtime-pak-streaming-quest-3-2026`,
     ogImage: `${SITE_URL}/assets/ElipseImages/blogs/blogs-Ar.webp`,
+  },
+  'custom-door-millwork-window-3d-configurator-2026': {
+    title: '3D Configurators for Luxury Doors, Architectural Millwork & Custom Windows (2026 Guide) | Elipse Studio',
+    description: 'Commercial scoping guide for custom entry door manufacturers, architectural millwork shops, and luxury window brands: parametric stile/rail rules, world-space wood grain PBR, patina hardware, frosted glass, and automated dealer spec sheets in PlayCanvas WebGL.',
+    keywords: [
+      'custom door 3d configurator',
+      'architectural millwork 3d builder',
+      'window 3d visualizer webgl',
+      'building products 3d cpq',
+      'wood grain pbr playcanvas',
+      'door spec sheet configurator',
+      'Elipse Studio',
+    ],
+    canonical: `${SITE_URL}/blog/custom-door-millwork-window-3d-configurator-2026`,
+    ogImage: `${SITE_URL}/assets/About-page/modern-villas.webp`,
   },
   'industrial-equipment-hardware-3d-configurator-2026': {
     title: 'Industrial Equipment & Hardware 3D Configurators: Exploded CAD Views, Technical Specs & Field Sales ROI (2026 Guide)',
@@ -843,6 +859,7 @@ function staticArticleSchemas(slugStr, meta) {
   const isNewOctober = isInteractive3d || isUkArchViz || isArProduct || isCadToWebgl || isAutomotiveConfigurator || isAuProductConfigurator;
 
   const getPublishedDate = () => {
+    if (slugStr === 'custom-door-millwork-window-3d-configurator-2026') return '2026-11-30';
     if (slugStr === 'custom-headwear-teamwear-3d-configurator-playcanvas-2026') return '2026-11-27';
     if (slugStr === 'cross-platform-vr-architecture-runtime-pak-streaming-quest-3-2026') return '2026-11-27';
     if (isMatterportOffPlan) return '2026-11-26';
@@ -1263,6 +1280,30 @@ function staticArticleSchemas(slugStr, meta) {
         { q: 'Can an architect join a Quest 3 VR walkthrough from a regular Windows PC?', a: 'Yes. Using Photon Cloud Realtime at 20Hz delta sync (under 5 KB/s), buyers explore in full 6DOF VR on Meta Quest 2, Pro, or 3 while architects join the same session from a Windows 64-bit PC with live viewport visibility and Agora spatial voice.' },
         { q: 'How do you keep Unreal Engine 5 running at 72 to 90 FPS on standalone Quest 3?', a: 'Rather than pushing heavy desktop ray tracing onto mobile hardware, we use GPULightmass baked lighting and Mobile Forward Shading, maintaining steady 72 to 90 FPS native 6DOF performance on Meta Quest 3.' },
         { q: 'How fast can a new unit or property be added to the VR platform?', a: 'New property environments go live in under 5 minutes by uploading platform-targeted PAK chunks and updating the CloudFront JSON manifest, avoiding 24 to 48 hour full re-cooks and app reinstalls.' },
+      ]),
+      authorSchema,
+    ];
+  }
+
+  if (slugStr === 'custom-door-millwork-window-3d-configurator-2026') {
+    extraSchemas = [
+      buildFaqSchema([
+        {
+          q: 'Does a door configurator work on mobile?',
+          a: 'Yes. PlayCanvas WebGL runs in the mobile browser without an app install. Under 3MB asset payload (Basis and Draco compressed) loads in under 4 seconds on a 4G connection. Touch controls handle rotation, zoom, and option selection.',
+        },
+        {
+          q: 'How accurate are the wood grain renders compared to physical samples?',
+          a: 'PBR renders under calibrated lighting conditions are close enough to inform a material decision for most buyers. They are not a substitute for a physical sample when the final finish approval is a contractual milestone. The configurator eliminates the preliminary back-and-forth and reduces physical samples requested per project.',
+        },
+        {
+          q: 'Can the configurator handle custom sizes outside standard ranges?',
+          a: 'Yes. The parametric rules define minimum and maximum values. A custom size field can accept any dimension within structural limits. The spec sheet flags non-standard sizes for fabrication review before the quote is committed.',
+        },
+        {
+          q: 'What does it cost to build a door configurator with Elipse Studio?',
+          a: 'Scope and pricing depend on number of product variants, number of material options, and CRM integration complexity. The fastest way to get an accurate number is a 15-minute scoping call. Book at elipsestudio.com/contact.',
+        },
       ]),
       authorSchema,
     ];
