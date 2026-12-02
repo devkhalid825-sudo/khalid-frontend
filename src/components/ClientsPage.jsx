@@ -69,8 +69,8 @@ const ClientsPage = ({ clients: clientList = [], reviews = [] }) => {
       className={`w-full min-h-screen overflow-x-hidden transition-colors duration-300 font-sans selection:bg-[#3558D4]/30 selection:text-white ${isLight ? 'bg-white text-zinc-900' : 'bg-black text-white'
         }`}
     >
-      {/* ══════ HERO (INDUSTRIES FULL-BLEED VR VIDEO STYLE) ══════ */}
-      <section className="clients-hero-section keep-dark-hero relative min-h-screen px-6 md:px-16 pt-[140px] pb-[3.5rem] flex flex-col justify-between overflow-hidden">
+      {/* ══════ HERO VIDEO (CLEAN FULL-BLEED VR VIDEO) ══════ */}
+      <section className="clients-hero-section keep-dark-hero relative w-full h-[52vh] sm:h-[65vh] md:h-[76vh] lg:h-[82vh] min-h-[320px] max-h-[860px] overflow-hidden bg-black">
         <div className="absolute inset-0 bg-black" />
         <video
           poster="/assets/ElipseImages/projects/VR1.webp"
@@ -94,33 +94,54 @@ const ClientsPage = ({ clients: clientList = [], reviews = [] }) => {
           }}
         />
         <Header darkHero={true} />
+      </section>
 
-        <div className="relative z-10 mt-auto max-w-[900px]">
-          <h1 className="text-white font-bold tracking-tight leading-[1.05] text-[clamp(2.5rem,6vw,5.5rem)] mb-6 drop-shadow-[0_2px_16px_rgba(0,0,0,0.65)]">
-            5+ Years of Over Delivering<span className="text-[#4169E1]">.</span>
-          </h1>
-
-          <p className="text-white/90 text-base md:text-lg font-light leading-relaxed max-w-[700px] mb-8 drop-shadow-[0_1px_12px_rgba(0,0,0,0.75)]">
-            100+ active clients and a 92% retention rate, earned through AI-augmented delivery that compounds value across every engagement.
-          </p>
-
-          <div className="flex flex-wrap gap-3">
-            <a
-              data-track-id="clients-calendly-hero"
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-[#3558D4] hover:bg-[#2A48B8] active:scale-95 text-white px-7 py-3.5 rounded-full text-sm font-semibold transition-all shadow-lg shadow-[#4169E1]/30"
+      {/* ══════ HERO INTRO TEXT (BELOW VIDEO, ALIGNED WITH .home-container) ══════ */}
+      <section
+        className={`w-full pt-12 sm:pt-16 md:pt-20 pb-2 sm:pb-4 transition-colors duration-300 ${
+          isLight ? 'bg-white' : 'bg-black'
+        }`}
+      >
+        <div className="home-container">
+          <div className="max-w-[900px] text-left">
+            <h1
+              className={`font-bold tracking-[-0.03em] leading-[1.06] text-[clamp(2.25rem,5.2vw,4.75rem)] mb-5 sm:mb-6 ${
+                isLight ? 'text-zinc-900' : 'text-white'
+              }`}
             >
-              <span>Schedule a Call</span>
-              <FiArrowRight />
-            </a>
-            <Link
-              href="/portfolio"
-              className="industries-hero-btn inline-flex items-center justify-center gap-2 border border-white/25 hover:border-white/55 text-white px-7 py-3.5 rounded-full text-sm font-semibold transition-all"
+              5+ Years of Over Delivering<span style={{ color: '#4169E1' }}>.</span>
+            </h1>
+
+            <p
+              className={`text-base sm:text-lg md:text-xl font-normal leading-relaxed max-w-[700px] mb-7 sm:mb-8 ${
+                isLight ? 'text-zinc-600' : 'text-zinc-300'
+              }`}
             >
-              Explore Work
-            </Link>
+              100+ active clients and a 92% retention rate, earned through AI-augmented delivery that compounds value across every engagement.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3.5">
+              <a
+                data-track-id="clients-calendly-hero"
+                href={CALENDLY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 bg-[#3558D4] hover:bg-[#2A48B8] active:scale-95 text-white px-7 py-3.5 rounded-full text-sm font-semibold transition-all shadow-lg shadow-[#4169E1]/30"
+              >
+                <span>Schedule a Call</span>
+                <FiArrowRight />
+              </a>
+              <Link
+                href="/portfolio"
+                className={`inline-flex items-center justify-center gap-2 border px-7 py-3.5 rounded-full text-sm font-semibold active:scale-95 transition-all ${
+                  isLight
+                    ? 'border-zinc-300 bg-white hover:bg-zinc-100 text-zinc-900'
+                    : 'border-white/25 hover:border-white/55 bg-white/[0.03] hover:bg-white/10 text-white'
+                }`}
+              >
+                Explore Work
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -129,11 +150,11 @@ const ClientsPage = ({ clients: clientList = [], reviews = [] }) => {
       <ClientReviews initialReviews={Array.isArray(reviews) && reviews.length > 0 ? reviews : null} />
 
       <div
-        className={`px-4 sm:px-6 md:px-10 lg:px-14 xl:px-16 pt-2 sm:pt-4 pb-12 sm:pb-20 transition-colors duration-300 ${isLight ? 'bg-white' : 'bg-black'
+        className={`pt-2 sm:pt-4 pb-12 sm:pb-20 transition-colors duration-300 ${isLight ? 'bg-white' : 'bg-black'
           }`}
       >
         {/* ══════ FILTER + GRID ══════ */}
-        <section className="max-w-[1400px] mx-auto">
+        <section className="home-container">
           <div className="flex flex-col md:flex-row md:items-end md:justify-end gap-6 mb-10 sm:mb-12">
             <div className="relative w-full md:w-64 flex-shrink-0">
               <label htmlFor="client-industry" className="sr-only">Filter clients by industry</label>

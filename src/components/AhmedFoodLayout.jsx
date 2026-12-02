@@ -682,7 +682,7 @@ const AhmedFoodLayout = ({
     const isVideoOnly = hasVideo && !hasText;
 
     const textBlock = (
-      <div className="flex flex-col justify-center gap-6 min-w-0">
+      <div className="flex flex-col justify-center gap-4 sm:gap-5 min-w-0">
         {logo && (
           <img
             src={resolveImageUrl(logo)}
@@ -692,7 +692,7 @@ const AhmedFoodLayout = ({
           />
         )}
         {quote && (
-          <blockquote className={`text-xl sm:text-2xl lg:text-[28px] leading-snug font-medium tracking-tight ${isLight ? 'text-neutral-900' : 'text-[#F2F0EB]'}`}>
+          <blockquote className={`text-base sm:text-lg lg:text-[21px] leading-[1.6] font-medium tracking-tight ${isLight ? 'text-neutral-900' : 'text-[#F2F0EB]'}`}>
             &ldquo;{quote}&rdquo;
           </blockquote>
         )}
@@ -709,7 +709,7 @@ const AhmedFoodLayout = ({
       <section className={`px-4 sm:px-6 md:px-8 py-10 md:py-20 border-t border-b overflow-hidden transition-colors duration-300 ${isLight ? 'bg-white border-neutral-200' : 'bg-[#0D0D0D] border-white/5'}`}>
         {/* Centered max-w-4xl column for video-only, text-only, or reel+quote layouts */}
         <div className={(isVideoOnly || !hasVideo || (hasVideo && isShort && hasText)) ? 'w-full max-w-4xl mx-auto' : 'w-full'}>
-          <h2 className={`text-2xl sm:text-4xl lg:text-[44px] font-medium tracking-tight leading-tight mb-8 md:mb-12 ${isVideoOnly ? 'text-center' : (hasVideo && isShort ? 'text-center md:text-left' : '')} ${isLight ? 'text-neutral-900' : 'text-[#F2F0EB]'}`}>
+          <h2 className={`text-2xl sm:text-4xl lg:text-[44px] font-medium tracking-tight leading-tight mb-8 md:mb-12 text-center ${isLight ? 'text-neutral-900' : 'text-[#F2F0EB]'}`}>
             {sectionHeading}<span className={isLight ? 'text-[#2563EB]' : 'text-[#4169E1]'}>.</span>
           </h2>
           <div className={`grid items-center ${hasVideo && hasText ? (isShort ? 'gap-8 md:gap-12 lg:gap-16 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)]' : 'gap-8 lg:gap-14 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]') : 'gap-8 grid-cols-1 justify-items-center max-w-4xl mx-auto'}`}>
