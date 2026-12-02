@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { FiCopy, FiCheck, FiArrowRight, FiZap, FiLayers, FiSliders, FiChevronDown } from 'react-icons/fi';
+import { FiCopy, FiCheck, FiArrowRight, FiZap, FiLayers, FiSliders } from 'react-icons/fi';
 import Header from '../layouts/Header';
 import Footer from '../layouts/Footer';
 import { getImgSrc } from '../../utils/api';
@@ -202,97 +202,128 @@ const DataTable = ({ icon: Icon, title, cols, rows }) => (
   </div>
 );
 
-const woodSpeciesRows = [
-  {
-    species: 'Walnut',
-    visual: 'Dark brown base with pronounced straight grain',
-    pbr: 'Roughness 0.65 to 0.75, Metalness 0',
-    shader: 'Normal map exaggerates ray-cut figure',
-  },
-  {
-    species: 'White oak',
-    visual: 'Pale blond to light brown with tight grain',
-    pbr: 'Roughness 0.70 to 0.80, Metalness 0',
-    shader: 'Quarter-sawn variants show medullary ray fleck',
-  },
-  {
-    species: 'Mahogany',
-    visual: 'Warm reddish-brown with interlocked grain',
-    pbr: 'Roughness 0.60 to 0.72, Metalness 0',
-    shader: 'Ribbon figure visible in quarter-sawn texture',
-  },
+
+const cannotCommunicate = [
+  ['Wood grain direction and figure', 'Whether the panels show a cathedral grain or a straight rift cut matters enormously to a client who has specified a particular species and cut.'],
+  ['Hardware depth and finish', 'Oil rubbed bronze, satin nickel, and unlacquered brass look similar in a flat plan view but read very differently in context.'],
+  ['Glass lite character', 'Clear, rain, flemish, and reed glass patterns are nearly indistinguishable in a 2D elevation but create completely different light and privacy conditions.'],
+  ['Transom and sidelite proportions at actual scale', 'A 1/4 inch equals 1 foot drawing does not give a client a visceral sense of whether a transom feels heavy or airy.'],
+  ['Finish interaction with adjacent materials', 'How a stained wood surround reads next to a stone veneer or a painted brick cannot be conveyed in an isolated elevation.'],
+];
+
+const pbrMaps = [
+  { name: 'Albedo', desc: 'Base color and grain pattern' },
+  { name: 'Normal', desc: 'Surface relief and grain depth' },
+  { name: 'Roughness', desc: 'Finish level: raw to lacquered' },
+  { name: 'AO', desc: 'Shadow in joints and profiles' },
+];
+
+const mobileBudgetRows = [
+  { item: 'Door mesh (Draco compressed)', size: '80 to 150KB' },
+  { item: 'Per material PBR set (Basis Universal, 512px)', size: '180 to 280KB' },
+  { item: 'HDRI environment map (compressed)', size: '200 to 400KB' },
+  { item: 'PlayCanvas engine', size: '600KB' },
+  { item: 'Initial load with one material', size: '1.1 to 1.4MB' },
+  { item: 'Progressive load per additional species', size: '200 to 280KB each' },
 ];
 
 const patinaMetalRows = [
   {
-    finish: 'Oil-rubbed bronze',
-    tone: 'Dark warm brown',
-    pbr: 'Metalness 0.90, Roughness 0.55',
-    detail: 'Subtle lighter highlights at wear points via secondary roughness mask',
+    finish: 'Oil rubbed bronze',
+    pbr: 'Roughness 0.6 to 0.8',
+    detail: 'Dark warm brown base (about #3B2314 to #4A2E18), darker values in recessed areas.',
   },
   {
     finish: 'Unlacquered brass',
-    tone: 'Bright gold shifting to green patina',
-    pbr: 'Two variants: Roughness 0.30 new, 0.65 aged',
-    detail: 'Supports both new-install and living-patina finish previews',
-  },
-  {
-    finish: 'Matte black',
-    tone: 'Flat anthracite',
-    pbr: 'Metalness 0.85, Roughness 0.80',
-    detail: 'Zero specular highlight for architectural contrast hardware',
+    pbr: 'Metalness 1.0, Roughness 0.15 to 0.25',
+    detail: 'Metallic base that ages toward a warmer, more variable surface.',
   },
   {
     finish: 'Satin nickel',
-    tone: 'Warm silver',
-    pbr: 'Metalness 0.92, Roughness 0.40',
-    detail: 'Controlled satin reflection under warm and daylight environments',
+    pbr: 'Low roughness variation',
+    detail: 'Uniform metallic base with a cool gray tint. The simplest of the three.',
   },
 ];
 
-const integrationRows = [
-  {
-    channel: 'HubSpot',
-    tag: 'CRM API',
-    flow: 'Configuration data posts to a HubSpot deal record via API. Sales team receives a notification with the spec summary and a link to the full configuration. No manual data entry.',
-  },
-  {
-    channel: 'Dealer Portal',
-    tag: 'ZIP Routing',
-    flow: 'Configurations route to the dealer assigned to the ZIP code or region. Dealer receives the spec sheet and a unique share link. Homeowner receives a confirmation email with their configuration saved.',
-  },
-  {
-    channel: 'ERP',
-    tag: 'Shop Order JSON',
-    flow: 'For manufacturers with a production ERP, the structured JSON payload maps to a shop order draft. Hardware SKUs, wood species, and dimensions flow directly to procurement without re-keying.',
-  },
+const glassTypes = [
+  ['Rain glass', 'Linear ripple normal map.'],
+  ['Flemish glass', 'Large irregular surface variation that creates strong visual distortion of whatever is behind it.'],
+  ['Reed glass', 'Parallel vertical channels.'],
+  ['Clear glass', 'Never perfectly transparent in production: slight green tint (about #E8F5F0 at 10% opacity as a tint overlay) and slight surface reflection from the environmental lighting.'],
+];
+
+const specSheetItems = [
+  'Rough opening width and height in inches to the nearest 1/16 inch',
+  'Door handed designation: LH, RH, LHR, RHR (left hand reverse, right hand reverse for outswing)',
+  'Frame type: rabbeted, applied stop, integral stop, and frame depth',
+  'Wood species and cut specification (e.g., White Oak, Rift Cut, Clear Grade)',
+  'Finish specification: stain color code, sheen level, number of coats',
+  'Glass type and pattern for each lite',
+  'Hardware schedule: manufacturer name, SKU, finish code for each component',
+  'Lead time estimate based on current shop capacity',
+  'Dealer price, MSRP, and contractor pricing if applicable',
+];
+
+const integrationSteps = [
+  { channel: 'Configurator', tag: 'PlayCanvas WebGL', flow: 'Generates a JSON payload on session end.' },
+  { channel: 'API Endpoint', tag: 'Validation', flow: 'Receives the payload and validates required fields.' },
+  { channel: 'HubSpot CRM', tag: 'Deal + Line Items', flow: 'Creates the deal with line items via the HubSpot API.' },
+  { channel: 'HubSpot CPQ', tag: 'PDF Quote', flow: 'Generates a PDF quote with dealer branding.' },
+  { channel: 'Email', tag: 'Prospect', flow: 'Delivered to the prospect with a 3D preview thumbnail and quote link.' },
+  { channel: 'Dealer Alert', tag: 'Workflow', flow: 'Lead notification sent to the assigned dealer representative via HubSpot workflow.' },
 ];
 
 const ROLLOUT_PHASES = [
   {
     phase: 'Phase 1',
-    timeline: 'Months 1–3',
+    timeline: 'Months 1 to 3',
+    title: 'Flagship Entry Door',
     items: [
-      'Launch one flagship entry door collection (3 wood species, 4 hardware finishes, 3 glass options, parametric sizing 36 to 48-inch width).',
-      'Deploy on product page. Connect spec sheet export to HubSpot.',
+      'Select the single highest revenue or most specified entry door style in the product line.',
+      'Commission PBR asset production for three to four wood species and three hardware finishes.',
+      'Build parametric geometry covering the standard rough opening range for that door style.',
+      'Implement basic glass selection (clear, rain, and one textured option).',
+      'Connect to HubSpot quote workflow for US dealers.',
+      'Publish as a standalone configurator page and embed on the product detail page.',
     ],
   },
   {
     phase: 'Phase 2',
-    timeline: 'Months 4–6',
+    timeline: 'Months 4 to 6',
+    title: 'Extended Door Library',
     items: [
-      'Expand to interior door collection. Add transom and sidelite parametric rules.',
-      'Add dealer portal routing by ZIP code. A/B test quote form vs. spec PDF download.',
+      'Add three to five additional door styles using the same parametric framework.',
+      'Expand glass library to full range including leaded, beveled, and decorative patterns.',
+      'Add sidelite and transom configurations for the most popular door styles.',
+      'Extend hardware catalog to full line.',
+      'Add UK and Australian rough opening standards for export market support.',
     ],
   },
   {
     phase: 'Phase 3',
-    timeline: 'Months 7–12',
+    timeline: 'Months 7 to 12',
+    title: 'Windows and Interior Doors',
     items: [
-      'Add window and glazing lines. Connect configuration JSON to ERP purchase order draft.',
-      'Build a saved-configuration account for returning architects and design-build contractors.',
+      'Apply the same parametric framework to casement and double hung window lines.',
+      'Build interior door configurator sharing the same wood species and hardware asset library.',
+      'Add room scene visualization placing the configured door or window in a photorealistic interior environment.',
+      'Implement AR preview mode using WebXR for supported mobile devices.',
     ],
   },
+];
+
+const SOURCES = [
+  'Architectural Woodwork Institute (AWI). Architectural Woodwork Standards, Section 10: Doors. AWI, 2020.',
+  'Window and Door Manufacturers Association (WDMA). Industry Data Report. WDMA, 2024.',
+  { text: 'PlayCanvas. Draco Compressed Meshes.', href: LINKS.dracoCompression },
+  { text: 'PlayCanvas. Texture Compression (Basis Universal).', href: LINKS.basisCompression },
+  'Threekit. 3D Configurator for Doors: Enterprise Visual Commerce Guide. threekit.com, 2025.',
+  'Threekit. 3D Product Configurator in Window Manufacturing. threekit.com, 2025.',
+  'Shopify. Shop Adds 3D and Augmented Reality (AR) Previews. changelog.shopify.com, 2024.',
+  'HubSpot. Configure Price Quote (CPQ).',
+  'Roomle. Weldwork 3D Door Builder Configurator Solution. roomle.com, 2025.',
+  'Salsita Software. Implementing a Challenging Product Configurator with 3D Parametric Models. blog.salsitasoft.com, 2024.',
+  'Soft8Soft. Optimizing Scenes for Better WebGL Performance. soft8soft.com, 2025.',
 ];
 
 const RELATED_LINKS = [
@@ -304,29 +335,8 @@ const RELATED_LINKS = [
   { href: '/services/architectural-visualization', label: 'Architectural Visualization' },
 ];
 
-const FAQS = [
-  {
-    q: 'Does a door configurator work on mobile?',
-    a: 'Yes. PlayCanvas WebGL runs in the mobile browser without an app install. Under 3MB asset payload (Basis and Draco compressed) loads in under 4 seconds on a 4G connection. Touch controls handle rotation, zoom, and option selection.',
-  },
-  {
-    q: 'How accurate are the wood grain renders compared to physical samples?',
-    a: 'PBR renders under calibrated lighting conditions are close enough to inform a material decision for most buyers. They are not a substitute for a physical sample when the final finish approval is a contractual milestone. The configurator eliminates the preliminary back-and-forth and reduces physical samples requested per project.',
-  },
-  {
-    q: 'Can the configurator handle custom sizes outside standard ranges?',
-    a: 'Yes. The parametric rules define minimum and maximum values. A custom size field can accept any dimension within structural limits. The spec sheet flags non-standard sizes for fabrication review before the quote is committed.',
-  },
-  {
-    q: 'What does it cost to build a door configurator with Elipse Studio?',
-    a: 'Scope and pricing depend on number of product variants, number of material options, and CRM integration complexity. The fastest way to get an accurate number is a 15-minute scoping call.',
-    hasContactLink: true,
-  },
-];
-
 const LuxuryDoorsMillworkConfiguratorArticle = () => {
   const [copied, setCopied] = useState(false);
-  const [openFaq, setOpenFaq] = useState(0);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -359,19 +369,18 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
 
           <div className="max-w-5xl mx-auto flex flex-col items-center text-center pt-8 md:pt-0">
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-bold tracking-tight text-neutral-900 max-w-4xl leading-[1.18] mb-3 sm:mb-4 px-3 sm:px-4 [text-wrap:balance]">
-              <span style={{ color: '#4169E1' }}>3D Configurators</span> for Luxury Doors, Architectural Millwork &amp; Custom Windows
+              <span style={{ color: '#4169E1' }}>3D Configurators</span> for Luxury Doors, Architectural Millwork and Custom Windows
             </h1>
 
             <p className="text-base sm:text-lg md:text-xl font-semibold text-zinc-800 max-w-2xl mb-3 px-3 leading-snug">
-              Wood Grain PBR, Hardware &amp; Dealer Quotes — 2026 Guide
+              Wood Grain PBR, Hardware and Dealer Quotes: The 2027 Guide
             </p>
 
-            <p className="text-xs sm:text-sm md:text-base text-zinc-500 max-w-2xl mb-4 px-3 leading-relaxed">
-              Commercial scoping guide for custom entry door manufacturers, architectural millwork shops, and luxury window and glazing brands in the US, UK, and Australia.
+            <p className="text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-neutral-500 mb-2 px-2">
+              By Bilal · Elipse Studio · December 1, 2027
             </p>
-
             <p className="text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-neutral-500 mb-6 sm:mb-8 px-2">
-              By Elipse Studio · November 2026 · US | UK | AU
+              Reading time: 12 minutes · Markets: US, UK, Australia
             </p>
 
             <div className="w-full max-w-4xl lg:max-w-5xl mx-auto px-2 sm:px-4 mb-8 sm:mb-10 relative">
@@ -449,22 +458,19 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
             <div className="md:pt-2">
               <div className="italic text-[#2563EB] text-sm sm:text-base mb-2 font-serif">Introduction</div>
               <p className="text-base sm:text-lg text-zinc-700 leading-relaxed font-sans mb-3">
-                Custom entry doors and architectural millwork carry some of the highest per-unit margins in the building products industry. A solid walnut pivot door can run $12,000 to $40,000. A curtain-wall glazing system for a luxury residential project can exceed six figures. Yet most manufacturers still send architects a 2D elevation PDF and a 72-page spec binder and then wait three weeks for a decision.
+                Custom entry doors, architectural millwork, and luxury window systems sit at the highest end of residential and commercial construction. They are expensive, long lead time, and highly personal. A homeowner or architect who has committed six figures to a mahogany front door with sidelites, oil rubbed bronze hardware, and leaded glass transoms is not willing to approve a 2D flat elevation drawing. That drawing does not show wood grain. It does not show how bronze ages against white oak. It does not answer whether the proportions look right at the actual rough opening dimensions.
               </p>
-              <p className="text-xs sm:text-sm md:text-base text-zinc-600 leading-relaxed font-sans mb-4">
-                3D interactive configurators eliminate that wait. Architects and homeowners select wood species, glass type, bronze hardware finish, and rough-opening dimensions in real time, see the result render accurately in WebGL, and hand off a machine-readable spec sheet to the dealer or CRM. Projects that piloted this approach at Elipse Studio reduced quote approval time by several weeks and cut measurement revision rounds during fabrication.
-              </p>
-              <p className="text-[11px] sm:text-xs text-zinc-500 italic bg-zinc-50 border border-zinc-300 p-3.5 rounded-none leading-relaxed">
-                <strong>Note:</strong> Conversion lift data cited in this guide is based on published Shopify and PlayCanvas case studies. Individual results depend on product complexity, configurator scope, and existing sales process.
+              <p className="text-xs sm:text-sm md:text-base text-zinc-600 leading-relaxed font-sans">
+                That gap between the drawing and the finished product is where approvals stall, revision cycles multiply, and lead times collapse into rework. A WebGL 3D configurator eliminates that gap. This guide explains exactly how to build one for a luxury door, millwork, or window product line in 2027: the parametric logic, the material rendering standards, the mobile performance targets, and the dealer quoting workflow that turns a visual experience into a closed sale.
               </p>
             </div>
             <div className="bg-zinc-50 border border-zinc-300 p-3 sm:p-5 rounded-none relative shadow-sm">
               <p className="text-[10px] sm:text-xs uppercase font-bold tracking-wider text-zinc-500 mb-3">Scoping Snapshot · Building Products 3D CPQ</p>
               <div className="grid grid-cols-2 gap-3">
-                <Stat v="$12K–$40K" l="Walnut Pivot Door" s="Glazing systems exceed 6 figures" />
-                <Stat v="< 3 MB" l="Mobile Payload" s="Basis PBR + Draco meshes" />
-                <Stat v="< 4 sec" l="4G Mobile Load" s="Browser WebGL, zero app install" />
-                <Stat v="10–14 wks" l="Phase 1 Build" s="Flagship line + HubSpot spec export" />
+                <Stat v="2 to 4" l="Revision Rounds" s="Avg on door specs with 2D drawings" />
+                <Stat v="94%" l="Conversion Lift" s="Avg with 3D visualization (Shopify, 2024)" />
+                <Stat v="Under 3MB" l="Mobile Payload" s="Target WebGL asset load" />
+                <Stat v="1 session" l="Typical Close" s="Real time 3D vs multiple site visits" />
               </div>
             </div>
           </div>
@@ -480,15 +486,12 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
                 <div>
                   <EntryHead n="01" pill="The Approval Bottleneck" title="Why Architects and Custom Homebuilders Delay Approvals on 2D Door Elevations">
                     <P className="mb-4">
-                      The approval bottleneck is not indecision. It is the gap between what the specification sheet describes and what the architect can actually picture installed. Wood grain photographs do not translate across species. Bronze hardware looks flat in a catalog. Sidelite glass proportions are impossible to judge without seeing them next to a full-height door panel.
+                      The architectural specification process for custom doors has not changed much in forty years. A manufacturer produces a CAD or PDF elevation showing the door in a neutral gray or a uniform wood tone. The architect reviews it against the design intent drawings. The homeowner reviews it against whatever image they found on Pinterest. Neither party can answer the fundamental visual questions that drive the decision: What does quarter sawn white oak actually look like in this panel configuration? Does the sidelite proportion feel right next to a 10 foot ceiling? How does oil rubbed bronze read against a painted surround?
                     </P>
-                    <P>The result is a cycle of revision requests that standard sales tools cannot break:</P>
+                    <P className="mb-4">
+                      These are not trivial questions. Entry doors are often the first architectural element a visitor sees. A wrong choice is a costly demolition. As a result, the approval cycle stretches. According to documentation from architectural specification workflows, submittal packages for custom door and window assemblies routinely require two to four rounds of revisions before sign off. Each round adds two to six weeks to a project timeline that is already constrained by millwork shop lead times of eight to fourteen weeks.
+                    </P>
                   </EntryHead>
-                  <div className="space-y-2.5 text-xs sm:text-sm">
-                    <Check>Architects request physical samples of three wood species. Samples take 10 to 14 days to arrive.</Check>
-                    <Check>Homeowners change hardware finishes twice after the shop drawing phase begins.</Check>
-                    <Check>Fabricators receive incomplete rough-opening dimensions because the client kept the door as a placeholder until interior framing started.</Check>
-                  </div>
                 </div>
                 <Frame
                   src={doorsCorridorImg}
@@ -497,15 +500,21 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
                 />
               </div>
 
-              <Delivers label="The Core Problem">
-                2D elevations communicate geometry. They do not communicate material character under light. Walnut under warm tungsten reads differently than the same walnut under a north-facing skylight. A 3D configurator with physically based rendering lets the client change the lighting environment in the same session, eliminating the sample cycle entirely.
+              <div className="mt-6">
+                <H4>What 2D Drawings Cannot Communicate</H4>
+                <div className="space-y-2.5 text-xs sm:text-sm">
+                  {cannotCommunicate.map(([title, text]) => (
+                    <Check key={title} title={title}>{text}</Check>
+                  ))}
+                </div>
+              </div>
+
+              <Delivers label="The Specification Problem">
+                The Architectural Woodwork Standards and the Window and Door Manufacturers Association both document that incomplete visual specifications are a leading cause of submittal rejections and change orders on custom fenestration products. A real time 3D configurator makes the specification complete before the submittal is ever generated.
               </Delivers>
 
               <P className="mt-5 max-w-3xl">
-                Elipse Studio has built configurators for modular acoustic products and commercial seating using PlayCanvas WebGL. The same rendering pipeline that handles fabric weave normals and perforated metal panels applies directly to door and millwork materials.{' '}
-                <span className="text-zinc-500">
-                  Source: <Ext href={LINKS.playcanvasDocs}>PlayCanvas case study library</Ext>.
-                </span>
+                A 3D configurator running in a browser solves all of these problems in a single session. The architect or homeowner selects a wood species, adjusts stile and rail widths, picks a glass pattern, chooses hardware, and sets the rough opening dimensions. Every selection updates the model in real time under a consistent lighting environment that shows the material exactly as it will appear in a finished installation. The approval question changes from &quot;does this look approximately right on paper&quot; to &quot;is this exactly what you want.&quot;
               </P>
             </article>
 
@@ -513,22 +522,19 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
             <article className="py-10 sm:py-14 border-b border-zinc-200">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 items-start md:items-center">
                 <div>
-                  <EntryHead n="02" pill="Parametric Rules" title="Parametric Width, Height and Transom Rules">
+                  <EntryHead n="02" pill="Parametric Rules" title="Parametric Width, Height and Transom Rules: Scaling Without Stretching">
                     <P className="mb-4">
-                      The defining technical challenge in a door configurator is not rendering. It is parametric scaling. A fixed-geometry 3D model that stretches when the user adjusts the rough-opening width will produce distorted stile proportions and hardware that floats at the wrong height. Building products buyers notice this immediately.
+                      The hardest engineering problem in a door configurator is not the visual rendering. It is the parametric geometry. A door is not a simple box that scales uniformly. It is an assembly of fixed proportion elements: stiles, rails, panels, lites, transoms, and hardware mounting points. When a user changes the door width from 36 inches to 42 inches, the stiles should not stretch. The panel should get wider. When the height changes, the rail heights should follow proportional rules derived from the design language of the product line, not arbitrary scaling.
                     </P>
                   </EntryHead>
 
-                  <H4>Stile and Rail Proportioning</H4>
+                  <H4>Stile and Rail Proportioning Rules</H4>
                   <P className="mb-3">
-                    The correct approach is constraint-based: the stile width stays fixed as a function of the door style, the panel field adjusts to fill the remaining width, and hardware anchor points are locked to specific stile heights rather than proportional positions on the total height.
+                    Traditional door proportioning follows established millwork conventions. Lock stiles and hinge stiles are typically equal width, ranging from 4 inches to 6 inches on a residential entry door and up to 8 inches on a monumental commercial door. Bottom rails are typically 1.5 times the width of the top rail to give the door visual stability. These proportions are not arbitrary. They derive from centuries of architectural millwork practice and are documented in standards like those published by the Architectural Woodwork Institute.
                   </P>
-                  <div className="space-y-2.5 text-xs sm:text-sm">
-                    <Check title="Stile width">Typically 4.5 in to 5.5 in for entry doors, style-dependent, never scaled.</Check>
-                    <Check title="Rail heights">Top rail, lock rail, and bottom rail each carry a fixed dimension from their nearest door edge.</Check>
-                    <Check title="Transom">Rendered as a separate parametric panel that inherits the door width and allows independent glass selection.</Check>
-                    <Check title="Sidelites">Scale in width only, with mullion width locked and glass field adjusting.</Check>
-                  </div>
+                  <P>
+                    In a WebGL configurator, these rules are encoded as constraint functions. When a user sets a door width of 48 inches with 5 inch stiles, the available panel width becomes 48 minus 10 equals 38 inches. If the door has two panels side by side, each panel gets 19 inches less the intermediate rail, which at 2.5 inches gives each panel approximately 18.25 inches. The configurator enforces these constraints automatically and prevents users from creating geometrically invalid configurations that would fail in shop production.
+                  </P>
                 </div>
                 <div className="md:order-first">
                   <Frame
@@ -541,22 +547,27 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mt-8">
                 <div className="rounded-none bg-zinc-50 border border-zinc-300 p-5 sm:p-6 shadow-sm">
-                  <H4>Wood Texture Tiling Without Stretch</H4>
+                  <H4>The Wood Grain Tiling Problem</H4>
+                  <P className="mb-3">
+                    Wood grain textures cannot tile like a ceramic pattern. A walnut plank does not repeat at 12 inch intervals. When a panel gets wider, the grain must appear to come from a wider plank, not from a tiled pattern. This requires UV mapping logic that scales the texture across the panel geometry rather than repeating it. In practice this means the texture coordinates for each panel geometry are recalculated on dimension change, and the PBR texture set, including base color, normal, roughness, and ambient occlusion maps, is projected across the full panel width at a physically correct scale.
+                  </P>
                   <P>
-                    Wood grain UV mapping must tile in world space, not UV space. When the door scales, the texture tile frequency stays constant so the grain appears at the correct physical scale regardless of door dimensions. PlayCanvas supports this via a world-space UV offset in the material shader.
+                    The technical implementation uses world space UV projection so that the grain reads consistently across adjacent panels. A three panel door with continuous grain across all three panels requires that the UV origin be fixed at a consistent reference point and that panel boundaries do not create seams in the wood figure. This is achievable in PlayCanvas with custom shader logic that offsets UVs by panel position relative to the door origin.
                   </P>
                 </div>
                 <div className="rounded-none bg-zinc-50 border border-zinc-300 p-5 sm:p-6 shadow-sm">
-                  <H4>Hardware Anchor Logic</H4>
+                  <H4>Hardware Mounting Points and Clearance Rules</H4>
+                  <P className="mb-3">
+                    Locksets, hinges, and door pulls have fixed mounting height conventions. The standard lockset centerline is 36 inches above the finished floor regardless of door height. Hinge placement follows standard hinge specifications with the top hinge at 7 inches from the top of the door and the bottom hinge at 11 inches from the bottom. A three hinge door places the intermediate hinge at the midpoint of the door height. These positions must remain fixed in the parametric model even as door height changes.
+                  </P>
                   <P>
-                    Door handles, escutcheon plates, deadbolts, and hinges each occupy a fixed position relative to the lock stile or hinge stile edge and a fixed height from the floor. The configurator reads these as rule-driven offsets. Changing door height does not move hardware. Changing handing (left-hand or right-hand) mirrors the stile assignment and flips all anchor offsets.
+                    Hardware models in the configurator must be separate parametric objects with fixed mounting constraints, not embedded in the door geometry. This separation allows hardware to be swapped independently without regenerating the door model and allows the same hardware assets to be reused across door styles.
                   </P>
                 </div>
               </div>
 
-              <Delivers label="Technical Note · Basis Texture Compression">
-                PlayCanvas Basis compressed textures reduce wood grain PBR maps from 8MB to under 1MB per material with no visible quality loss on mobile. This keeps the full configurator under 3MB on first load. Source:{' '}
-                <ExtDark href={LINKS.basisCompression}>PlayCanvas Texture Compression Documentation</ExtDark>.
+              <Delivers label="Technical Principle · Texture Scaling vs Tiling">
+                For door and millwork configurators, PBR wood textures should be mapped in world space at a 1:1 physical scale (1 unit equals 1 inch) and scaled with the panel geometry, not tiled. A 1024x1024 texture representing 24 inches of wood grain should cover exactly 24 inches of panel regardless of door size. This prevents the visual artifact of grain that looks too fine or too coarse as dimensions change.
               </Delivers>
             </article>
 
@@ -566,10 +577,7 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
                 <div>
                   <EntryHead n="03" pill="Materials & Shaders" title="Wood Species, Patina Metals and Frosted Glass in PlayCanvas WebGL">
                     <P className="mb-4">
-                      Material fidelity is what separates a configurator that closes sales from one that clients ignore. Luxury door buyers are comparing against physical showroom visits. The WebGL render needs to hold up under that comparison.
-                    </P>
-                    <P>
-                      Three wood species account for most of the luxury entry door market in North America and the UK, each tuned with calibrated roughness and normal depth so grain character holds up under changing lighting environments.
+                      The material rendering system is what separates a convincing luxury door configurator from a generic product builder. Architects and design professionals have finely calibrated material perception. They can tell immediately whether a walnut rendering looks like walnut or like a generic brown wood texture. Getting this right requires a disciplined PBR workflow and careful mobile optimization.
                     </P>
                   </EntryHead>
                 </div>
@@ -582,52 +590,73 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
 
               <div className="space-y-8">
                 <div>
-                  <H4>Wood Species PBR Calibration</H4>
-                  <DataTable
-                    icon={FiLayers}
-                    title="Wood Species PBR Calibration"
-                    cols={[
-                      { key: 'species', label: 'Wood Species', span: 2 },
-                      { key: 'visual', label: 'Base Character', span: 4 },
-                      { key: 'pbr', label: 'PBR Parameters', span: 3, strong: true },
-                      { key: 'shader', label: 'Grain & Normal Detail', span: 3 },
-                    ]}
-                    rows={woodSpeciesRows}
-                  />
+                  <H4>PBR Texture Standards for Architectural Wood</H4>
+                  <P className="mb-4">
+                    Physical Based Rendering requires a minimum of four texture maps per material: base color (albedo), normal map, roughness map, and ambient occlusion map. For premium wood species, a fifth map for subsurface scattering approximation significantly improves the depth and warmth of the material, particularly for end grain and thin veneers.
+                  </P>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                    {pbrMaps.map((m) => (
+                      <div key={m.name} className="bg-white border border-zinc-300 rounded-none p-4 shadow-sm">
+                        <div className="font-serif font-bold text-base text-zinc-900 mb-1">{m.name}</div>
+                        <p className="text-[11px] sm:text-xs text-zinc-600 leading-relaxed">{m.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <P>
+                    For the target wood species in an architectural door line, walnut, white oak, mahogany, and Douglas fir cover the majority of US market specifications. Each species requires unique texture assets. White oak has a pronounced ray fleck in quarter sawn cuts that is a primary identification feature for architects. Walnut has a rich open grain with figure that varies from straight to highly figured crotch cuts. These characteristics must be present in the texture assets for the configurator to pass professional scrutiny.
+                  </P>
                 </div>
 
-                <Delivers label="Performance Target">
-                  Three wood species, three glass variants, and four hardware finishes delivered under 3MB total asset payload on a mid-range mobile device using{' '}
-                  <ExtDark href={LINKS.basisCompression}>PlayCanvas Basis texture compression</ExtDark> and{' '}
-                  <ExtDark href={LINKS.dracoCompression}>Draco mesh compression</ExtDark> on door geometry.
-                </Delivers>
+                <div>
+                  <H4>Keeping the Full Texture Set Under 3MB on Mobile</H4>
+                  <P className="mb-3">
+                    Mobile performance is non negotiable. A luxury door configurator will be used on iPads during site visits, on iPhones during client presentations, and on jobsite tablets in locations where cellular bandwidth is limited. The total compressed asset load for a door configuration session, including all geometry, textures, and engine assets, should target under 3MB on initial load with progressive loading of alternate material sets.
+                  </P>
+                  <P className="mb-4">
+                    PlayCanvas achieves this through a combination of techniques documented in its performance optimization guidelines.{' '}
+                    <Ext href={LINKS.basisCompression}>Basis Universal texture compression</Ext> reduces texture memory by 6 to 8 times compared to uncompressed PNG while maintaining visual quality on devices that support the format. Level of detail geometry reduces polygon count on distant or small screen elements.{' '}
+                    <Ext href={LINKS.dracoCompression}>Draco geometry compression</Ext> reduces mesh file sizes by 10 to 15 times with no visible quality loss.
+                  </P>
+                  <DataTable
+                    icon={FiLayers}
+                    title="Mobile Asset Budget for a Single Door Configuration"
+                    cols={[
+                      { key: 'item', label: 'Mobile Asset Budget', span: 8 },
+                      { key: 'size', label: 'Size', span: 4, strong: true },
+                    ]}
+                    rows={mobileBudgetRows}
+                  />
+                  <Delivers label="Why This Budget Works">
+                    This budget allows six wood species to be loaded within a 3MB total session budget.
+                  </Delivers>
+                </div>
 
                 <div>
-                  <H4>Patina Metal Finishes (Luxury Hardware)</H4>
-                  <P className="mb-3">Hardware finishes most requested in the luxury segment:</P>
+                  <H4>Rendering Patina Metals: Oil Rubbed Bronze, Unlacquered Brass, and Satin Nickel</H4>
+                  <P className="mb-4">
+                    Metal hardware materials present a different rendering challenge. Patina metals like oil rubbed bronze and unlacquered brass are not uniform. They have color variation, micro surface texture, and hand applied character that makes each piece slightly unique. In PBR terms, this means the roughness map must have significant spatial variation rather than a uniform value, and the base color map must include the color variation of the aging or patina process.
+                  </P>
                   <DataTable
                     icon={FiSliders}
                     title="Patina Metal Finishes"
                     cols={[
                       { key: 'finish', label: 'Hardware Finish', span: 3 },
-                      { key: 'tone', label: 'Visual Profile', span: 3 },
-                      { key: 'pbr', label: 'PBR Values', span: 3, strong: true },
-                      { key: 'detail', label: 'Shader Behaviour', span: 3 },
+                      { key: 'pbr', label: 'PBR Values', span: 4, strong: true },
+                      { key: 'detail', label: 'Character', span: 5 },
                     ]}
                     rows={patinaMetalRows}
                   />
                 </div>
 
                 <div className="rounded-none bg-zinc-50 border border-zinc-300 p-5 sm:p-6 shadow-sm">
-                  <H4>Glass Options (Refractive Transmission Shaders)</H4>
+                  <H4>Glass Lite Materials: Clear, Rain, Flemish, and Reed</H4>
                   <P className="mb-4">
-                    Glass in a door configurator is a transmission material, not a surface material. PlayCanvas supports a refractive transmission shader that handles:
+                    Glass in a door configurator requires a physically plausible refraction and transmission model. Full physically accurate refraction is expensive on mobile and unnecessary for door specification purposes. A practical approach uses a glass shader with a fixed refraction index approximation (IOR 1.5 for standard glass), transmission mapped to the glass geometry, and a surface normal map to simulate the texture variation of patterned glass types.
                   </P>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
-                    <Check title="Clear tempered">Full transmission, slight green tint at edge. IOR 1.52.</Check>
-                    <Check title="Frosted">Sandblasted appearance via roughness on the transmission path. Privacy without opacity.</Check>
-                    <Check title="Reed glass">Vertical cylindrical distortion via a normal map on the transmission surface.</Check>
-                    <Check title="Leaded / decorative">Rendered as a separate opaque geometry layer with colored glass sections.</Check>
+                    {glassTypes.map(([title, text]) => (
+                      <Check key={title} title={title}>{text}</Check>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -637,37 +666,38 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
             <article className="py-10 sm:py-14 border-b border-zinc-200">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 items-start md:items-center mb-8">
                 <div>
-                  <EntryHead n="04" pill="Spec Export & CPQ" title="Automated Dealer Spec Sheets and Rough-Opening Exports">
-                    <P>
-                      A configurator that produces only a screenshot is a visualization tool. A configurator that produces a machine-readable spec document is a sales tool. The difference determines whether it shortens the quote cycle or just looks good on the website.
+                  <EntryHead n="04" pill="Spec Export & CPQ" title="Automated Dealer Spec Sheets and Rough Opening Exports">
+                    <P className="mb-4">
+                      The visual experience is what sells. The data output is what delivers. A luxury door configurator that produces a beautiful 3D preview but requires a manual quoting process has only solved half the problem. The other half is the dealer workflow: generating a complete specification package that includes the rough opening dimensions, the handing (left hand or right hand inswing or outswing), the exact hardware SKUs, the finish specifications, and the pricing, all without manual data entry.
                     </P>
                   </EntryHead>
-                  <H4>What the Spec Export Contains</H4>
-                  <P className="mb-3">
-                    Every configuration session should generate a downloadable PDF spec sheet and a structured data payload. The PDF contains:
-                  </P>
+                  <H4>What a Complete Spec Sheet Contains</H4>
                   <div className="space-y-2 text-xs sm:text-sm">
-                    <Check title="Door dimensions">Width, height, thickness, rough-opening width, rough-opening height.</Check>
-                    <Check title="Handing">LH or RH, swing direction (inswing or outswing).</Check>
-                    <Check title="Wood species and finish specification">Exact species code, stain tone, and sheen level.</Check>
-                    <Check title="Glass specification">Glass type, size, and position within the door.</Check>
-                    <Check title="Hardware SKUs">Handle set model, finish, deadbolt model, hinge size and quantity, threshold specification.</Check>
-                    <Check title="Transom and sidelite dimensions">Exact rough-opening breakdown if selected.</Check>
-                    <Check title="Lead time estimate">Calculated dynamically based on species and hardware availability.</Check>
+                    {specSheetItems.map((item) => (
+                      <Check key={item}>{item}</Check>
+                    ))}
                   </div>
                 </div>
                 <div className="md:order-first">
                   <Frame
                     src={windowConfigImg}
-                    cap="Full-height walnut doors, fluted wood millwork, brass accents, and black-framed architectural glazing — every dimension and hardware SKU exported cleanly to spec"
+                    cap="Full-height walnut doors, fluted wood millwork, brass accents, and black-framed architectural glazing: every dimension and hardware SKU exported cleanly to spec"
                     alt="Luxury foyer featuring double-height walnut doors, fluted architectural millwork, brass trim, and floor-to-ceiling framed glass"
                   />
                 </div>
               </div>
 
-              <H4>CRM and Dealer Portal Integration</H4>
+              <H4>Passing Configuration Data to HubSpot</H4>
+              <P className="mb-3 max-w-4xl">
+                Every configuration session in the browser generates a structured JSON payload containing all of the above parameters. When the user clicks &quot;Get a Quote&quot; or &quot;Send to Dealer,&quot; that payload is submitted to a backend endpoint that creates a new HubSpot deal with the configuration as a custom property set. HubSpot CPQ tools can then apply pricing rules, apply dealer margin logic, and generate a formatted quote document automatically.
+              </P>
+              <P className="mb-6 max-w-4xl">
+                HubSpot&apos;s native CPQ module, which became generally available in 2024, allows product catalogs with variant SKUs to be linked to deal records. For a door configurator, the product catalog contains every combination of species, finish, hardware, and glass as a unique SKU with a list price. The configurator payload maps directly to that SKU catalog and populates the deal line items without manual entry.
+              </P>
+
+              <H4>Integration Architecture</H4>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {integrationRows.map((item, idx) => (
+                {integrationSteps.map((item, idx) => (
                   <div
                     key={item.channel}
                     className="rounded-none bg-zinc-50 border border-zinc-300 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:border-zinc-500 transition-colors"
@@ -690,9 +720,15 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
                 ))}
               </div>
 
-              <Delivers label="Proven Quote-Handoff Architecture">
-                Elipse Studio has implemented quote-handoff pipelines for B2B configurators connecting PlayCanvas front ends to CRM and CPQ back ends. The architecture is the same regardless of door, window, or millwork product type.
-              </Delivers>
+              <div className="mt-8">
+                <H4>Rough Opening Export for Contractors</H4>
+                <P className="mb-3 max-w-4xl">
+                  Architects and contractors need a different output from the configurator than the homeowner does. While the homeowner needs a visual confirmation, the contractor needs a rough opening sheet that can go directly to the framing crew. This document includes the rough opening width, height, and depth; the sill slope requirement; the nailing flange or brick mold profile; and any special shimming or leveling requirements.
+                </P>
+                <P className="max-w-4xl">
+                  The configurator generates this document as a downloadable PDF with a dimensioned plan and elevation view rendered from the 3D model at the configured dimensions. This is not a hand drawn shop drawing. It is a parametrically generated output from the same model the homeowner used to make the visual selection. The dimensions are exact. The drawing updates automatically with any configuration change.
+                </P>
+              </div>
 
               <P className="mt-5 max-w-3xl">
                 See a live PlayCanvas B2B/D2C configurator breakdown in our{' '}
@@ -705,12 +741,9 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
             <article className="py-10 sm:py-14 border-b border-zinc-200">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 items-start md:items-center mb-8">
                 <div>
-                  <EntryHead n="05" pill="Implementation Roadmap" title="Phased Rollout for Door and Window Manufacturers">
-                    <P className="mb-4">
-                      The most common mistake a building products manufacturer makes when evaluating a 3D configurator is scoping the first build too broadly. Starting with the full product catalog produces a 12-month project, a large budget, and a tool that is live after the sales team has already moved on.
-                    </P>
+                  <EntryHead n="05" pill="Implementation Roadmap" title="Phased Rollout: Starting with One Flagship Collection">
                     <P>
-                      The correct approach is a single flagship collection that proves the concept against one revenue-generating product line before expanding.
+                      Every door and window manufacturer that has built a 3D configurator has learned the same lesson: scope the first build tightly. The goal of the first version is not to represent the entire product catalog. It is to prove the workflow, build the internal capability for 3D asset production, and demonstrate ROI to the sales and marketing teams. Starting with one flagship entry door collection and doing it at a production quality standard is worth more than a comprehensive but visually mediocre first release.
                     </P>
                   </EntryHead>
                 </div>
@@ -724,7 +757,7 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 {ROLLOUT_PHASES.map((p) => (
                   <div key={p.phase} className="rounded-none bg-zinc-50 border border-zinc-300 p-5 sm:p-6 flex flex-col shadow-sm">
-                    <div className="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-zinc-300">
+                    <div className="flex items-center justify-between gap-2 mb-2 pb-3 border-b border-zinc-300">
                       <span className="font-serif font-bold text-lg text-zinc-900">{p.phase}</span>
                       <span
                         className="px-2.5 py-1 rounded-none font-mono text-[11px] font-bold uppercase tracking-wider"
@@ -733,6 +766,7 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
                         {p.timeline}
                       </span>
                     </div>
+                    <p className="font-bold text-sm text-zinc-900 mb-3">{p.title}</p>
                     <div className="space-y-2.5 text-xs sm:text-sm">
                       {p.items.map((item) => (
                         <Check key={item}>{item}</Check>
@@ -742,9 +776,22 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
                 ))}
               </div>
 
-              <Delivers label="Realistic Timeline">
-                Phase 1 builds in 10 to 14 weeks depending on asset preparation time. The largest variable is not engineering — it is the time required to produce accurate PBR textures from physical material samples. Manufacturers who already have photogrammetry-quality wood and hardware photographs move significantly faster.
+              <Delivers label="Why This Phasing Works">
+                Each phase builds on the asset library and parametric framework of the previous one. Wood species assets built for the entry door in Phase 1 are reused without modification for interior doors in Phase 3. Hardware assets are shared across the entire product line. The incremental cost of each phase is significantly lower than the first build because the foundational work is already done.
               </Delivers>
+
+              <div className="mt-8 max-w-4xl">
+                <H4>What Phase 1 ROI Looks Like</H4>
+                <P className="mb-3">
+                  The return on a Phase 1 door configurator build comes from three sources. <strong>First</strong>, it reduces the approval and revision cycle. If a typical custom door project requires three submittal rounds and each round costs two weeks and internal staff time, eliminating two rounds saves approximately four weeks per project. For a dealer with fifty projects per year, that is two hundred weeks of recovered capacity.
+                </P>
+                <P className="mb-3">
+                  <strong>Second</strong>, it increases conversion. A configurator that shows the difference between standard hardware and an upgraded lever handle in real time sells the upgrade more effectively than a hardware sample board in a showroom. Shopify&apos;s data on 3D and AR product previews found an average 94% conversion lift across merchants who added interactive 3D to product pages, making it one of the highest verified ROI figures in visual commerce.
+                </P>
+                <P>
+                  <strong>Third</strong>, it qualifies leads before they reach the sales team. A prospect who has spent twenty minutes configuring a specific door, selecting specific materials, and requesting a quote is a fundamentally different conversation than a prospect who calls with a vague question about entry doors. The sales team starts every configured lead conversation with a complete specification and a visual record of exactly what the prospect wants.
+                </P>
+              </div>
             </article>
 
             {/* Related Work (internal links) */}
@@ -770,91 +817,16 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
               </P>
             </article>
 
-            {/* FAQ */}
+            {/* Sources */}
             <article className="py-10 sm:py-14 border-b border-zinc-200">
-              <div className="max-w-4xl mx-auto">
-                <div className="text-center mb-8 sm:mb-10">
-                  <EntryHead n="06" pill="FAQ" title="Frequently Asked Questions" center>
-                    <P className="max-w-2xl mx-auto">
-                      Key technical and commercial answers on mobile WebGL performance, PBR wood fidelity, custom parametric sizing, and scoping.
-                    </P>
-                  </EntryHead>
-                </div>
-
-                <div className="space-y-3 text-left">
-                  {FAQS.map((f, idx) => {
-                    const isOpen = openFaq === idx;
-                    return (
-                      <div
-                        key={f.q}
-                        className={`rounded-none border transition-all duration-300 overflow-hidden ${
-                          isOpen
-                            ? 'bg-white border-zinc-900 shadow-sm'
-                            : 'bg-zinc-50 border-zinc-300 hover:bg-white hover:border-zinc-500'
-                        }`}
-                        style={isOpen ? { borderLeftWidth: '4px', borderLeftColor: '#3558D4' } : undefined}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                          aria-expanded={isOpen}
-                          className="w-full px-5 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
-                        >
-                          <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-                            <span
-                              className="w-8 h-8 rounded-none font-mono text-xs font-bold flex items-center justify-center shrink-0 transition-colors duration-300"
-                              style={
-                                isOpen
-                                  ? { backgroundColor: '#3558D4', color: '#FFFFFF' }
-                                  : { backgroundColor: '#E4E4E7', color: '#18181B' }
-                              }
-                            >
-                              {String(idx + 1).padStart(2, '0')}
-                            </span>
-                            <span className="font-sans font-semibold text-sm sm:text-base text-zinc-900 leading-snug">
-                              {f.q}
-                            </span>
-                          </div>
-                          <span
-                            className={`w-8 h-8 rounded-none border flex items-center justify-center shrink-0 transition-all duration-300 ${
-                              isOpen ? 'rotate-180' : ''
-                            }`}
-                            style={
-                              isOpen
-                                ? { backgroundColor: '#EFF6FF', borderColor: '#3558D4', color: '#3558D4' }
-                                : { backgroundColor: '#FFFFFF', borderColor: '#D4D4D8', color: '#52525B' }
-                            }
-                          >
-                            <FiChevronDown className="text-base" />
-                          </span>
-                        </button>
-
-                        <div
-                          className={`grid transition-all duration-300 ease-out ${
-                            isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-                          }`}
-                        >
-                          <div className="overflow-hidden">
-                            <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 sm:pl-[4.5rem]">
-                              <div className="border-t border-zinc-200 pt-3.5">
-                                <P>
-                                  {f.a}
-                                  {f.hasContactLink && (
-                                    <>
-                                      {' '}
-                                      Book at <Int href="/contact">elipsestudio.com/contact</Int>.
-                                    </>
-                                  )}
-                                </P>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+              <Pill>Sources</Pill>
+              <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-zinc-600 font-sans leading-relaxed">
+                {SOURCES.map((s) => (
+                  <li key={typeof s === 'string' ? s : s.text}>
+                    {typeof s === 'string' ? s : <Ext href={s.href}>{s.text}</Ext>}
+                  </li>
+                ))}
+              </ul>
             </article>
 
           </div>
@@ -864,10 +836,13 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
         <section className="py-10 sm:py-16 bg-white">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="font-serif font-medium text-2xl sm:text-3xl md:text-4xl text-zinc-900 leading-tight mb-4">
-              Ready to Replace 2D Elevations &amp; Spec Binders?
+              Ready to Build the Configurator for Your Door or Millwork Line?
             </h2>
+            <p className="text-zinc-600 font-sans text-xs sm:text-sm md:text-base leading-relaxed mb-4 max-w-2xl mx-auto">
+              Elipse Studio builds real time WebGL product configurators for architectural manufacturers in the US, UK, and Australia. We handle the full build: parametric geometry, PBR asset production, PlayCanvas development, dealer quote integration, and mobile optimization. If you manufacture custom doors, architectural millwork, or luxury window systems and want to eliminate the approval cycle problem, we should talk.
+            </p>
             <p className="text-zinc-600 font-sans text-xs sm:text-sm md:text-base leading-relaxed mb-8 max-w-2xl mx-auto">
-              Book a 15-minute scoping call to review your flagship door, millwork, or glazing collection, PBR material scope, parametric rules, and HubSpot or dealer portal integration.
+              Every configurator we build starts with a technical scoping session. We review your product line, your dealer workflow, your HubSpot or CRM setup, and your mobile performance requirements. We come back with a phased scope, a fixed timeline, and a clear ROI model based on your current sales cycle. No vague proposals. No hourly billing surprises.
             </p>
 
             <div className="grid grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-md sm:max-w-2xl mx-auto">
@@ -908,7 +883,7 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
             <div className="mt-12 text-center">
               <div className="font-serif italic text-2xl text-zinc-900 font-semibold mb-1">Elipse Studio</div>
               <p className="text-[11px] sm:text-xs text-zinc-500 max-w-md mx-auto leading-relaxed font-sans">
-                3D interactive experience agency delivering PlayCanvas WebGL configurators, Unreal Engine 5 simulations, architectural visualization, and B2B CPQ pipelines for clients in the US, UK, and Australia.
+                elipsestudio.com · 3D Configurators for US, UK and Australian Building Products Manufacturers
               </p>
             </div>
           </div>

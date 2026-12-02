@@ -477,7 +477,7 @@ const ProductVisualizationPage = () => {
 
         {/* Interactive Category Filter Tabs */}
         <div className="w-full max-w-6xl mx-auto flex justify-center px-2 sm:px-4 mt-7 sm:mt-9">
-          <div className="max-w-full overflow-x-auto no-scrollbar flex flex-nowrap items-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 px-2 sm:px-3 rounded-full bg-[#0E0E10] border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-xl">
+          <div className="service-filter-tabs max-w-full overflow-x-auto no-scrollbar flex flex-nowrap items-center gap-1 sm:gap-1.5 p-1 sm:p-1.5 px-2 sm:px-3 rounded-full bg-[#0E0E10] border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-xl">
             {PRODUCT_VIZ_TABS.map((tab) => {
               const isActive = activeTab === tab.id;
               return (

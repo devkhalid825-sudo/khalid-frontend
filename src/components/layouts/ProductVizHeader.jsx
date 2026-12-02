@@ -107,6 +107,7 @@ const ProductVizHeader = () => {
     { name: 'Services', href: '/services', hasSubmenu: true },
     { name: 'Work', href: '/portfolio' },
     { name: 'Industries', href: '/industries' },
+    { name: 'Clients', href: '/clients' },
     { name: 'Blogs', href: '/blog' },
     { name: 'Contact', href: '/contact' },
   ];
@@ -207,80 +208,114 @@ const ProductVizHeader = () => {
 
         {/* Full screen menu drawer */}
         <div
-          className={`fixed inset-0 bg-black transition-all duration-500 ease-in-out z-40 overflow-y-auto flex flex-col pt-24 md:pt-32 pb-8 ${isMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
+          className={`fixed inset-0 bg-black transition-all duration-500 ease-in-out z-40 overflow-y-auto overscroll-contain flex flex-col pt-16 sm:pt-20 pb-4 ${isMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
             }`}
         >
-          {isMenuOpen && (
-            <></>
-          )}
-
-          <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-20 mt-auto mb-auto">
-            <ul className="grid grid-cols-1 max-h-[900px]:grid-cols-2 gap-x-16 gap-y-1 max-h-[900px]:gap-y-0.5">
-              {menuItems.map((item, index) => (
-                <li key={index} className="group">
-                  {item.hasSubmenu ? (
-                    <>
-                      <button
-                        onClick={() => setServicesOpen(!servicesOpen)}
-                        className="text-white text-2xl md:text-4xl lg:text-5xl max-h-[900px]:text-xs max-h-[900px]:sm:text-sm max-h-[900px]:md:text-base max-h-[900px]:lg:text-lg font-bold hover:text-[#4169E1] transition-colors duration-300 relative inline-flex items-center gap-2 leading-tight font-sans bg-transparent border-none cursor-pointer text-left"
-                      >
-                        <span>{item.name}</span>
-                        <svg
-                          className="w-4 h-4 md:w-6 md:h-6 text-[#4169E1] transition-transform duration-300 select-none flex-shrink-0"
-                          style={{ transform: servicesOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
+          <div className="relative z-10 flex-1 min-h-0 w-full max-w-7xl mx-auto px-5 sm:px-10 md:px-16 lg:px-20 flex items-center">
+            <div className="w-full py-2 sm:py-4 grid grid-cols-1 md:grid-cols-[minmax(0,auto)_minmax(0,1fr)] md:gap-x-14 lg:gap-x-24 items-center">
+              <ul
+                className="flex flex-col w-full md:w-auto"
+                style={{ gap: 'clamp(0.35rem, 1.35dvh, 0.85rem)' }}
+              >
+                {menuItems.map((item, index) => (
+                  <li key={index} className="group">
+                    {item.hasSubmenu ? (
+                      <>
+                        <button
+                          onClick={() => setServicesOpen(!servicesOpen)}
+                          style={{ fontSize: 'clamp(1.35rem, min(4.1dvh, 6.5vw), 2.85rem)', lineHeight: 1.12 }}
+                          className="text-white font-bold hover:text-[#4169E1] transition-colors duration-300 relative inline-flex items-center gap-2 font-sans bg-transparent border-none outline-none focus:outline-none cursor-pointer text-left whitespace-nowrap py-0.5"
                         >
-                          <polyline points="6 9 12 15 18 9" />
-                        </svg>
-                      </button>
-                      <div
-                        className={`overflow-hidden transition-all duration-300 ${servicesOpen ? 'max-h-[320px] opacity-100 mt-0.5' : 'max-h-0 opacity-0'
-                          }`}
-                      >
-                        <div className="pl-3 md:pl-4 border-l-2 border-[#4169E1]/30 space-y-0.5 max-h-[900px]:space-y-0 max-h-[220px] overflow-y-auto pr-2 scrollbar-thin [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:bg-[#3558D4] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent">
-                          {serviceSubItems.map((sub, i) => (
-                            <Link
-                              key={i}
-                              href={sub.href}
-                              onClick={() => {
-                                setIsMenuOpen(false);
-                                setServicesOpen(false);
-                              }}
-                              className="block text-white/80 text-sm md:text-base lg:text-lg max-h-[900px]:text-[10px] max-h-[900px]:sm:text-xs font-medium hover:text-[#4169E1] transition-colors duration-200"
-                            >
-                              {sub.name}
-                            </Link>
-                          ))}
+                          <span>{item.name}</span>
+                          <svg
+                            className="w-4 h-4 md:w-5 md:h-5 text-[#4169E1] transition-transform duration-300 select-none flex-shrink-0"
+                            style={{ transform: servicesOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                          >
+                            <polyline points="6 9 12 15 18 9" />
+                          </svg>
+                        </button>
+                        <div
+                          className={`md:hidden overflow-hidden transition-all duration-300 ${servicesOpen ? 'max-h-[30dvh] opacity-100 mt-1.5' : 'max-h-0 opacity-0'
+                            }`}
+                        >
+                          <div className="pl-3 border-l-2 border-[#4169E1]/40 space-y-1 max-h-[28dvh] overflow-y-auto pr-2 scrollbar-thin [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:bg-[#3558D4] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-track]:bg-transparent">
+                            {serviceSubItems.map((sub, i) => (
+                              <Link
+                                key={i}
+                                href={sub.href}
+                                onClick={() => {
+                                  setIsMenuOpen(false);
+                                  setServicesOpen(false);
+                                }}
+                                className="block text-white/80 text-xs sm:text-sm font-medium hover:text-[#4169E1] transition-colors duration-200 py-0.5"
+                              >
+                                {sub.name}
+                              </Link>
+                            ))}
+                          </div>
                         </div>
-                      </div>
-                    </>
-                  ) : (item.name === 'Contact' || item.name === 'Contact Us') ? (
-                    <Link
-                      href={item.href}
-                      onClick={() => setIsMenuOpen(false)}
-                      className="inline-flex items-center justify-center -ml-5 sm:-ml-6 md:-ml-7 px-5 sm:px-6 md:px-7 py-2 sm:py-2.5 md:py-3 rounded-full bg-[#3558D4] hover:bg-[#2A48B8] text-white text-xl sm:text-2xl md:text-3xl lg:text-4xl max-h-[900px]:text-xs max-h-[900px]:sm:text-sm max-h-[900px]:md:text-base font-bold transition-all duration-300 shadow-[0_4px_25px_rgba(65,105,225,0.45)] hover:shadow-[0_4px_30px_rgba(65,105,225,0.7)] hover:scale-105 my-1.5 gap-2"
-                    >
-                      <span>Contact Us</span>
-                      <span className="text-sm md:text-lg">→</span>
-                    </Link>
-                  ) : (
-                    <Link
-                      href={item.href}
-                      onClick={() => setIsMenuOpen(false)}
-                      className="text-white text-2xl md:text-4xl lg:text-5xl max-h-[900px]:text-xs max-h-[900px]:sm:text-sm max-h-[900px]:md:text-base max-h-[900px]:lg:text-lg font-bold hover:text-[#4169E1] transition-colors duration-300 relative inline-block leading-tight font-sans"
-                    >
-                      {item.name}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ul>
+                      </>
+                    ) : (item.name === 'Contact' || item.name === 'Contact Us') ? (
+                      <Link
+                        href={item.href}
+                        onClick={() => setIsMenuOpen(false)}
+                        style={{ fontSize: 'clamp(0.95rem, min(2.4dvh, 4.2vw), 1.35rem)' }}
+                        className="inline-flex items-center justify-center px-6 md:px-7 py-2 sm:py-2.5 rounded-full bg-[#3558D4] hover:bg-[#2A48B8] text-white font-bold transition-all duration-300 shadow-[0_4px_25px_rgba(65,105,225,0.45)] hover:shadow-[0_4px_30px_rgba(65,105,225,0.7)] hover:scale-105 mt-1.5 sm:mt-2 gap-2 whitespace-nowrap"
+                      >
+                        <span>Contact Us</span>
+                        <span className="text-sm md:text-base">→</span>
+                      </Link>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        onClick={() => setIsMenuOpen(false)}
+                        style={{ fontSize: 'clamp(1.35rem, min(4.1dvh, 6.5vw), 2.85rem)', lineHeight: 1.12 }}
+                        className="text-white font-bold hover:text-[#4169E1] transition-colors duration-300 relative inline-block font-sans whitespace-nowrap py-0.5"
+                      >
+                        {item.name}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+
+              <div
+                className={`hidden md:block transition-all duration-300 border-l border-white/15 pl-8 lg:pl-12 ${
+                  servicesOpen
+                    ? 'opacity-100 translate-x-0 pointer-events-auto'
+                    : 'opacity-0 -translate-x-3 pointer-events-none select-none'
+                }`}
+                aria-hidden={!servicesOpen}
+              >
+                <p className="text-xs font-sans uppercase tracking-[0.2em] text-[#4169E1] font-semibold mb-4">
+                  Our Services
+                </p>
+                <ul className="flex flex-col space-y-3">
+                  {serviceSubItems.map((sub, i) => (
+                    <li key={i}>
+                      <Link
+                        href={sub.href}
+                        tabIndex={servicesOpen ? 0 : -1}
+                        onClick={() => {
+                          setIsMenuOpen(false);
+                          setServicesOpen(false);
+                        }}
+                        className="inline-block font-sans text-white/85 text-base lg:text-xl font-semibold hover:text-[#4169E1] transition-colors duration-200 py-0.5"
+                      >
+                        {sub.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </nav>

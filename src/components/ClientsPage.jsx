@@ -7,13 +7,10 @@ import Header from './layouts/Header';
 import Footer from './layouts/Footer';
 import ClientReviews from './features/ClientReviews';
 import { useTheme } from './providers/ThemeProvider';
-import { getImgSrc } from '../utils/api';
-
-import heroShowcaseRaw from '../assets/About-page/spatial-commerce.webp';
+import { HERO_ASSETS } from '@/constants/assets';
 
 const CALENDLY_URL = 'https://calendly.com/bilal-lania-elipsestudio/15-mins-meeting';
 const FALLBACK_BLURB = 'Immersive 3D, VR and interactive work delivered by Elipse Studio.';
-const HERO_IMAGE = getImgSrc(heroShowcaseRaw);
 const LOGO_TEXT_PREFIX = 'logo-text:';
 
 const parseTextLogo = (val = '') => {
@@ -69,94 +66,61 @@ const ClientsPage = ({ clients: clientList = [], reviews = [] }) => {
 
   return (
     <div
-      data-nav={isLight ? 'light' : 'dark'}
-      className={`w-full min-h-screen overflow-x-hidden transition-colors duration-300 selection:bg-[#3558D4]/30 selection:text-white ${isLight ? 'bg-white text-zinc-900' : 'bg-black text-white'
+      className={`w-full min-h-screen overflow-x-hidden transition-colors duration-300 font-sans selection:bg-[#3558D4]/30 selection:text-white ${isLight ? 'bg-white text-zinc-900' : 'bg-black text-white'
         }`}
     >
-      <Header darkHero={!isLight} lightHero={isLight} />
+      {/* ══════ HERO (INDUSTRIES FULL-BLEED VR VIDEO STYLE) ══════ */}
+      <section className="clients-hero-section keep-dark-hero relative min-h-screen px-6 md:px-16 pt-[140px] pb-[3.5rem] flex flex-col justify-between overflow-hidden">
+        <div className="absolute inset-0 bg-black" />
+        <video
+          poster="/assets/ElipseImages/projects/VR1.webp"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src="/assets/ElipseImages/videos/VR.webm" type="video/webm" />
+          <source src={HERO_ASSETS.videos.vr} type="video/mp4" />
+        </video>
+        {/* Top fade so the header stays crystal clear over the video */}
+        <div
+          className="absolute inset-x-0 top-0 h-36 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 100%)',
+          }}
+        />
+        <Header darkHero={true} />
 
-      {/* ══════ HERO ══════ */}
-      <section
-        className={`relative overflow-hidden px-4 sm:px-6 md:px-10 lg:px-14 xl:px-16 pt-28 sm:pt-32 md:pt-36 pb-16 sm:pb-24 border-b transition-colors duration-300 ${
-          isLight ? 'bg-white border-zinc-200/80' : 'bg-black border-white/10'
-        }`}
-      >
-        <div className="relative z-10 max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left: Headline, copy & CTAs */}
-          <div className="lg:col-span-7 text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase font-mono bg-[#3558D4]/10 border border-[#4169E1]/25 text-[#4169E1] mb-6">
-              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-              </svg>
-              <span>Our Clients</span>
-            </div>
+        <div className="relative z-10 mt-auto max-w-[900px]">
+          <h1 className="text-white font-bold tracking-tight leading-[1.05] text-[clamp(2.5rem,6vw,5.5rem)] mb-6 drop-shadow-[0_2px_16px_rgba(0,0,0,0.65)]">
+            5+ Years of Over Delivering<span className="text-[#4169E1]">.</span>
+          </h1>
 
-            <h1
-              className={`text-[clamp(2.5rem,5.2vw,4.5rem)] font-bold tracking-[-0.04em] leading-[1.04] mb-6 sm:mb-7 ${
-                isLight ? 'text-zinc-900' : 'text-white'
-              }`}
+          <p className="text-white/90 text-base md:text-lg font-light leading-relaxed max-w-[700px] mb-8 drop-shadow-[0_1px_12px_rgba(0,0,0,0.75)]">
+            100+ active clients and a 92% retention rate, earned through AI-augmented delivery that compounds value across every engagement.
+          </p>
+
+          <div className="flex flex-wrap gap-3">
+            <a
+              data-track-id="clients-calendly-hero"
+              href={CALENDLY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-[#3558D4] hover:bg-[#2A48B8] active:scale-95 text-white px-7 py-3.5 rounded-full text-sm font-semibold transition-all shadow-lg shadow-[#4169E1]/30"
             >
-              <span className="block">5+ Years of</span>
-              <span
-                className={`block ${
-                  isLight
-                    ? 'text-[#3558D4]'
-                    : 'bg-gradient-to-r from-white via-[#8ca8ff] to-[#4169E1] bg-clip-text text-transparent'
-                }`}
-              >
-                Over Delivering.
-              </span>
-            </h1>
-
-            <p
-              className={`text-base sm:text-lg md:text-[1.2rem] leading-[1.7] font-normal max-w-[34rem] mb-8 sm:mb-10 ${
-                isLight ? 'text-zinc-600' : 'text-zinc-300'
-              }`}
+              <span>Schedule a Call</span>
+              <FiArrowRight />
+            </a>
+            <Link
+              href="/portfolio"
+              className="industries-hero-btn inline-flex items-center justify-center gap-2 border border-white/25 hover:border-white/55 text-white px-7 py-3.5 rounded-full text-sm font-semibold transition-all"
             >
-              100+ active clients and a 92% retention rate, earned through AI-augmented delivery that compounds value across every engagement.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3.5">
-              <a
-                data-track-id="clients-calendly-hero"
-                href={CALENDLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#3558D4] hover:bg-[#2A48B8] active:scale-95 text-white font-semibold text-sm shadow-lg shadow-[#3558D4]/30 transition-all"
-              >
-                <span>Schedule a Call</span>
-                <FiArrowRight />
-              </a>
-              <Link
-                href="/portfolio"
-                className={`inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border active:scale-95 font-semibold text-sm transition-all ${
-                  isLight
-                    ? 'border-zinc-300 bg-white hover:bg-zinc-100 text-zinc-800'
-                    : 'border-white/20 bg-white/[0.03] hover:bg-white/10 text-white'
-                }`}
-              >
-                Explore Work
-              </Link>
-            </div>
-          </div>
-
-          {/* Right: Clean studio spatial commerce showcase */}
-          <div className="lg:col-span-5 relative">
-            <div
-              className={`group relative w-full max-w-[440px] mx-auto lg:ml-auto aspect-[3/4] rounded-3xl overflow-hidden border transition-all duration-300 ${
-                isLight
-                  ? 'bg-zinc-100 border-zinc-200 shadow-[0_24px_56px_-18px_rgba(15,23,42,0.22)]'
-                  : 'bg-[#0E0E10] border-white/15 shadow-[0_30px_70px_-20px_rgba(0,0,0,0.9)]'
-              }`}
-            >
-              <img
-                src={HERO_IMAGE}
-                alt="Elipse Studio interactive 3D configurator showroom presentation"
-                loading="eager"
-                decoding="async"
-                className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
-              />
-            </div>
+              Explore Work
+            </Link>
           </div>
         </div>
       </section>

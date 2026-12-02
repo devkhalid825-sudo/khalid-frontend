@@ -132,8 +132,8 @@ const staticArticleMetadata = {
     ogImage: `${SITE_URL}/assets/ElipseImages/blogs/blogs-Ar.webp`,
   },
   'custom-door-millwork-window-3d-configurator-2026': {
-    title: '3D Configurators for Luxury Doors, Architectural Millwork & Custom Windows (2026 Guide) | Elipse Studio',
-    description: 'Commercial scoping guide for custom entry door manufacturers, architectural millwork shops, and luxury window brands: parametric stile/rail rules, world-space wood grain PBR, patina hardware, frosted glass, and automated dealer spec sheets in PlayCanvas WebGL.',
+    title: '3D Configurators for Luxury Doors, Architectural Millwork and Custom Windows (2027 Guide) | Elipse Studio',
+    description: 'Wood grain PBR, hardware and dealer quotes: how to build a WebGL 3D configurator for luxury doors, architectural millwork and custom windows, with parametric rules, mobile performance targets and HubSpot quote workflow.',
     keywords: [
       'custom door 3d configurator',
       'architectural millwork 3d builder',
@@ -1286,27 +1286,7 @@ function staticArticleSchemas(slugStr, meta) {
   }
 
   if (slugStr === 'custom-door-millwork-window-3d-configurator-2026') {
-    extraSchemas = [
-      buildFaqSchema([
-        {
-          q: 'Does a door configurator work on mobile?',
-          a: 'Yes. PlayCanvas WebGL runs in the mobile browser without an app install. Under 3MB asset payload (Basis and Draco compressed) loads in under 4 seconds on a 4G connection. Touch controls handle rotation, zoom, and option selection.',
-        },
-        {
-          q: 'How accurate are the wood grain renders compared to physical samples?',
-          a: 'PBR renders under calibrated lighting conditions are close enough to inform a material decision for most buyers. They are not a substitute for a physical sample when the final finish approval is a contractual milestone. The configurator eliminates the preliminary back-and-forth and reduces physical samples requested per project.',
-        },
-        {
-          q: 'Can the configurator handle custom sizes outside standard ranges?',
-          a: 'Yes. The parametric rules define minimum and maximum values. A custom size field can accept any dimension within structural limits. The spec sheet flags non-standard sizes for fabrication review before the quote is committed.',
-        },
-        {
-          q: 'What does it cost to build a door configurator with Elipse Studio?',
-          a: 'Scope and pricing depend on number of product variants, number of material options, and CRM integration complexity. The fastest way to get an accurate number is a 15-minute scoping call. Book at elipsestudio.com/contact.',
-        },
-      ]),
-      authorSchema,
-    ];
+    extraSchemas = [authorSchema];
   }
 
   if (isAnamorphicBillboard) extraSchemas = [anamorphicBillboardFaq, authorSchema];
