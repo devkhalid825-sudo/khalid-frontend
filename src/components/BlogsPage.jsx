@@ -56,6 +56,7 @@ import pakStreamingCardRaw from '../assets/blogs-image/elipsestudio.com.hyperrea
 import headwearCardRaw from '../assets/web-app-ui/cap.webp';
 import mrTrainingCardRaw from '../assets/blogs-image/elipsestudio.com.hyperrealestate-20260522-223450.jpg';
 import luxuryDoorsCardRaw from '../assets/About-page/modern-villas.webp';
+import autoRestomodCardRaw from '../assets/About-page/newkia.webp';
 
 const configuratorBlogs = getImgSrc(configuratorBlogsRaw);
 const golfCart = getImgSrc(golfCartRaw);
@@ -77,6 +78,7 @@ const mrTrainingCard = getImgSrc(mrTrainingCardRaw);
 const headwearCard = getImgSrc(headwearCardRaw);
 const pakStreamingCard = getImgSrc(pakStreamingCardRaw);
 const luxuryDoorsCard = getImgSrc(luxuryDoorsCardRaw);
+const autoRestomodCard = getImgSrc(autoRestomodCardRaw);
 const matterportCard = getImgSrc(matterportCardRaw);
 const timBarth = getImgSrc(timBarthRaw);
 const leapCard = getImgSrc(leapCardRaw);
@@ -108,6 +110,15 @@ const staticImages = {
 };
 
 const staticPosts = [
+    {
+        id: 'static-ue5-webgl-automotive-configurators-dealerships-restomod-2027',
+        title: 'Unreal Engine 5 and WebGL Automotive Configurators for Dealerships and Restomod Builders: Paint Shaders, Trim Bundles and Studio Lighting (2027 Guide)',
+        excerpt: 'Commercial scoping guide comparing PlayCanvas WebGL and UE5 Pixel Streaming for bespoke automotive configurators: metallic paint shaders, carbon weave, cockpit views, rule validation and HubSpot or Salesforce build-sheet integration for dealerships and restomod builders.',
+        image: autoRestomodCard,
+        date: 'DECEMBER 3, 2026',
+        category: 'Automotive Configurator',
+        url: '/blog/ue5-webgl-automotive-configurators-dealerships-restomod-2027',
+    },
     {
         id: 'static-custom-door-millwork-window-3d-configurator-2026',
         title: '3D Configurators for Luxury Doors, Architectural Millwork & Custom Windows: Wood Grain PBR, Hardware & Dealer Quotes',

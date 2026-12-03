@@ -3,6 +3,7 @@ import { apiCall, SITE_URL } from '@/utils/api';
 export const dynamic = 'force-dynamic';
 
 const staticBlogSlugs = [
+  'ue5-webgl-automotive-configurators-dealerships-restomod-2027',
   'custom-door-millwork-window-3d-configurator-2026',
   'unreal-engine-virtual-tour-vs-matterport-off-plan-real-estate-2026',
   'custom-headwear-teamwear-3d-configurator-playcanvas-2026',

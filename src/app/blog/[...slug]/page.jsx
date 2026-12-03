@@ -64,6 +64,7 @@ const staticArticles = {
   'custom-headwear-teamwear-3d-configurator-playcanvas-2026': dynamic(() => import('@/components/articles/HeadwearTeamwearConfiguratorArticle')),
   'cross-platform-vr-architecture-runtime-pak-streaming-quest-3-2026': dynamic(() => import('@/components/articles/CrossPlatformVrPakStreamingArticle')),
   'custom-door-millwork-window-3d-configurator-2026': dynamic(() => import('@/components/articles/LuxuryDoorsMillworkConfiguratorArticle')),
+  'ue5-webgl-automotive-configurators-dealerships-restomod-2027': dynamic(() => import('@/components/articles/AutomotiveRestomodConfiguratorArticle')),
   'why-product-photography-budget-3d-rendering-2026': dynamic(() => import('@/components/articles/WhyProductPhotographyBudgetArticle')),
   '3d-animation-services-uk-2026': dynamic(() => import('@/components/articles/UkAnimationServicesArticle')),
   'interactive-web-experiences-au-2026': dynamic(() => import('@/components/articles/AuInteractiveWebArticle')),
@@ -130,6 +131,19 @@ const staticArticleMetadata = {
     ],
     canonical: `${SITE_URL}/blog/cross-platform-vr-architecture-runtime-pak-streaming-quest-3-2026`,
     ogImage: `${SITE_URL}/assets/ElipseImages/blogs/blogs-Ar.webp`,
+  },
+  'ue5-webgl-automotive-configurators-dealerships-restomod-2027': {
+    title: 'Unreal Engine 5 and WebGL Automotive Configurators for Dealerships and Restomod Builders: Paint Shaders, Trim Bundles and Studio Lighting (2027 Guide) | Elipse Studio',
+    description: 'Compare PlayCanvas WebGL and UE5 Pixel Streaming for automotive configurators: metallic paint shaders, carbon weave, interior cockpit views, rule validation and CRM integration for dealerships and restomod builders in the US, UK and Australia.',
+    keywords: [
+      'automotive 3d configurator unreal engine',
+      'restomod car 3d builder',
+      'dealership 3d vehicle customizer',
+      'car paint pbr shader webgl',
+      'Elipse Studio',
+    ],
+    canonical: `${SITE_URL}/blog/ue5-webgl-automotive-configurators-dealerships-restomod-2027`,
+    ogImage: `${SITE_URL}/assets/About-page/newkia.webp`,
   },
   'custom-door-millwork-window-3d-configurator-2026': {
     title: '3D Configurators for Luxury Doors, Architectural Millwork and Custom Windows (2027 Guide) | Elipse Studio',
@@ -859,6 +873,7 @@ function staticArticleSchemas(slugStr, meta) {
   const isNewOctober = isInteractive3d || isUkArchViz || isArProduct || isCadToWebgl || isAutomotiveConfigurator || isAuProductConfigurator;
 
   const getPublishedDate = () => {
+    if (slugStr === 'ue5-webgl-automotive-configurators-dealerships-restomod-2027') return '2026-12-03';
     if (slugStr === 'custom-door-millwork-window-3d-configurator-2026') return '2026-11-30';
     if (slugStr === 'custom-headwear-teamwear-3d-configurator-playcanvas-2026') return '2026-11-27';
     if (slugStr === 'cross-platform-vr-architecture-runtime-pak-streaming-quest-3-2026') return '2026-11-27';
@@ -1285,7 +1300,7 @@ function staticArticleSchemas(slugStr, meta) {
     ];
   }
 
-  if (slugStr === 'custom-door-millwork-window-3d-configurator-2026') {
+  if (slugStr === 'custom-door-millwork-window-3d-configurator-2026' || slugStr === 'ue5-webgl-automotive-configurators-dealerships-restomod-2027') {
     extraSchemas = [authorSchema];
   }
 

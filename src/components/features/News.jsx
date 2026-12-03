@@ -41,6 +41,7 @@ import pakStreamingCardRaw from '../../assets/blogs-image/elipsestudio.com.hyper
 import headwearCardRaw from '../../assets/web-app-ui/cap.webp';
 import mrTrainingCardRaw from '../../assets/blogs-image/elipsestudio.com.hyperrealestate-20260522-223450.jpg';
 import luxuryDoorsCardRaw from '../../assets/About-page/modern-villas.webp';
+import autoRestomodCardRaw from '../../assets/About-page/newkia.webp';
 
 const configuratorBlogsImg = getImgSrc(configuratorBlogsRaw);
 const kumarImg = getImgSrc(kumarRaw);
@@ -72,6 +73,7 @@ const mrTrainingCard = getImgSrc(mrTrainingCardRaw);
 const headwearCard = getImgSrc(headwearCardRaw);
 const pakStreamingCard = getImgSrc(pakStreamingCardRaw);
 const luxuryDoorsCard = getImgSrc(luxuryDoorsCardRaw);
+const autoRestomodCard = getImgSrc(autoRestomodCardRaw);
 const matterportCard = getImgSrc(matterportCardRaw);
 const timBarth = getImgSrc(timBarthRaw);
 
@@ -138,6 +140,15 @@ const News = ({ initialBlogs = null }) => {
   }, []);
 
   const staticPosts = [
+    {
+      id: 'ue5-webgl-automotive-configurators-dealerships-restomod-2027',
+      title: 'Unreal Engine 5 and WebGL Automotive Configurators for Dealerships and Restomod Builders: Paint Shaders, Trim Bundles and Studio Lighting (2027 Guide)',
+      image: autoRestomodCard,
+      date: 'DECEMBER 3, 2026',
+      category: 'Automotive Configurator',
+      readTime: '12 min read',
+      url: '/blog/ue5-webgl-automotive-configurators-dealerships-restomod-2027',
+    },
     {
       id: 'custom-door-millwork-window-3d-configurator-2026',
       title: '3D Configurators for Luxury Doors, Architectural Millwork & Custom Windows: Wood Grain PBR, Hardware & Dealer Quotes',
