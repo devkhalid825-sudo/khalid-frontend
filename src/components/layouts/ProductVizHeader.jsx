@@ -107,7 +107,7 @@ const ProductVizHeader = () => {
     { name: 'Services', href: '/services', hasSubmenu: true },
     { name: 'Work', href: '/portfolio' },
     { name: 'Industries', href: '/industries' },
-    { name: 'Clients', href: '/clients' },
+    // { name: 'Clients', href: '/clients' }, // hidden from menu for now
     { name: 'Blogs', href: '/blog' },
     { name: 'Contact', href: '/contact' },
   ];

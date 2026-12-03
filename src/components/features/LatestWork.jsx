@@ -433,7 +433,7 @@ const BrowseHeader = ({ value, onChange, isLightMode, subtitle = '', isHero = fa
         className={`text-[40px] sm:text-6xl md:text-7xl lg:text-[84px] font-semibold tracking-[-0.045em] leading-[1.02] ${subtitle ? 'mb-4 sm:mb-5' : 'mb-7 md:mb-10'}`}
       >
         <span className={isLightMode ? 'text-zinc-900' : 'text-white'}>
-          Browse<span className="text-[#4169E1]">.</span> By category.
+          Browse<span className="text-[#4169E1]">.</span> <span className="opacity-65">By category.</span>
         </span>
       </HeadingTag>
 

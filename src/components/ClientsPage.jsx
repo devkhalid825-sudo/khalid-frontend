@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { FiArrowRight, FiChevronDown } from 'react-icons/fi';
+import { FiArrowRight } from 'react-icons/fi';
 import Header from './layouts/Header';
 import Footer from './layouts/Footer';
 import ClientReviews from './features/ClientReviews';
@@ -25,6 +25,12 @@ const parseTextLogo = (val = '') => {
     return raw;
   }
 };
+
+const STATS = [
+  { value: '5', suffix: '+', label: 'Years delivering' },
+  { value: '100', suffix: '+', label: 'Active clients' },
+  { value: '92', suffix: '%', label: 'Client retention' },
+];
 
 const caseStudyHref = (slug) => {
   const clean = typeof slug === 'string' ? slug.trim() : '';
@@ -70,7 +76,7 @@ const ClientsPage = ({ clients: clientList = [], reviews = [] }) => {
         }`}
     >
       {/* ══════ HERO VIDEO (CLEAN FULL-BLEED VR VIDEO) ══════ */}
-      <section className="clients-hero-section keep-dark-hero relative w-full h-[52vh] sm:h-[65vh] md:h-[76vh] lg:h-[82vh] min-h-[320px] max-h-[860px] overflow-hidden bg-black">
+      <section className="clients-hero-section keep-dark-hero relative w-full h-[78vh] sm:h-[80vh] lg:h-[88vh] min-h-[520px] max-h-[900px] overflow-hidden bg-black">
         <div className="absolute inset-0 bg-black" />
         <video
           poster="/assets/ElipseImages/projects/VR1.webp"
@@ -93,57 +99,62 @@ const ClientsPage = ({ clients: clientList = [], reviews = [] }) => {
               'linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 100%)',
           }}
         />
-        <Header darkHero={true} />
-      </section>
+        {/* Bottom scrim so the copy reads cleanly over the video */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.55) 62%, rgba(0,0,0,0.9) 100%), linear-gradient(90deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 65%)',
+          }}
+        />
 
-      {/* ══════ HERO INTRO TEXT (BELOW VIDEO, ALIGNED WITH .home-container) ══════ */}
-      <section
-        className={`w-full pt-12 sm:pt-16 md:pt-20 pb-2 sm:pb-4 transition-colors duration-300 ${
-          isLight ? 'bg-white' : 'bg-black'
-        }`}
-      >
-        <div className="home-container">
-          <div className="max-w-[900px] text-left">
-            <h1
-              className={`font-bold tracking-[-0.03em] leading-[1.06] text-[clamp(2.25rem,5.2vw,4.75rem)] mb-5 sm:mb-6 ${
-                isLight ? 'text-zinc-900' : 'text-white'
-              }`}
-            >
-              5+ Years of Over Delivering<span style={{ color: '#4169E1' }}>.</span>
-            </h1>
+        {/* ══════ HERO COPY OVERLAID ON VIDEO ══════ */}
+        <div className="absolute inset-x-0 bottom-0 z-10 pb-8 sm:pb-12 lg:pb-14">
+          <div className="home-container">
+            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+              <div className="max-w-[760px] text-left">
+                <h1 className="font-bold tracking-[-0.03em] leading-[1.05] text-[clamp(2rem,5vw,4.25rem)] text-white mb-4 sm:mb-5 drop-shadow-[0_2px_20px_rgba(0,0,0,0.45)]">
+                  5+ Years of Over Delivering<span style={{ color: '#4169E1' }}>.</span>
+                </h1>
+                <p className="ch-copy hidden sm:block text-base md:text-lg leading-relaxed text-white/80 max-w-[600px] mb-6">
+                  100+ active clients and a 92% retention rate, earned through AI-augmented delivery that compounds value across every engagement.
+                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    data-track-id="clients-calendly-hero"
+                    href={CALENDLY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ch-btn-primary inline-flex items-center justify-center gap-2 bg-[#3558D4] hover:bg-[#2A48B8] active:scale-95 text-white px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-sm font-semibold transition-all shadow-lg shadow-[#4169E1]/40"
+                  >
+                    <span>Schedule a Call</span>
+                    <FiArrowRight />
+                  </a>
+                  <Link
+                    href="/portfolio"
+                    className="ch-btn-ghost inline-flex items-center justify-center gap-2 border border-white/30 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-sm font-semibold active:scale-95 transition-all"
+                  >
+                    Explore Work
+                  </Link>
+                </div>
+              </div>
 
-            <p
-              className={`text-base sm:text-lg md:text-xl font-normal leading-relaxed max-w-[700px] mb-7 sm:mb-8 ${
-                isLight ? 'text-zinc-600' : 'text-zinc-300'
-              }`}
-            >
-              100+ active clients and a 92% retention rate, earned through AI-augmented delivery that compounds value across every engagement.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3.5">
-              <a
-                data-track-id="clients-calendly-hero"
-                href={CALENDLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-[#3558D4] hover:bg-[#2A48B8] active:scale-95 text-white px-7 py-3.5 rounded-full text-sm font-semibold transition-all shadow-lg shadow-[#4169E1]/30"
-              >
-                <span>Schedule a Call</span>
-                <FiArrowRight />
-              </a>
-              <Link
-                href="/portfolio"
-                className={`inline-flex items-center justify-center gap-2 border px-7 py-3.5 rounded-full text-sm font-semibold active:scale-95 transition-all ${
-                  isLight
-                    ? 'border-zinc-300 bg-white hover:bg-zinc-100 text-zinc-900'
-                    : 'border-white/25 hover:border-white/55 bg-white/[0.03] hover:bg-white/10 text-white'
-                }`}
-              >
-                Explore Work
-              </Link>
+              {/* Glass stats card (desktop) */}
+              <div className="ch-stats hidden lg:grid grid-cols-3 divide-x divide-white/15 pt-6">
+                {STATS.map((st) => (
+                  <div key={st.label} className="pl-7 pr-10 text-left">
+                    <div className="ch-num text-5xl font-bold tracking-tight leading-none text-white">
+                      {st.value}
+                      <span className="ch-accent" style={{ color: '#6f93ff' }}>{st.suffix}</span>
+                    </div>
+                    <div className="ch-label mt-2 text-xs font-medium text-white/65 whitespace-nowrap">{st.label}</div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
+        <Header darkHero={true} />
       </section>
 
       {/* ══════ CLIENT REVIEWS ══════ */}
@@ -155,39 +166,38 @@ const ClientsPage = ({ clients: clientList = [], reviews = [] }) => {
       >
         {/* ══════ FILTER + GRID ══════ */}
         <section className="home-container">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-end gap-6 mb-10 sm:mb-12">
-            <div className="relative w-full md:w-64 flex-shrink-0">
-              <label htmlFor="client-industry" className="sr-only">Filter clients by industry</label>
-              <select
-                id="client-industry"
-                value={industry}
-                onChange={(e) => setIndustry(e.target.value)}
-                className={`w-full appearance-none rounded-lg border px-4 py-3 pr-10 text-sm focus:outline-none focus:border-[#3558D4] focus:ring-2 focus:ring-[#3558D4]/20 transition-colors ${isLight
-                  ? 'border-zinc-300 bg-white text-zinc-900'
-                  : 'border-white/15 bg-[#111114] text-white'
-                  }`}
-              >
-                {industries.map((i) => (
-                  <option
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-8 sm:mb-10">
+            <h2 className={`text-2xl sm:text-3xl font-bold tracking-tight ${isLight ? 'text-zinc-900' : 'text-white'}`}>
+              Brands we build with<span style={{ color: '#4169E1' }}>.</span>
+            </h2>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter clients by industry">
+              {industries.map((i) => {
+                const on = i === industry;
+                return (
+                  <button
                     key={i}
-                    value={i}
-                    className={isLight ? 'bg-white text-zinc-900' : 'bg-[#111114] text-white'}
+                    type="button"
+                    onClick={() => setIndustry(i)}
+                    aria-pressed={on}
+                    className={`rounded-full border px-4 py-2 text-xs sm:text-sm font-semibold transition-all active:scale-95 ${
+                      on
+                        ? 'bg-[#3558D4] border-[#3558D4] text-white shadow-md shadow-[#3558D4]/25'
+                        : isLight
+                          ? 'border-zinc-300 bg-white text-zinc-700 hover:border-[#3558D4] hover:text-[#3558D4]'
+                          : 'border-white/15 bg-white/[0.03] text-zinc-300 hover:border-white/40 hover:text-white'
+                    }`}
                   >
                     {i}
-                  </option>
-                ))}
-              </select>
-              <FiChevronDown
-                className={`pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 ${isLight ? 'text-zinc-500' : 'text-zinc-400'
-                  }`}
-              />
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {visible.map((c) => {
-              const cardClass = `group flex flex-col rounded-2xl border p-6 sm:p-8 transition-all duration-300 ${isLight
-                ? 'border-[#3558D4]/35 bg-white hover:border-[#3558D4] hover:shadow-[0_12px_32px_-12px_rgba(53,88,212,0.35)]'
+              const cardClass = `group flex flex-col rounded-2xl border p-6 sm:p-8 transition-all duration-300 hover:-translate-y-1 ${isLight
+                ? 'border-zinc-200 bg-white hover:border-[#3558D4] hover:shadow-[0_12px_32px_-12px_rgba(53,88,212,0.35)]'
                 : 'border-white/10 bg-[#111114] hover:border-[#4169E1]/60 hover:shadow-[0_16px_36px_-14px_rgba(65,105,225,0.28)]'
                 }`;
               const cardContent = (
