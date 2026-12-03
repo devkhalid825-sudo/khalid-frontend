@@ -406,7 +406,7 @@ const mapReviews = (data) =>
   });
 
 
-const ClientReviews = ({ initialReviews = null }) => {
+const ClientReviews = ({ initialReviews = null, hideHeader = false }) => {
   const [reviews, setReviews] = useState(initialReviews ? mapReviews(initialReviews) : []);
   const [activeIdx, setActiveIdx] = useState(0);
   const [muted, setMuted] = useState(true);
@@ -486,6 +486,7 @@ const ClientReviews = ({ initialReviews = null }) => {
       className="voices-section w-full pt-14 sm:pt-18 md:pt-24 lg:pt-28 pb-16 md:pb-24 lg:pb-28 overflow-hidden relative"
     >
       <style dangerouslySetInnerHTML={{ __html: VOICES_CSS }} />
+      {!hideHeader && (
       <div className="home-container relative flex justify-between items-center gap-2 mb-6 md:mb-10">
         <div className="text-left">
           <h2 className="text-2xl md:text-4xl lg:text-[44px] font-semibold tracking-[-0.02em] leading-[1.1]">
@@ -501,6 +502,7 @@ const ClientReviews = ({ initialReviews = null }) => {
           View Work
         </Link>
       </div>
+      )}
 
       {/* Centered carousel: active card in the middle, neighbours blurred and scaled down */}
       <div

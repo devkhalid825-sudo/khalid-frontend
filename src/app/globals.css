@@ -3212,3 +3212,54 @@ html:not(.light) .clients-hero-section .ch-label { color: rgba(255,255,255,0.6) 
 html .clients-hero-section .ch-stats,
 html.light .clients-hero-section .ch-stats,
 html:not(.light) .clients-hero-section .ch-stats { background: none !important; border: 0 !important; border-top: 1px solid rgba(255,255,255,0.28) !important; border-radius: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* Theme toggle over any transparent, dark-hero header in Day mode: keep it white-on-dark
+   (previously fell back to a 5% black tint + dark icon, which read as a muddy grey circle). */
+html.light header.text-white:not(.header-scrolled):not(.header-menu-open) .site-theme-toggle,
+html.light .keep-dark-hero header:not(.header-scrolled):not(.header-menu-open) .site-theme-toggle {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  color: #ffffff !important;
+}
+html.light header.text-white:not(.header-scrolled):not(.header-menu-open) .site-theme-toggle svg,
+html.light .keep-dark-hero header:not(.header-scrolled):not(.header-menu-open) .site-theme-toggle svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+html.light header.text-white:not(.header-scrolled):not(.header-menu-open) .site-theme-toggle svg circle,
+html.light header.text-white:not(.header-scrolled):not(.header-menu-open) .site-theme-toggle svg path,
+html.light .keep-dark-hero header:not(.header-scrolled):not(.header-menu-open) .site-theme-toggle svg circle,
+html.light .keep-dark-hero header:not(.header-scrolled):not(.header-menu-open) .site-theme-toggle svg path {
+  fill: #ffffff !important;
+}
+html.light header.text-white:not(.header-scrolled):not(.header-menu-open) .site-theme-toggle svg line,
+html.light .keep-dark-hero header:not(.header-scrolled):not(.header-menu-open) .site-theme-toggle svg line {
+  stroke: #ffffff !important;
+}
+
+/* Day mode, transparent header with dark text sitting over a hero image/video:
+   a 5% tint turns into a muddy grey disc over the media. Give the toggle a solid
+   white disc with a dark icon so it reads on any backdrop. */
+html.light header:not(.text-white):not(.header-scrolled):not(.header-menu-open) .site-theme-toggle {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  color: #0c101c !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+html.light header:not(.text-white):not(.header-scrolled):not(.header-menu-open) .site-theme-toggle:hover {
+  background-color: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Day mode, header attached (white bar after scrolling): toggle gets a clean white disc. */
+html.light header.header-scrolled:not(.header-menu-open) .site-theme-toggle {
+  background-color: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.18) !important;
+  color: #0c101c !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html.light header.header-scrolled:not(.header-menu-open) .site-theme-toggle:hover {
+  background-color: #f4f4f5 !important;
+  border-color: rgba(0, 0, 0, 0.35) !important;
+}

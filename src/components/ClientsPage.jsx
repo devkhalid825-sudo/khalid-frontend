@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { FiArrowRight } from 'react-icons/fi';
 import Header from './layouts/Header';
@@ -44,6 +44,17 @@ const caseStudyHref = (slug) => {
 const ClientsPage = ({ clients: clientList = [], reviews = [] }) => {
   const { isLight } = useTheme();
   const [industry, setIndustry] = useState('All industries');
+  const [ddOpen, setDdOpen] = useState(false);
+  const ddRef = useRef(null);
+
+  useEffect(() => {
+    if (!ddOpen) return undefined;
+    const onDown = (e) => { if (ddRef.current && !ddRef.current.contains(e.target)) setDdOpen(false); };
+    const onKey = (e) => { if (e.key === 'Escape') setDdOpen(false); };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey); };
+  }, [ddOpen]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -158,7 +169,7 @@ const ClientsPage = ({ clients: clientList = [], reviews = [] }) => {
       </section>
 
       {/* ══════ CLIENT REVIEWS ══════ */}
-      <ClientReviews initialReviews={Array.isArray(reviews) && reviews.length > 0 ? reviews : null} />
+      <ClientReviews hideHeader initialReviews={Array.isArray(reviews) && reviews.length > 0 ? reviews : null} />
 
       <div
         className={`pt-2 sm:pt-4 pb-12 sm:pb-20 transition-colors duration-300 ${isLight ? 'bg-white' : 'bg-black'
@@ -170,27 +181,51 @@ const ClientsPage = ({ clients: clientList = [], reviews = [] }) => {
             <h2 className={`text-2xl sm:text-3xl font-bold tracking-tight ${isLight ? 'text-zinc-900' : 'text-white'}`}>
               Brands we build with<span style={{ color: '#4169E1' }}>.</span>
             </h2>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter clients by industry">
-              {industries.map((i) => {
-                const on = i === industry;
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => setIndustry(i)}
-                    aria-pressed={on}
-                    className={`rounded-full border px-4 py-2 text-xs sm:text-sm font-semibold transition-all active:scale-95 ${
-                      on
-                        ? 'bg-[#3558D4] border-[#3558D4] text-white shadow-md shadow-[#3558D4]/25'
-                        : isLight
-                          ? 'border-zinc-300 bg-white text-zinc-700 hover:border-[#3558D4] hover:text-[#3558D4]'
-                          : 'border-white/15 bg-white/[0.03] text-zinc-300 hover:border-white/40 hover:text-white'
-                    }`}
-                  >
-                    {i}
-                  </button>
-                );
-              })}
+            <div className="relative w-full sm:w-64" ref={ddRef}>
+              <button
+                type="button"
+                onClick={() => setDdOpen((o) => !o)}
+                aria-haspopup="listbox"
+                aria-expanded={ddOpen}
+                aria-label="Filter clients by industry"
+                className={`w-full flex items-center justify-between gap-3 rounded-full border px-5 py-2.5 text-sm font-semibold transition-all ${
+                  isLight
+                    ? 'border-zinc-300 bg-white text-zinc-800 hover:border-[#3558D4]'
+                    : 'border-white/15 bg-white/[0.04] text-white hover:border-white/40'
+                } ${ddOpen ? '!border-[#3558D4]' : ''}`}
+              >
+                <span className="truncate">{industry}</span>
+                <svg className={`w-4 h-4 flex-shrink-0 transition-transform ${ddOpen ? 'rotate-180' : ''}`} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5" /></svg>
+              </button>
+              {ddOpen && (
+                <ul
+                  role="listbox"
+                  className={`absolute right-0 left-0 top-full mt-2 z-30 max-h-72 overflow-auto rounded-2xl border p-1.5 shadow-xl ${
+                    isLight ? 'border-zinc-200 bg-white' : 'border-white/10 bg-[#111114]'
+                  }`}
+                >
+                  {industries.map((i) => {
+                    const on = i === industry;
+                    return (
+                      <li key={i} role="option" aria-selected={on}>
+                        <button
+                          type="button"
+                          onClick={() => { setIndustry(i); setDdOpen(false); }}
+                          className={`w-full text-left rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
+                            on
+                              ? 'bg-[#3558D4] text-white'
+                              : isLight
+                                ? 'text-zinc-700 hover:bg-zinc-100'
+                                : 'text-zinc-300 hover:bg-white/10'
+                          }`}
+                        >
+                          {i}
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
             </div>
           </div>
 
