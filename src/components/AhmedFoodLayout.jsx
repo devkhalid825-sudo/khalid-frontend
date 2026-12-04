@@ -217,17 +217,16 @@ const StoryBlockRow = ({
 
   const textColumn = (
     <div
-      className={`space-y-4 min-w-0 ${
-        hasImage
-          ? isReel
-            ? isLeft
-              ? 'md:order-2'
-              : 'md:order-1'
-            : isLeft
-              ? 'lg:order-2'
-              : 'lg:order-1'
-          : ''
-      }`}
+      className={`space-y-4 min-w-0 ${hasImage
+        ? isReel
+          ? isLeft
+            ? 'md:order-2'
+            : 'md:order-1'
+          : isLeft
+            ? 'lg:order-2'
+            : 'lg:order-1'
+        : ''
+        }`}
     >
       {block.tag && (
         <span className={`inline-block text-xs sm:text-[13px] font-semibold tracking-[0.14em] uppercase ${isLight ? 'text-[#2563EB]' : 'text-[#4169E1]'}`}>
@@ -258,16 +257,14 @@ const StoryBlockRow = ({
   if (isReel) {
     return (
       <div
-        className={`w-full max-w-6xl mx-auto md:px-6 lg:px-8 grid grid-cols-1 gap-8 md:gap-10 lg:gap-12 xl:gap-16 items-center ${
-          isLeft
-            ? 'md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] lg:grid-cols-[minmax(0,310px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,340px)_minmax(0,1fr)]'
-            : 'md:grid-cols-[minmax(0,1fr)_minmax(0,260px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,310px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,340px)]'
-        }`}
+        className={`w-full max-w-6xl mx-auto md:px-6 lg:px-8 grid grid-cols-1 gap-8 md:gap-10 lg:gap-12 xl:gap-16 items-center ${isLeft
+          ? 'md:grid-cols-[minmax(0,260px)_minmax(0,1fr)] lg:grid-cols-[minmax(0,310px)_minmax(0,1fr)] xl:grid-cols-[minmax(0,340px)_minmax(0,1fr)]'
+          : 'md:grid-cols-[minmax(0,1fr)_minmax(0,260px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,310px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,340px)]'
+          }`}
       >
         <div
-          className={`relative w-full md:max-w-[260px] lg:max-w-[310px] xl:max-w-[340px] mx-auto md:mx-0 aspect-[9/16] rounded-2xl overflow-hidden border bg-black shadow-2xl group ${
-            isLight ? 'border-neutral-200' : 'border-white/10'
-          } ${isLeft ? 'md:order-1' : 'md:order-2'}`}
+          className={`relative w-full md:max-w-[260px] lg:max-w-[310px] xl:max-w-[340px] mx-auto md:mx-0 aspect-[9/16] rounded-2xl overflow-hidden border bg-black shadow-2xl group ${isLight ? 'border-neutral-200' : 'border-white/10'
+            } ${isLeft ? 'md:order-1' : 'md:order-2'}`}
         >
           {blockKind === 'youtube' ? (
             <CleanReelYoutube
@@ -291,13 +288,11 @@ const StoryBlockRow = ({
   return (
     <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-14 items-center">
       <div
-        className={`w-full rounded-2xl overflow-hidden border ${
-          isLight
-            ? `border-neutral-200 ${blockKind === 'image' ? 'bg-neutral-100' : 'bg-black'}`
-            : `border-white/10 ${blockKind === 'image' ? 'bg-[#1A1A1A]' : 'bg-black'}`
-        } shadow-2xl ${blockKind === 'image' ? 'aspect-[16/10] sm:aspect-video' : 'aspect-video'} relative group ${
-          isLeft ? 'lg:order-1' : 'lg:order-2'
-        }`}
+        className={`w-full rounded-2xl overflow-hidden border ${isLight
+          ? `border-neutral-200 ${blockKind === 'image' ? 'bg-neutral-100' : 'bg-black'}`
+          : `border-white/10 ${blockKind === 'image' ? 'bg-[#1A1A1A]' : 'bg-black'}`
+          } shadow-2xl ${blockKind === 'image' ? 'aspect-[16/10] sm:aspect-video' : 'aspect-video'} relative group ${isLeft ? 'lg:order-1' : 'lg:order-2'
+          }`}
       >
         <PublicMediaItem
           rawSrc={block.image}
@@ -1538,23 +1533,21 @@ const AhmedFoodLayout = ({
 
             return (
               <>
-                <div className={`w-full items-center relative mt-2 sm:mt-4 mb-4 sm:mb-6 ${
-                  isCompactHeroLayout
-                    ? 'flex flex-col items-center lg:flex-row lg:items-center lg:justify-center lg:gap-8 xl:gap-12'
-                    : hasLeftColumn || hasRightColumn
-                      ? 'lg:grid lg:grid-cols-12 lg:gap-6 xl:gap-8 2xl:gap-10 flex flex-col items-center'
-                      : 'flex flex-col items-center justify-center max-w-[1040px] xl:max-w-[1250px] 2xl:max-w-[1450px] min-[2200px]:max-w-[1750px] mx-auto'
+                <div className={`w-full items-center relative mt-2 sm:mt-4 mb-4 sm:mb-6 ${isCompactHeroLayout
+                  ? 'flex flex-col items-center lg:flex-row lg:items-center lg:justify-center lg:gap-8 xl:gap-12'
+                  : hasLeftColumn || hasRightColumn
+                    ? 'lg:grid lg:grid-cols-12 lg:gap-6 xl:gap-8 2xl:gap-10 flex flex-col items-center'
+                    : 'flex flex-col items-center justify-center max-w-[1040px] xl:max-w-[1250px] 2xl:max-w-[1450px] min-[2200px]:max-w-[1750px] mx-auto'
                   }`}>
 
                   {/* Left Column: Only rendered if explicitly provided */}
                   {hasLeftColumn && (
-                    <div className={`hidden lg:flex ${
-                      isCompactHeroLayout
-                        ? 'lg:w-[220px] xl:w-[250px] shrink-0'
-                        : hasRightColumn
-                          ? 'lg:col-span-2 w-full'
-                          : 'lg:col-span-3 w-full'
-                    } text-center lg:text-left space-y-3 px-1 sm:px-0 min-w-0 flex-col items-center lg:items-start`}>
+                    <div className={`hidden lg:flex ${isCompactHeroLayout
+                      ? 'lg:w-[220px] xl:w-[250px] shrink-0'
+                      : hasRightColumn
+                        ? 'lg:col-span-2 w-full'
+                        : 'lg:col-span-3 w-full'
+                      } text-center lg:text-left space-y-3 px-1 sm:px-0 min-w-0 flex-col items-center lg:items-start`}>
                       <div className={`w-9 h-9 rounded-full ${isLight ? 'bg-blue-50 border-blue-100 text-[#2563EB]' : 'bg-blue-950/40 border-blue-900/50 text-[#4169E1]'} border flex items-center justify-center text-lg shadow-sm mx-auto lg:mx-0`}>
                         💡
                       </div>
@@ -1565,14 +1558,13 @@ const AhmedFoodLayout = ({
                   )}
 
                   {/* Center Column: Media Player Container */}
-                  <div className={`${
-                    isCompactHeroLayout
-                      ? 'w-full lg:w-auto shrink-0'
-                      : hasLeftColumn && hasRightColumn
-                        ? 'lg:col-span-8 w-full'
-                        : hasLeftColumn || hasRightColumn
-                          ? 'lg:col-span-9 w-full'
-                          : 'w-full'
+                  <div className={`${isCompactHeroLayout
+                    ? 'w-full lg:w-auto shrink-0'
+                    : hasLeftColumn && hasRightColumn
+                      ? 'lg:col-span-8 w-full'
+                      : hasLeftColumn || hasRightColumn
+                        ? 'lg:col-span-9 w-full'
+                        : 'w-full'
                     } relative flex flex-col items-center justify-center px-0 sm:px-0`}>
                     {/* Circular backdrop glow */}
                     <div className={`absolute w-80 h-80 sm:w-[34rem] sm:h-[34rem] lg:w-[44rem] lg:h-[44rem] 2xl:w-[54rem] 2xl:h-[54rem] min-[2200px]:w-[64rem] min-[2200px]:h-[64rem] ${isLight ? 'bg-neutral-100 border-neutral-200/60' : 'bg-white/[0.03] border-white/5'} rounded-full -z-10 border flex items-center justify-center pointer-events-none`}>
@@ -1582,11 +1574,10 @@ const AhmedFoodLayout = ({
                     {/* Media Card Container */}
                     <div
                       style={heroContainerStyle}
-                      className={`relative rounded-2xl overflow-hidden shadow-2xl border-2 sm:border-4 ${
-                        isLight
-                          ? 'border-white bg-gradient-to-br from-neutral-100 via-white to-neutral-200'
-                          : 'border-zinc-800 bg-gradient-to-br from-[#141414] via-[#0D0D0D] to-black'
-                      } z-10 transition-colors duration-300 ${heroContainerSizeClass}`}
+                      className={`relative rounded-2xl overflow-hidden shadow-2xl border-2 sm:border-4 ${isLight
+                        ? 'border-white bg-gradient-to-br from-neutral-100 via-white to-neutral-200'
+                        : 'border-zinc-800 bg-gradient-to-br from-[#141414] via-[#0D0D0D] to-black'
+                        } z-10 transition-colors duration-300 ${heroContainerSizeClass}`}
                     >
                       {!isAutoFitDirectVideo && (
                         <div
@@ -1604,9 +1595,8 @@ const AhmedFoodLayout = ({
                             {!isHeroVideoReady && (
                               <div
                                 aria-hidden="true"
-                                className={`absolute inset-0 z-0 pointer-events-none animate-pulse ${
-                                  isLight ? 'bg-neutral-200/50' : 'bg-white/[0.04]'
-                                }`}
+                                className={`absolute inset-0 z-0 pointer-events-none animate-pulse ${isLight ? 'bg-neutral-200/50' : 'bg-white/[0.04]'
+                                  }`}
                               />
                             )}
                             <video
@@ -1634,9 +1624,8 @@ const AhmedFoodLayout = ({
                               onLoadedData={(e) => markHeroReady(e.currentTarget)}
                               onCanPlay={(e) => markHeroReady(e.currentTarget)}
                               onPlaying={(e) => markHeroReady(e.currentTarget)}
-                              className={`absolute inset-0 z-10 w-full h-full object-contain bg-transparent transition-opacity duration-300 ${
-                                isHeroVideoReady ? 'opacity-100' : 'opacity-0'
-                              }`}
+                              className={`absolute inset-0 z-10 w-full h-full object-contain bg-transparent transition-opacity duration-300 ${isHeroVideoReady ? 'opacity-100' : 'opacity-0'
+                                }`}
                             />
                           </>
                         ) : (
@@ -1663,13 +1652,12 @@ const AhmedFoodLayout = ({
 
                   {/* Right Column: Only rendered if explicitly provided */}
                   {hasRightColumn && (
-                    <div className={`hidden lg:flex ${
-                      isCompactHeroLayout
-                        ? 'lg:w-[240px] xl:w-[275px] shrink-0'
-                        : hasLeftColumn
-                          ? 'lg:col-span-2 w-full'
-                          : 'lg:col-span-3 w-full'
-                    } text-center lg:text-left flex-col items-center lg:items-start justify-center space-y-2 lg:pl-1 px-1 sm:px-0`}>
+                    <div className={`hidden lg:flex ${isCompactHeroLayout
+                      ? 'lg:w-[240px] xl:w-[275px] shrink-0'
+                      : hasLeftColumn
+                        ? 'lg:col-span-2 w-full'
+                        : 'lg:col-span-3 w-full'
+                      } text-center lg:text-left flex-col items-center lg:items-start justify-center space-y-2 lg:pl-1 px-1 sm:px-0`}>
                       <div className={`flex gap-1 ${isLight ? 'text-[#2563EB]' : 'text-[#4169E1]'} justify-center lg:justify-start text-sm sm:text-base`}>
                         {[...Array(starsCount)].map((_, i) => <span key={i}>★</span>)}
                       </div>

@@ -57,6 +57,7 @@ import headwearCardRaw from '../assets/web-app-ui/cap.webp';
 import mrTrainingCardRaw from '../assets/blogs-image/elipsestudio.com.hyperrealestate-20260522-223450.jpg';
 import luxuryDoorsCardRaw from '../assets/About-page/modern-villas.webp';
 import autoRestomodCardRaw from '../assets/About-page/newkia.webp';
+import gsplatCardRaw from '../assets/ElipseImages/personal/Digital twins.webp';
 
 const configuratorBlogs = getImgSrc(configuratorBlogsRaw);
 const golfCart = getImgSrc(golfCartRaw);
@@ -79,6 +80,7 @@ const headwearCard = getImgSrc(headwearCardRaw);
 const pakStreamingCard = getImgSrc(pakStreamingCardRaw);
 const luxuryDoorsCard = getImgSrc(luxuryDoorsCardRaw);
 const autoRestomodCard = getImgSrc(autoRestomodCardRaw);
+const gsplatCard = getImgSrc(gsplatCardRaw);
 const matterportCard = getImgSrc(matterportCardRaw);
 const timBarth = getImgSrc(timBarthRaw);
 const leapCard = getImgSrc(leapCardRaw);
@@ -110,6 +112,15 @@ const staticImages = {
 };
 
 const staticPosts = [
+    {
+        id: 'static-gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027',
+        title: 'Gaussian Splatting vs Traditional 3D Modeling for Real Estate and Construction Site Twins (2027 Guide)',
+        excerpt: 'Where one-click cloud splatting fails on active sites, what local training can recover, and when a hybrid of drone context and UE5 modelling wins, with delivery formats, streaming costs and budget guidance.',
+        image: gsplatCard,
+        date: 'DECEMBER 4, 2026',
+        category: 'Site Twins',
+        url: '/blog/gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027',
+    },
     {
         id: 'static-ue5-webgl-automotive-configurators-dealerships-restomod-2027',
         title: 'Unreal Engine 5 and WebGL Automotive Configurators for Dealerships and Restomod Builders: Paint Shaders, Trim Bundles and Studio Lighting (2027 Guide)',

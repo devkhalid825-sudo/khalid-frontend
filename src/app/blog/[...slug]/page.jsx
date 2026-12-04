@@ -7,6 +7,7 @@ import { MultiJsonLd } from '@/components/seo/JsonLd';
 import dynamic from 'next/dynamic';
 
 const staticArticles = {
+  'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027': dynamic(() => import('@/components/articles/GaussianSplattingSiteTwinsArticle')),
   'unreal-engine-virtual-tour-vs-matterport-off-plan-real-estate-2026': dynamic(() => import('@/components/articles/MatterportVsUe5OffPlanArticle')),
   'mixed-reality-passthrough-multi-user-vr-training-trade-energy-2026': dynamic(() => import('@/components/articles/MrVrTrainingEnergyArticle')),
   'industrial-equipment-hardware-3d-configurator-2026': dynamic(() => import('@/components/articles/IndustrialEquipmentConfiguratorArticle')),
@@ -76,6 +77,20 @@ const staticArticles = {
 };
 
 const staticArticleMetadata = {
+  'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027': {
+    title: 'Gaussian Splatting vs Traditional 3D Modeling for Real Estate and Construction Site Twins (2027 Guide) | Elipse Studio',
+    description: 'Technical and commercial buyer guide comparing drone-captured 3D Gaussian Splatting against traditional 3D modeling in Unreal Engine 5 for property developers, contractors and archviz teams. Covers cloud vs local splatting, hybrid UE5 workflows, stakeholder delivery and site-type scoping.',
+    keywords: [
+      'gaussian splatting real estate 3d',
+      '3dgs vs photogrammetry archviz',
+      'drone capture unreal engine 5 twin',
+      '3d construction site visualization',
+      'Elipse Studio',
+      'Bilal Lania',
+    ],
+    canonical: `${SITE_URL}/blog/gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027`,
+    ogImage: `${SITE_URL}/assets/About-page/villas.webp`,
+  },
   'unreal-engine-virtual-tour-vs-matterport-off-plan-real-estate-2026': {
     title: 'Interactive 3D Virtual Tours vs Matterport for Luxury Real Estate & Off-Plan Pre-Sales (2026 Comparison Guide) | Elipse Studio',
     description: 'Unreal Engine 5 real-time walkthroughs vs Matterport 360 scans: which technology sells off-plan penthouses and masterplanned communities before groundbreaking? Covers 6DOF, material swapping, Meta Quest home delivery and PAK streaming.',
@@ -873,6 +888,7 @@ function staticArticleSchemas(slugStr, meta) {
   const isNewOctober = isInteractive3d || isUkArchViz || isArProduct || isCadToWebgl || isAutomotiveConfigurator || isAuProductConfigurator;
 
   const getPublishedDate = () => {
+    if (slugStr === 'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027') return '2026-12-04';
     if (slugStr === 'ue5-webgl-automotive-configurators-dealerships-restomod-2027') return '2026-12-03';
     if (slugStr === 'custom-door-millwork-window-3d-configurator-2026') return '2026-11-30';
     if (slugStr === 'custom-headwear-teamwear-3d-configurator-playcanvas-2026') return '2026-11-27';
@@ -1300,7 +1316,7 @@ function staticArticleSchemas(slugStr, meta) {
     ];
   }
 
-  if (slugStr === 'custom-door-millwork-window-3d-configurator-2026' || slugStr === 'ue5-webgl-automotive-configurators-dealerships-restomod-2027') {
+  if (slugStr === 'custom-door-millwork-window-3d-configurator-2026' || slugStr === 'ue5-webgl-automotive-configurators-dealerships-restomod-2027' || slugStr === 'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027') {
     extraSchemas = [authorSchema];
   }
 
