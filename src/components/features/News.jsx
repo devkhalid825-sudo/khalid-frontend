@@ -102,7 +102,9 @@ const mapBlogs = (data) =>
         .toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
         .toUpperCase(),
     category: b.category,
+    // The home page precomputes readTime and omits `content`.
     readTime:
+      b.readTime ||
       Math.max(
         1,
         Math.ceil(

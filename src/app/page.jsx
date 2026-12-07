@@ -1,7 +1,7 @@
 import Home from '@/components/features/Home';
 import { buildMetadata } from '@/seo/metadata';
 import { SITE_URL } from '@/utils/api';
-import { getFeaturedCaseStudies, getProjects } from '@/services/projectService';
+import { getProjects } from '@/services/projectService';
 import { getReviews } from '@/services/reviewService';
 import { getBlogs } from '@/services/blogService';
 import { getSocialMedia } from '@/services/socialMediaService';
@@ -66,9 +66,20 @@ export function generateMetadata() {
   };
 }
 
+// Everything passed to <Home> (a client component) is serialised into the HTML,
+// so send only the fields the cards render — not full article / case-study bodies.
+const pick = (item, keys) => Object.fromEntries(keys.map((k) => [k, item[k]]));
+
+const PROJECT_CARD_FIELDS = ['id', 'title', 'category', 'image', 'path', 'description', 'metaDescription', 'video', 'heroVideo', 'previewVideo'];
+const BLOG_CARD_FIELDS = ['id', 'title', 'image', 'date', 'createdAt', 'category', 'slug'];
+
+const toBlogCard = (blog) => {
+  const words = (blog.content || '').replace(/<[^>]*>/g, '').split(/\s+/).filter(Boolean).length;
+  return { ...pick(blog, BLOG_CARD_FIELDS), readTime: `${Math.max(1, Math.ceil(words / 200))} min read` };
+};
+
 export default async function Page() {
-  const [featured, projects, reviews, blogs, socialMedia] = await Promise.all([
-    getFeaturedCaseStudies(),
+  const [projects, reviews, blogs, socialMedia] = await Promise.all([
     getProjects(),
     getReviews(),
     getBlogs(),
@@ -79,10 +90,9 @@ export default async function Page() {
     <>
       <MultiJsonLd schemas={[schema, breadcrumb, homepageFaqSchema].filter(Boolean)} />
       <Home
-        initialFeatured={featured}
-        initialProjects={projects}
+        initialProjects={projects?.map((p) => pick(p, PROJECT_CARD_FIELDS))}
         initialReviews={reviews}
-        initialBlogs={blogs}
+        initialBlogs={blogs?.map(toBlogCard)}
         initialSocialMedia={socialMedia}
       />
     </>
