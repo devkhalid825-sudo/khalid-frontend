@@ -416,7 +416,21 @@ const ClientReviews = ({ initialReviews = null, hideHeader = false }) => {
   const [aspects, setAspects] = useState({});
   const aspectOf = (r) => aspects[reviewKey(r)] || guessAspect(r.video);
 
+  const [nearScreen, setNearScreen] = useState(false);
   useEffect(() => {
+    const section = sectionRef.current;
+    if (!section || nearScreen) return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setNearScreen(true); },
+      { rootMargin: '600px 0px' }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [nearScreen, count]);
+
+  useEffect(() => {
+    // Probing loads video metadata, so wait until the section is close.
+    if (!nearScreen) return undefined;
     let cancelled = false;
     reviews.forEach((r) => {
       const key = reviewKey(r);
@@ -427,7 +441,7 @@ const ClientReviews = ({ initialReviews = null, hideHeader = false }) => {
     });
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reviews]);
+  }, [reviews, nearScreen]);
 
   const goTo = useCallback(
     (i) => {

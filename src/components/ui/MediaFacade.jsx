@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import Image from 'next/image';
 
 const getYouTubeId = (url) => {
@@ -88,12 +88,27 @@ export default function MediaFacade({
 
   // `isActive` players wait for the scroll-idle queue; a click mounts instantly.
   const [idleReady, setIdleReady] = useState(false);
+  // Auto-play players also wait until they are near the screen, so below-the-fold
+  // embeds (~1 MB of YouTube JS each) stay out of the initial load.
+  const facadeRef = useRef(null);
+  const [nearScreen, setNearScreen] = useState(false);
   useEffect(() => {
-    if (!isActive) return undefined;
+    const el = facadeRef.current;
+    if (!isActive || nearScreen || !el) return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setNearScreen(true); },
+      { rootMargin: '200px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isActive, nearScreen]);
+
+  useEffect(() => {
+    if (!isActive || !nearScreen) return undefined;
     let alive = true;
     const cancel = scheduleMount(() => { if (alive) setIdleReady(true); });
     return () => { alive = false; cancel(); setIdleReady(false); };
-  }, [isActive]);
+  }, [isActive, nearScreen]);
 
   const shouldRenderPlayer = mounted && ((isActive && idleReady) || userActivated);
 
@@ -149,6 +164,7 @@ export default function MediaFacade({
   // Lightweight Facade Placeholder: Zero GPU / decoder allocation
   return (
     <div
+      ref={facadeRef}
       role="button"
       tabIndex={0}
       aria-label={`Play ${title}`}

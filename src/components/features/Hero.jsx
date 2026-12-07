@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import Header from '../layouts/Header';
 import { HERO_ASSETS } from '@/constants/assets';
 import { useTheme } from '@/components/providers/ThemeProvider';
+import { useIsDesktop, usePageLoaded } from '@/hooks/useDeferredMedia';
 
 const firstSlidePosterMobile = HERO_ASSETS.images.mobilePoster;
 const firstSlidePosterDesktop = HERO_ASSETS.images.desktopPoster;
@@ -59,6 +60,13 @@ const MOBILE_SLIDES = DESKTOP_SLIDES.filter((s) => s.id !== 'gabani');
 
 const Hero = () => {
   const { isLight } = useTheme();
+
+  // Both heroes are in the HTML (CSS hides one), so videos are only mounted for
+  // the visible one, after page load. Hidden <video autoplay> still downloads.
+  const isDesktop = useIsDesktop();
+  const pageLoaded = usePageLoaded();
+  const showMobileVideo = pageLoaded && isDesktop === false;
+  const showDesktopVideo = pageLoaded && isDesktop === true;
 
   // Desktop Carousel State
   const [desktopIndex, setDesktopIndex] = useState(0);
@@ -117,7 +125,7 @@ const Hero = () => {
         video.play().catch(() => { });
       });
     }
-  }, [desktopIndex, isMuted]);
+  }, [desktopIndex, isMuted, showDesktopVideo]);
 
   return (
     <>
@@ -131,19 +139,32 @@ const Hero = () => {
         {/* Edge-to-Edge Video Container (Strict 16:9 - No Side Cropping) */}
         <div className="relative w-full aspect-video overflow-hidden bg-black">
           {/* Active Mobile Video (Uses Desktop Slides) */}
-          <video
-            ref={mobileVideoRef}
-            key={currentMobileSlide.video}
-            src={currentMobileSlide.video}
-            poster={mobileIndex === 0 ? (currentMobileSlide.poster || firstSlidePosterDesktop) : undefined}
-            autoPlay
-            playsInline
-            webkit-playsinline="true"
-            muted
-            loop={MOBILE_SLIDES.length === 1}
-            onEnded={handleMobileNext}
-            className="w-full h-full object-contain"
-          />
+          {/* LCP image: painted from the server HTML, before any video bytes */}
+          {mobileIndex === 0 && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={currentMobileSlide.poster || firstSlidePosterDesktop}
+              alt=""
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-contain"
+            />
+          )}
+          {showMobileVideo && (
+            <video
+              ref={mobileVideoRef}
+              key={currentMobileSlide.video}
+              src={currentMobileSlide.video}
+              poster={mobileIndex === 0 ? (currentMobileSlide.poster || firstSlidePosterDesktop) : undefined}
+              autoPlay
+              playsInline
+              webkit-playsinline="true"
+              muted
+              loop={MOBILE_SLIDES.length === 1}
+              onEnded={handleMobileNext}
+              className="relative w-full h-full object-contain"
+            />
+          )}
         </div>
 
         <h1 className="sr-only">
@@ -220,15 +241,17 @@ const Hero = () => {
                 onClick={handleDesktopPrev}
                 className="desktop-hero-side-card absolute left-[-2%] xl:left-[0%] 2xl:left-[0.5%] h-[90%] max-h-[760px] 2xl:max-h-[960px] aspect-[9/16] max-w-[260px] 2xl:max-w-[320px] bg-black rounded-[14px] sm:rounded-[18px] lg:rounded-[22px] overflow-hidden opacity-80 hover:opacity-100 transition-all duration-300 cursor-pointer shadow-2xl border border-white/20 pointer-events-auto group"
               >
-                <video
-                  key={`prev-${prevDesktopSlide.video}`}
-                  src={prevDesktopSlide.video}
-                  className="w-full h-full object-cover pointer-events-none filter blur-[1.5px] scale-105 brightness-90 transition-transform duration-500 group-hover:scale-100"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                />
+                {showDesktopVideo && (
+                  <video
+                    key={`prev-${prevDesktopSlide.video}`}
+                    src={prevDesktopSlide.video}
+                    className="w-full h-full object-cover pointer-events-none filter blur-[1.5px] scale-105 brightness-90 transition-transform duration-500 group-hover:scale-100"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                  />
+                )}
                 {/* Soft Light Gradient Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-r from-black/20 via-black/8 to-transparent pointer-events-none" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10 pointer-events-none" />
@@ -239,18 +262,29 @@ const Hero = () => {
                 className="desktop-hero-center-card relative bg-black rounded-[18px] sm:rounded-[22px] lg:rounded-[26px] overflow-hidden shadow-[0_0_55px_rgba(255,255,255,0.12),0_30px_90px_rgba(0,0,0,0.9)] border border-white/30 z-20 flex flex-col justify-end transition-all duration-500 shrink-0"
               >
                 {/* Active Video Player */}
-                <video
-                  ref={desktopVideoRef}
-                  key={currentDesktopSlide.video}
-                  src={currentDesktopSlide.video}
-                  poster={desktopIndex === 0 ? currentDesktopSlide.poster : undefined}
-                  className="absolute inset-0 w-full h-full object-cover"
-                  autoPlay
-                  playsInline
-                  muted={isMuted}
-                  loop={false}
-                  onEnded={handleDesktopNext}
-                />
+                {desktopIndex === 0 && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={currentDesktopSlide.poster}
+                    alt=""
+                    decoding="async"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                )}
+                {showDesktopVideo && (
+                  <video
+                    ref={desktopVideoRef}
+                    key={currentDesktopSlide.video}
+                    src={currentDesktopSlide.video}
+                    poster={desktopIndex === 0 ? currentDesktopSlide.poster : undefined}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    autoPlay
+                    playsInline
+                    muted={isMuted}
+                    loop={false}
+                    onEnded={handleDesktopNext}
+                  />
+                )}
               </div>
 
               {/* Right Peeking Card (Soft Subtle Blur & Gentle Gradient) */}
@@ -258,15 +292,17 @@ const Hero = () => {
                 onClick={handleDesktopNext}
                 className="desktop-hero-side-card absolute right-[-2%] xl:right-[0%] 2xl:right-[0.5%] h-[90%] max-h-[760px] 2xl:max-h-[960px] aspect-[9/16] max-w-[260px] 2xl:max-w-[320px] bg-black rounded-[14px] sm:rounded-[18px] lg:rounded-[22px] overflow-hidden opacity-80 hover:opacity-100 transition-all duration-300 cursor-pointer shadow-2xl border border-white/20 pointer-events-auto group"
               >
-                <video
-                  key={`next-${nextDesktopSlide.video}`}
-                  src={nextDesktopSlide.video}
-                  className="w-full h-full object-cover pointer-events-none filter blur-[1.5px] scale-105 brightness-90 transition-transform duration-500 group-hover:scale-100"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                />
+                {showDesktopVideo && (
+                  <video
+                    key={`next-${nextDesktopSlide.video}`}
+                    src={nextDesktopSlide.video}
+                    className="w-full h-full object-cover pointer-events-none filter blur-[1.5px] scale-105 brightness-90 transition-transform duration-500 group-hover:scale-100"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                  />
+                )}
                 {/* Soft Light Gradient Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-l from-black/20 via-black/8 to-transparent pointer-events-none" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-black/10 pointer-events-none" />

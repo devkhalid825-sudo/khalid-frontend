@@ -8,6 +8,7 @@ import { apiCall, BACKEND_ORIGIN } from '@/utils/api';
 import { getMediaKind, getYoutubeEmbedUrl, getYoutubeThumbUrl, stripVideoHash } from '@/utils/projectMedia';
 import { getProjectValueProposition } from '@/constants/projectValueProps';
 import { useTheme } from '@/components/providers/ThemeProvider';
+import { useHasInteracted, useIsDesktop, usePageLoaded } from '@/hooks/useDeferredMedia';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
 
 
@@ -204,6 +205,11 @@ const LoopingVideo = ({ src }) => {
 const CardVideo = ({ video, poster, alt, isYoutube = false }) => {
   const ref = useRef(null);
   const near = useInView(ref, { margin: '300px 0px' });
+  // Phones wait for the first touch/scroll; desktop waits for page load.
+  const isDesktop = useIsDesktop();
+  const pageLoaded = usePageLoaded();
+  const hasInteracted = useHasInteracted();
+  const allowed = isDesktop ? pageLoaded : hasInteracted;
   return (
     <div ref={ref} className="absolute inset-0">
       {poster && (
@@ -216,7 +222,7 @@ const CardVideo = ({ video, poster, alt, isYoutube = false }) => {
           className="object-cover"
         />
       )}
-      {near && (
+      {near && allowed && (
         isYoutube ? (
           <iframe
             src={video}
