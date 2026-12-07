@@ -312,20 +312,6 @@ const ROLLOUT_PHASES = [
   },
 ];
 
-const SOURCES = [
-  'Architectural Woodwork Institute (AWI). Architectural Woodwork Standards, Section 10: Doors. AWI, 2020.',
-  'Window and Door Manufacturers Association (WDMA). Industry Data Report. WDMA, 2024.',
-  { text: 'PlayCanvas. Draco Compressed Meshes.', href: LINKS.dracoCompression },
-  { text: 'PlayCanvas. Texture Compression (Basis Universal).', href: LINKS.basisCompression },
-  'Threekit. 3D Configurator for Doors: Enterprise Visual Commerce Guide. threekit.com, 2025.',
-  'Threekit. 3D Product Configurator in Window Manufacturing. threekit.com, 2025.',
-  'Shopify. Shop Adds 3D and Augmented Reality (AR) Previews. changelog.shopify.com, 2024.',
-  'HubSpot. Configure Price Quote (CPQ).',
-  'Roomle. Weldwork 3D Door Builder Configurator Solution. roomle.com, 2025.',
-  'Salsita Software. Implementing a Challenging Product Configurator with 3D Parametric Models. blog.salsitasoft.com, 2024.',
-  'Soft8Soft. Optimizing Scenes for Better WebGL Performance. soft8soft.com, 2025.',
-];
-
 const RELATED_LINKS = [
   { href: '/project/cap-configurator', label: 'Cap Configurator Case Study' },
   { href: '/project/deck-configurator', label: 'Deck Configurator' },
@@ -815,18 +801,6 @@ const LuxuryDoorsMillworkConfiguratorArticle = () => {
                 Looking for full portfolio examples? <Int href="/portfolio">Browse our portfolio</Int> or{' '}
                 <Int href="/contact">book a 15-minute scoping call</Int> with our engineering team.
               </P>
-            </article>
-
-            {/* Sources */}
-            <article className="py-10 sm:py-14 border-b border-zinc-200">
-              <Pill>Sources</Pill>
-              <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-zinc-600 font-sans leading-relaxed">
-                {SOURCES.map((s) => (
-                  <li key={typeof s === 'string' ? s : s.text}>
-                    {typeof s === 'string' ? s : <Ext href={s.href}>{s.text}</Ext>}
-                  </li>
-                ))}
-              </ul>
             </article>
 
           </div>

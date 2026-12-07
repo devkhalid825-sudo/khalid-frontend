@@ -236,14 +236,6 @@ const integrationSteps = [
   { channel: 'Buyer Email', tag: 'Automated', flow: 'Build-sheet PDF, preview render, slot reference number and delivery timeline.' },
 ];
 
-const SOURCES = [
-  'Deloitte. 2023 Global Automotive Consumer Study. Deloitte Insights, 2023.',
-  { text: 'Epic Games. Substrate Materials in Unreal Engine (UE 5.1 release notes).', href: LINKS.substrate },
-  { text: 'PlayCanvas. Physical Materials documentation.', href: LINKS.playcanvasMaterials },
-  { text: 'HubSpot. CRM Deals API v3 documentation.', href: LINKS.hubspotDeals },
-  { text: 'Salesforce. REST API documentation for opportunity creation.', href: LINKS.salesforceApi },
-];
-
 const RELATED_LINKS = [
   { href: '/project/kia-configurator', label: 'KIA Sportage Configurator' },
   { href: '/project/volvo-configurator', label: 'Volvo S90 Pixel Streaming Configurator' },
@@ -656,18 +648,6 @@ const AutomotiveRestomodConfiguratorArticle = () => {
                 Looking for more examples? <Int href="/portfolio">Browse our portfolio</Int> or{' '}
                 <Int href="/contact">book a 15-minute scoping call</Int> with our engineering team.
               </P>
-            </article>
-
-            {/* Sources */}
-            <article className="py-10 sm:py-14 border-b border-zinc-200">
-              <Pill>Sources</Pill>
-              <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-zinc-600 font-sans leading-relaxed">
-                {SOURCES.map((s) => (
-                  <li key={typeof s === 'string' ? s : s.text}>
-                    {typeof s === 'string' ? s : <Ext href={s.href}>{s.text}</Ext>}
-                  </li>
-                ))}
-              </ul>
             </article>
 
           </div>

@@ -7,6 +7,7 @@ import { MultiJsonLd } from '@/components/seo/JsonLd';
 import dynamic from 'next/dynamic';
 
 const staticArticles = {
+  '3d-configurator-lead-generation-progressive-scoping-funnels-2027': dynamic(() => import('@/components/articles/ConfiguratorLeadGenFunnelsArticle')),
   'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027': dynamic(() => import('@/components/articles/GaussianSplattingSiteTwinsArticle')),
   'unreal-engine-virtual-tour-vs-matterport-off-plan-real-estate-2026': dynamic(() => import('@/components/articles/MatterportVsUe5OffPlanArticle')),
   'mixed-reality-passthrough-multi-user-vr-training-trade-energy-2026': dynamic(() => import('@/components/articles/MrVrTrainingEnergyArticle')),
@@ -77,6 +78,22 @@ const staticArticles = {
 };
 
 const staticArticleMetadata = {
+  '3d-configurator-lead-generation-progressive-scoping-funnels-2027': {
+    title: '3D Configurator Lead Generation & Progressive Scoping Funnels: Turning Interactive 3D Views Into Booked Calls (2027 Guide) | Elipse Studio',
+    description: 'A 2027 guide for B2B manufacturers, custom vehicle builders, and property developers on converting high-engagement WebGL and UE5 Pixel Streaming 3D configurator sessions into booked calls using sticky scoping CTAs, three-tap progressive funnels, automated build summaries, and GA4 event tracking.',
+    keywords: [
+      '3d configurator lead generation',
+      'progressive scoping funnel',
+      '3d configurator conversion rate',
+      'sticky scoping cta case study',
+      'ga4 configurator conversion tracking',
+      'pixel streaming lead capture',
+      'Elipse Studio',
+      'Bilal Lania',
+    ],
+    canonical: `${SITE_URL}/blog/3d-configurator-lead-generation-progressive-scoping-funnels-2027`,
+    ogImage: `${SITE_URL}/assets/blog/volvo-s90-ue5-hero.webp`,
+  },
   'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027': {
     title: 'Gaussian Splatting vs Traditional 3D Modeling for Real Estate and Construction Site Twins (2027 Guide) | Elipse Studio',
     description: 'Technical and commercial buyer guide comparing drone-captured 3D Gaussian Splatting against traditional 3D modeling in Unreal Engine 5 for property developers, contractors and archviz teams. Covers cloud vs local splatting, hybrid UE5 workflows, stakeholder delivery and site-type scoping.',
@@ -888,6 +905,7 @@ function staticArticleSchemas(slugStr, meta) {
   const isNewOctober = isInteractive3d || isUkArchViz || isArProduct || isCadToWebgl || isAutomotiveConfigurator || isAuProductConfigurator;
 
   const getPublishedDate = () => {
+    if (slugStr === '3d-configurator-lead-generation-progressive-scoping-funnels-2027') return '2026-12-07';
     if (slugStr === 'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027') return '2026-12-04';
     if (slugStr === 'ue5-webgl-automotive-configurators-dealerships-restomod-2027') return '2026-12-03';
     if (slugStr === 'custom-door-millwork-window-3d-configurator-2026') return '2026-11-30';
@@ -1316,7 +1334,7 @@ function staticArticleSchemas(slugStr, meta) {
     ];
   }
 
-  if (slugStr === 'custom-door-millwork-window-3d-configurator-2026' || slugStr === 'ue5-webgl-automotive-configurators-dealerships-restomod-2027' || slugStr === 'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027') {
+  if (slugStr === 'custom-door-millwork-window-3d-configurator-2026' || slugStr === 'ue5-webgl-automotive-configurators-dealerships-restomod-2027' || slugStr === 'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027' || slugStr === '3d-configurator-lead-generation-progressive-scoping-funnels-2027') {
     extraSchemas = [authorSchema];
   }
 

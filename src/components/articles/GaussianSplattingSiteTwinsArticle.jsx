@@ -270,14 +270,6 @@ const budgetRows = [
   { item: 'Pixel Streaming deployment', range: '+ $2,000 to $4,000', note: 'Stream infrastructure setup, plus AWS instance cost per use' },
 ];
 
-const SOURCES = [
-  { text: 'Luma AI. API reference for splat and NeRF capture (.luma scene files).', href: LINKS.luma },
-  { text: 'Nerfstudio. Documentation, including the splatfacto Gaussian Splatting trainer.', href: LINKS.nerfstudio },
-  { text: 'Capturing Reality. RealityCapture documentation and pay-per-input pricing.', href: LINKS.realityCapturePricing },
-  { text: 'Amazon Web Services. EC2 on-demand pricing (G5 instances).', href: LINKS.awsPricing },
-  { text: 'Epic Games. Pixel Streaming in Unreal Engine.', href: LINKS.pixelStreaming },
-];
-
 const RELATED_LINKS = [
   { href: '/industries/real-estate', label: 'Real Estate 3D Visualization' },
   { href: '/services/architectural-visualization', label: 'Architectural Visualization' },
@@ -753,18 +745,6 @@ const GaussianSplattingSiteTwinsArticle = () => {
                 Looking for more examples? <Int href="/portfolio">Browse our portfolio</Int> or{' '}
                 <Int href="/contact">book a site review call</Int> with our team.
               </P>
-            </article>
-
-            {/* Sources */}
-            <article className="py-10 sm:py-14 border-b border-zinc-200">
-              <Pill>Sources</Pill>
-              <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-zinc-600 font-sans leading-relaxed">
-                {SOURCES.map((s) => (
-                  <li key={s.text}>
-                    <Ext href={s.href}>{s.text}</Ext>
-                  </li>
-                ))}
-              </ul>
             </article>
 
           </div>

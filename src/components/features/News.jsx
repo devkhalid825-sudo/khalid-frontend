@@ -43,6 +43,7 @@ import mrTrainingCardRaw from '../../assets/blogs-image/elipsestudio.com.hyperre
 import luxuryDoorsCardRaw from '../../assets/About-page/modern-villas.webp';
 import autoRestomodCardRaw from '../../assets/About-page/newkia.webp';
 import gsplatCardRaw from '../../assets/ElipseImages/personal/Digital twins.webp';
+import leadGenCardRaw from '../../assets/About-page/volvo-s90-ue5-hero.webp';
 
 const configuratorBlogsImg = getImgSrc(configuratorBlogsRaw);
 const kumarImg = getImgSrc(kumarRaw);
@@ -76,6 +77,7 @@ const pakStreamingCard = getImgSrc(pakStreamingCardRaw);
 const luxuryDoorsCard = getImgSrc(luxuryDoorsCardRaw);
 const autoRestomodCard = getImgSrc(autoRestomodCardRaw);
 const gsplatCard = getImgSrc(gsplatCardRaw);
+const leadGenCard = getImgSrc(leadGenCardRaw);
 const matterportCard = getImgSrc(matterportCardRaw);
 const timBarth = getImgSrc(timBarthRaw);
 
@@ -144,6 +146,15 @@ const News = ({ initialBlogs = null }) => {
   }, []);
 
   const staticPosts = [
+    {
+      id: '3d-configurator-lead-generation-progressive-scoping-funnels-2027',
+      title: '3D Configurator Lead Generation & Progressive Scoping Funnels: Turning Interactive 3D Views Into Booked Calls (2027 Guide)',
+      image: leadGenCard,
+      date: 'DECEMBER 7, 2026',
+      category: '3D Configurators',
+      readTime: '12 min read',
+      url: '/blog/3d-configurator-lead-generation-progressive-scoping-funnels-2027',
+    },
     {
       id: 'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027',
       title: 'Gaussian Splatting vs Traditional 3D Modeling for Real Estate and Construction Site Twins (2027 Guide)',
