@@ -21,10 +21,10 @@ function assetExistsOnServer(relPath) {
   }
   const publicDir = path.join(/*turbopackIgnore: true*/ process.cwd(), 'public', 'assets');
   const srcDir = path.join(/*turbopackIgnore: true*/ process.cwd(), 'src', 'assets');
-  if (!fs.existsSync(publicDir)) return true;
+  if (!fs.existsSync(/*turbopackIgnore: true*/ publicDir)) return true;
   for (const rootDir of [publicDir, srcDir]) {
-    const resolved = path.normalize(path.join(rootDir, cleanRel));
-    if (resolved.startsWith(rootDir + path.sep) && fs.existsSync(resolved)) {
+    const resolved = path.normalize(path.join(/*turbopackIgnore: true*/ rootDir, cleanRel));
+    if (resolved.startsWith(rootDir + path.sep) && fs.existsSync(/*turbopackIgnore: true*/ resolved)) {
       return true;
     }
   }

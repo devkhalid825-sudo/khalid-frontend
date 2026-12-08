@@ -20,7 +20,7 @@ const QUALITIES = [82, 72, 62, 52];
 const PUBLIC_ASSETS = path.join(/*turbopackIgnore: true*/ process.cwd(), 'public', 'assets');
 const SRC_ASSETS = path.join(/*turbopackIgnore: true*/ process.cwd(), 'src', 'assets');
 const ASSET_ROOTS = [PUBLIC_ASSETS, SRC_ASSETS];
-const LOGO_FALLBACK_FILE = path.join(PUBLIC_ASSETS, 'logo-og.png');
+const LOGO_FALLBACK_FILE = path.join(/*turbopackIgnore: true*/ PUBLIC_ASSETS, 'logo-og.png');
 const ASSET_EXT = /\.(webp|png|jpe?g|avif|gif)$/i;
 const FALLBACK_CACHE_HEADER = 'public, max-age=300, stale-while-revalidate=600';
 
@@ -54,7 +54,7 @@ function resolveSource(segments) {
     if (!ASSET_EXT.test(rel)) return null;
     const files = [];
     for (const rootDir of ASSET_ROOTS) {
-      const file = path.normalize(path.join(rootDir, rel));
+      const file = path.normalize(path.join(/*turbopackIgnore: true*/ rootDir, rel));
       // Block path traversal: each candidate must stay inside its asset root.
       if (!file.startsWith(rootDir + path.sep)) return null;
       files.push(file);
@@ -70,7 +70,7 @@ async function loadSource(src) {
     let lastErr;
     for (const file of src.files) {
       try {
-        return await readFile(file);
+        return await readFile(/*turbopackIgnore: true*/ file);
       } catch (err) {
         lastErr = err;
       }
@@ -86,7 +86,7 @@ async function getFallbackPreview() {
   const fallbackKey = '__logo_og_fallback__';
   let jpeg = memo.get(fallbackKey);
   if (!jpeg) {
-    jpeg = await toPreviewJpeg(await readFile(LOGO_FALLBACK_FILE));
+    jpeg = await toPreviewJpeg(await readFile(/*turbopackIgnore: true*/ LOGO_FALLBACK_FILE));
     memo.set(fallbackKey, jpeg);
   }
   return jpeg;

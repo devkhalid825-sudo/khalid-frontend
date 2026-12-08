@@ -14,7 +14,7 @@ import _embroideryImg from '../../assets/About-page/cap-23.webp'; // 01: raised 
 import _shaderImg from '../../assets/About-page/cap-1.webp'; // 02: embroidery options
 import _towelImg from '../../assets/About-page/towel.webp'; // 03: Al Karam towel showroom (baked studio lighting)
 import _towel2Img from '../../assets/About-page/towel-2.webp'; // 04: Al Karam towel showroom (day/night light mode, sizes)
-import _tshirtImg from '../../assets/About-page/t-shirt.png'; // 05: Student Life t-shirt back print
+import _tshirtImg from '../../assets/About-page/t-shirt-configurator.webp'; // 05: Student Life t-shirt back print
 import _caseImg from '../../assets/web-app-ui/cap.webp'; // 06: cap emblem and rosette
 
 const heroImg = getImgSrc(_heroImg);

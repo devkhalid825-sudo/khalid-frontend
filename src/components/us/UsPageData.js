@@ -74,14 +74,14 @@ export const GOLFCART_COLORS = [
 export const GALLERY = {
   head: { eyebrow: 'Selected Work', title: 'A closer look at what we build.' },
   items: [
-    { src: '/us-assets/yachts.PNG', caption: 'Yacht Web Experience', sub: 'Aerial hero · Marketing site' },
+    { src: '/us-assets/yachts.webp', caption: 'Yacht Web Experience', sub: 'Aerial hero · Marketing site' },
     { src: '/us-assets/kia-configrator (2).webp', caption: 'Elipse Studio Configurator', sub: 'Real-time · Day / Night / Studio' },
     { src: '/us-assets/golf-cart.webp', caption: 'Golf Cart Configurator', sub: 'Real-time · 10 finishes' },
     { src: '/us-assets/van-configrator_11zon.jpg', caption: 'Roof Rack Configurator', sub: 'Real-time · Accessory builder' },
     { src: '/us-assets/volve-configrator.webp', caption: 'Volvo S-90 Configurator', sub: 'Landing experience' },
     { src: '/us-assets/UI_01.webp', caption: 'Camper Trailer Configurator', sub: 'Real-time · Step-by-step builder' },
     { src: '/us-assets/jetour (1).webp', caption: 'Off-Road SUV Render', sub: 'Real-time · Exterior showcase' },
-    { src: '/us-assets/ChatGPT Image Jun 17, 2026, 05_04_09 AM.png', caption: 'Steering Wheel Builder', sub: 'Interactive · Parts configurator' },
+    { src: '/us-assets/steering-wheel-builder.webp', caption: 'Steering Wheel Builder', sub: 'Interactive · Parts configurator' },
     { src: '/us-assets/ChatGPT Image Jun 15, 2026, 06_00_01 PM.webp', caption: 'Accessory Product Render', sub: 'Photoreal · Add-on showcase' },
   ],
 };

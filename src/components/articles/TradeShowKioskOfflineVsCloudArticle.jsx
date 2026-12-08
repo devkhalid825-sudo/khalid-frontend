@@ -15,7 +15,7 @@ import { getImgSrc } from '../../utils/api';
 
 // Images (each used once on this page).
 import _heroImg from '../../assets/About-page/aerospace-booth-hero.webp';
-import _venueImg from '../../assets/About-page/3D-building.png';
+import _venueImg from '../../assets/About-page/3D-building.webp';
 import _questImg from '../../assets/images/1 (2).webp';
 import _specImg from '../../assets/About-page/volvo-ui.webp';
 import _reuseImg from '../../assets/About-page/bean-6-hd.webp';
