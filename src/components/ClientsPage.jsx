@@ -85,9 +85,10 @@ const ClientsPage = ({ clients: clientList = [], reviews = [] }) => {
     <div
       className={`w-full min-h-screen overflow-x-hidden transition-colors duration-300 font-sans selection:bg-[#3558D4]/30 selection:text-white ${isLight ? 'bg-white text-zinc-900' : 'bg-black text-white'
         }`}
+      style={{ paddingBottom: 'var(--cookie-banner-h, 0px)' }}
     >
       {/* ══════ HERO VIDEO (CLEAN FULL-BLEED VR VIDEO) ══════ */}
-      <section className="clients-hero-section keep-dark-hero relative w-full h-[78vh] sm:h-[80vh] lg:h-[88vh] min-h-[520px] max-h-[900px] overflow-hidden bg-black">
+      <section className="clients-hero-section keep-dark-hero relative w-full h-[78vh] sm:h-[80vh] lg:h-[88vh] min-h-[max(520px,calc(var(--cookie-banner-h,0px)+430px))] max-h-[900px] overflow-hidden bg-black">
         <div className="absolute inset-0 bg-black" />
         <video
           poster="/assets/ElipseImages/projects/VR1.webp"
@@ -120,15 +121,15 @@ const ClientsPage = ({ clients: clientList = [], reviews = [] }) => {
         />
 
         {/* ══════ HERO COPY OVERLAID ON VIDEO ══════ */}
-        <div className="absolute inset-x-0 bottom-0 z-10 pb-8 sm:pb-12 lg:pb-14">
+        <div className="absolute inset-x-0 bottom-0 z-10 pb-[max(2rem,calc(var(--cookie-banner-h,0px)+1rem))] sm:pb-[max(3rem,calc(var(--cookie-banner-h,0px)+1rem))] lg:pb-[max(3.5rem,calc(var(--cookie-banner-h,0px)+1rem))]">
           <div className="home-container">
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
               <div className="max-w-[760px] text-left">
-                <h1 className="font-bold tracking-[-0.03em] leading-[1.05] text-[clamp(2rem,5vw,4.25rem)] text-white mb-4 sm:mb-5 drop-shadow-[0_2px_20px_rgba(0,0,0,0.45)]">
-                  5+ Years of Over Delivering<span style={{ color: '#4169E1' }}>.</span>
+                <h1 className="font-bold tracking-[-0.03em] leading-[1.05] text-[clamp(2rem,min(5vw,8vh),4.25rem)] text-white mb-4 sm:mb-5 drop-shadow-[0_2px_20px_rgba(0,0,0,0.45)]">
+                  5+ Years of Shipping Real&nbsp;3D<span style={{ color: '#4169E1' }}>.</span>
                 </h1>
                 <p className="ch-copy hidden sm:block text-base md:text-lg leading-relaxed text-white/80 max-w-[600px] mb-6">
-                  100+ active clients and a 92% retention rate, earned through AI-augmented delivery that compounds value across every engagement.
+                  100+ clients and a 92% retention rate, built by showing up, sweating the details, and shipping work that actually sells.
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
                   <a
@@ -169,7 +170,7 @@ const ClientsPage = ({ clients: clientList = [], reviews = [] }) => {
       </section>
 
       {/* ══════ CLIENT REVIEWS ══════ */}
-      <ClientReviews hideHeader initialReviews={Array.isArray(reviews) && reviews.length > 0 ? reviews : null} />
+      <ClientReviews hideHeader clickToPlay initialReviews={Array.isArray(reviews) && reviews.length > 0 ? reviews : null} />
 
       <div
         className={`pt-2 sm:pt-4 pb-12 sm:pb-20 transition-colors duration-300 ${isLight ? 'bg-white' : 'bg-black'

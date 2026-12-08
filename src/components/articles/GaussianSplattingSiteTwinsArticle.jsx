@@ -25,10 +25,9 @@ const scopeImg = getImgSrc(_scopeImg);
 const CALENDLY_URL = 'https://calendly.com/bilal-lania-elipsestudio/15-mins-meeting';
 
 const LINKS = {
-  luma: 'https://lumalabs.ai/luma-api/api-reference',
   nerfstudio: 'https://docs.nerf.studio',
-  realityCapture: 'https://www.capturingreality.com',
-  realityCapturePricing: 'https://www.capturingreality.com/realitycapture-pricing',
+  realityCapture: 'https://www.realityscan.com',
+  realityCapturePricing: 'https://www.realityscan.com/license',
   awsPricing: 'https://aws.amazon.com/ec2/pricing/on-demand/',
   pixelStreaming: 'https://docs.unrealengine.com/5.0/en-US/pixel-streaming-in-unreal-engine/',
 };
@@ -173,14 +172,14 @@ const failureCards = [
     result: 'Result: floaters, Gaussian primitives that cannot be placed consistently because the object was somewhere different in every frame. Cloud tools try to mask movers automatically, but on a busy site the masking is imperfect and ghostly smears survive into the final scene. Not acceptable in a render for investors or a planning authority.',
   },
   {
-    name: 'Close Neighbouring Buildings: Insufficient Overlap',
-    body: 'Each Gaussian needs dense multi-view overlap to be placed accurately. A standard orbital flight works on a generous plot with clear sightlines. On a tight urban site with neighbours two to four metres away on two or three sides, the drone physically cannot fly the angles needed to capture those elevations and the gap between buildings.',
-    result: 'Result: neighbouring buildings come out partially reconstructed or collapsed, and the boundary with the subject building is poorly defined. If accurate site boundaries and neighbouring massing are a submission requirement, a half-built neighbour cannot be edited out of the splat afterwards.',
+    name: 'Close Neighboring Buildings: Insufficient Overlap',
+    body: 'Each Gaussian needs dense multi-view overlap to be placed accurately. A standard orbital flight works on a generous plot with clear sightlines. On a tight urban site with neighbors two to four meters away on two or three sides, the drone physically cannot fly the angles needed to capture those elevations and the gap between buildings.',
+    result: 'Result: neighboring buildings come out partially reconstructed or collapsed, and the boundary with the subject building is poorly defined. If accurate site boundaries and neighboring massing are a submission requirement, a half-built neighbor cannot be edited out of the splat afterwards.',
   },
   {
     name: 'Foliage, Soft Landscaping and Large-Area Glazing',
     body: 'Planar surfaces such as walls, roads and paving reconstruct cleanly. Foliage does not: it is semi-transparent, moves in wind and shows a different silhouette in every frame, so each leaf contributes a Gaussian that conflicts with every other frame. Glazing reflects the environment differently as the drone moves, which the algorithm reads as inconsistent geometry.',
-    result: 'Result: dense planting turns into volumetric fog, curtain walls collapse to a flat plane or pick up artefacts, and interior views through glazing are typically not reconstructed at all. For a residential scheme where landscaping is a selling point, that is a serious limitation.',
+    result: 'Result: dense planting turns into volumetric fog, curtain walls collapse to a flat plane or pick up artifacts, and interior views through glazing are typically not reconstructed at all. For a residential scheme where landscaping is a selling point, that is a serious limitation.',
   },
 ];
 
@@ -188,9 +187,9 @@ const comparisonRows = [
   { factor: 'Turnaround time', cloud: '1 to 4 hours', local: '4 to 24 hours', hybrid: '2 to 6 weeks' },
   { factor: 'Active site handling', cloud: 'Poor (floaters)', local: 'Moderate (manual masks)', hybrid: 'Full control' },
   { factor: 'Tight urban sites', cloud: 'Poor (overlap gaps)', local: 'Improved with SfM prep', hybrid: 'Full control' },
-  { factor: 'Foliage / landscaping', cloud: 'Blurry artefacts', local: 'Partial improvement', hybrid: 'Design-intent planting' },
+  { factor: 'Foliage / landscaping', cloud: 'Blurry artifacts', local: 'Partial improvement', hybrid: 'Design-intent planting' },
   { factor: 'Glazing / interiors', cloud: 'No interior depth', local: 'No interior depth', hybrid: 'Full interior views' },
-  { factor: 'Environmental context', cloud: 'Authentic', local: 'Authentic', hybrid: 'Real drone + modelled' },
+  { factor: 'Environmental context', cloud: 'Authentic', local: 'Authentic', hybrid: 'Real drone + modeled' },
   { factor: 'Hero building fidelity', cloud: 'Medium', local: 'Medium to high', hybrid: 'Highest' },
   { factor: 'Stakeholder delivery', cloud: 'Web splat viewer only', local: 'Web splat or export', hybrid: 'VR, Pixel Streaming, desktop' },
 ];
@@ -203,7 +202,7 @@ const localTrainingSteps = [
 ];
 
 const dronePasses = [
-  { channel: 'Low Pass', tag: '10 to 15 m', flow: 'Street-level context: frontage, neighbouring buildings at pedestrian and approach angles, public-realm materials.' },
+  { channel: 'Low Pass', tag: '10 to 15 m', flow: 'Street-level context: frontage, neighboring buildings at pedestrian and approach angles, public-realm materials.' },
   { channel: 'High Pass', tag: '60 to 80 m', flow: 'Massing and roofscape: the relationship of the scheme to the surrounding block.' },
   { channel: 'Nadir Pass', tag: 'Straight down', flow: 'Site footprint and surrounding block structure for accurate placement against survey data.' },
   { channel: 'Ground 360 HDRI', tag: 'Site entrance', flow: 'A 360-degree sphere from ground level that becomes the sky and ambient light source in the UE5 scene.' },
@@ -239,20 +238,20 @@ const siteTypes = [
   {
     n: 'A',
     name: 'Open Greenfield Site, Pre-Construction',
-    body: 'Cloud splatting is a reasonable start when there are no close neighbours, no active construction and clean sightlines, and the turnaround is fast. The catch is that it shows what exists today, not what will be built. For off-plan sales, a modelled UE5 environment at design intent will always sell harder than a captured image of an empty field.',
-    rec: 'Hybrid. Cloud or local splat for context; UE5 modelling for hero buildings, interiors and landscaping at design intent.',
+    body: 'Cloud splatting is a reasonable start when there are no close neighbors, no active construction and clean sightlines, and the turnaround is fast. The catch is that it shows what exists today, not what will be built. For off-plan sales, a modeled UE5 environment at design intent will always sell harder than a captured image of an empty field.',
+    rec: 'Hybrid. Cloud or local splat for context; UE5 modeling for hero buildings, interiors and landscaping at design intent.',
   },
   {
     n: 'B',
     name: 'Active Construction Site',
-    body: 'This is where cloud splatting fails most visibly, and a capture taken today is out of date in four weeks. Instead of recapturing, we build the UE5 model once from the design documents and advance the modelled construction state at each review milestone.',
+    body: 'This is where cloud splatting fails most visibly, and a capture taken today is out of date in four weeks. Instead of recapturing, we build the UE5 model once from the design documents and advance the modeled construction state at each review milestone.',
     rec: 'Full UE5 hybrid. One-time context capture during enabling works, when the site is cleanest; hero building with a progress-state system.',
   },
   {
     n: 'C',
     name: 'Tight Urban Site, Planning Stage',
-    body: 'This is a technical submission, not a marketing piece. Neighbours must be represented correctly, shadow impact on adjacent properties must be calculable and the massing relationship with the streetscape must be clear.',
-    rec: 'Hybrid with high-accuracy survey data. Local splat or RealityCapture mesh for the streetscape; UE5 for the proposed building; UE5 sun-position tool for the shadow studies the authority specifies.',
+    body: 'This is a technical submission, not a marketing piece. Neighbors must be represented correctly, shadow impact on adjacent properties must be calculable and the massing relationship with the streetscape must be clear.',
+    rec: 'Hybrid with high-accuracy survey data. Local splat or RealityScan mesh for the streetscape; UE5 for the proposed building; UE5 sun-position tool for the shadow studies the authority specifies.',
   },
   {
     n: 'D',
@@ -265,9 +264,28 @@ const siteTypes = [
 const budgetRows = [
   { item: 'Cloud-only splat capture and processing', range: '$500 to $2,000', note: 'Simple site; depends on size and number of passes' },
   { item: 'Local training, complex urban site', range: '$2,000 to $5,000', note: 'Capture and processing phase only' },
-  { item: 'Hybrid UE5 engagement', range: 'From $12,000', note: 'Single mid-rise residential building: drone context, UE5 hero modelling, packaged desktop delivery' },
-  { item: 'VR headset delivery', range: '+ $3,000 to $6,000', note: 'Depends on optimisation requirements' },
+  { item: 'Hybrid UE5 engagement', range: 'From $12,000', note: 'Single mid-rise residential building: drone context, UE5 hero modeling, packaged desktop delivery' },
+  { item: 'VR headset delivery', range: '+ $3,000 to $6,000', note: 'Depends on optimization requirements' },
   { item: 'Pixel Streaming deployment', range: '+ $2,000 to $4,000', note: 'Stream infrastructure setup, plus AWS instance cost per use' },
+];
+
+const faqs = [
+  {
+    q: 'When should I use one-click Gaussian Splatting vs a Hybrid UE5 site twin?',
+    a: 'Use cloud Gaussian Splatting when a property is finished, static, and has clean sightlines. Choose a Hybrid UE5 twin when the site is under active construction, surrounded by tight urban neighbors, or still off-plan and needs design-intent landscaping and interiors.',
+  },
+  {
+    q: 'How long does a Hybrid Unreal Engine 5 site twin take to build?',
+    a: 'A typical hybrid engagement for a single mid-rise development takes 2 to 6 weeks, running drone context capture and Unreal Engine 5 hero modeling in parallel after the initial site survey.',
+  },
+  {
+    q: 'What does AWS Pixel Streaming cost per viewer session?',
+    a: 'On an AWS g5.xlarge instance (NVIDIA A10G, 24 GB VRAM), raw compute runs roughly $1.00 to $1.50 per hour per concurrent 1080p stream, meaning a 2-hour planning committee review for 6 viewers costs roughly $12 to $18 in raw cloud compute.',
+  },
+  {
+    q: 'What is the typical starting budget for a Hybrid UE5 site twin?',
+    a: 'Hybrid UE5 engagements typically start from $12,000 for a single mid-rise residential building (including drone context, UE5 hero modeling, and packaged desktop delivery), with optional VR headset (+$3,000 to $6,000) or Pixel Streaming (+$2,000 to $4,000) deployment.',
+  },
 ];
 
 const RELATED_LINKS = [
@@ -400,10 +418,10 @@ const GaussianSplattingSiteTwinsArticle = () => {
             <div className="md:pt-2">
               <div className="italic text-[#2563EB] text-sm sm:text-base mb-2 font-serif">TL;DR</div>
               <p className="text-base sm:text-lg text-zinc-700 leading-relaxed font-sans mb-3">
-                3D Gaussian Splatting captured the real estate industry&apos;s imagination for good reason: drone footage in, photorealistic twin out, with turnaround measured in hours rather than weeks. On an open greenfield site with clean sightlines, it delivers.
+                3D Gaussian Splatting has a great pitch: fly a drone over a site, upload the video, and get a photorealistic 3D twin in hours instead of weeks. On a clean, finished property with open space around it, it really does work.
               </p>
               <p className="text-xs sm:text-sm md:text-base text-zinc-600 leading-relaxed font-sans">
-                The problem is that most real development sites are not greenfield. Active sites have moving cranes, temporary hoardings, partially complete structures and neighbouring buildings at close range, all of which frustrate the multi-view overlap that splatting needs. This guide explains where one-click cloud splatting fails, what high-compute local training can recover, and when the right answer is a hybrid: real drone context for the surroundings, with clean UE5 modelling for the hero building, interiors and landscaping.
+                The catch is that most real estate and construction sites are messy. Active sites have moving cranes, hoardings, unfinished structures, and tight neighboring buildings right next door, all of which break what one-click splatting needs. Here is where cloud splatting falls short, what local GPU training can fix, and when we recommend a hybrid setup: real drone footage for the surroundings paired with clean Unreal Engine 5 modeling for the actual building, landscaping, and interiors.
               </p>
             </div>
             <div className="bg-zinc-50 border border-zinc-300 p-3 sm:p-5 rounded-none relative shadow-sm">
@@ -411,7 +429,7 @@ const GaussianSplattingSiteTwinsArticle = () => {
               <div className="grid grid-cols-2 gap-3">
                 <Stat v="1 to 4 hrs" l="Cloud Splatting" s="Fastest route, static sites only" />
                 <Stat v="4 to 24 hrs" l="Local Training" s="Masks, SfM cleanup, densification" />
-                <Stat v="2 to 6 wks" l="Hybrid UE5 Twin" s="Drone context + modelled hero" />
+                <Stat v="2 to 6 wks" l="Hybrid UE5 Twin" s="Drone context + modeled hero" />
                 <Stat v="From $12K" l="Hybrid Engagement" s="Single mid-rise, desktop delivery" />
               </div>
             </div>
@@ -428,10 +446,10 @@ const GaussianSplattingSiteTwinsArticle = () => {
                 <div>
                   <EntryHead n="01" pill="Where It Falls Short" title="Where One-Click Cloud Gaussian Splatting Falls Short on Active Sites">
                     <P className="mb-4">
-                      The pitch is compelling. Upload a drone video, pay for cloud compute and receive a photorealistic 3D scene. Tools such as Luma AI&apos;s web service and Polycam&apos;s cloud processing have put this within reach of anyone with a DJI drone and a credit card. For a finished residential property on a clear day with no obstructions, the output is remarkable and the turnaround genuinely competitive with photogrammetry.
+                      Upload a drone video, pay for cloud compute, and get a 3D scene back in a few hours. Tools like Luma AI and Polycam made that easy for anyone with a DJI drone. For a finished house on a clear day, the result is genuinely impressive.
                     </P>
                     <P className="mb-4">
-                      The issue is not what splatting does well. It is the conditions under which real estate and construction briefs are generated, and how often those conditions break the assumptions the algorithm depends on.
+                      Where it breaks down is on real development sites. Most of the briefs that hit our desk are active construction sites or tight urban plots, and those conditions trip up automated splatting fast.
                     </P>
                   </EntryHead>
                 </div>
@@ -453,19 +471,16 @@ const GaussianSplattingSiteTwinsArticle = () => {
               </div>
 
               <Delivers label="Capture Is Not the Same as Specification">
-                A splat records what is physically on site on the day of the flight. A planning committee, an investor or an off-plan buyer needs to see what will be built, how it sits against its neighbours and how it looks once the cranes are gone. When the brief is about the future, a capture-only twin answers the wrong question.
+                A splat records what is physically on site on the day of the flight. A planning committee, an investor or an off-plan buyer needs to see what will be built, how it sits against its neighbors and how it looks once the cranes are gone. When the brief is about the future, a capture-only twin answers the wrong question.
               </Delivers>
 
-              <P className="mt-5 max-w-3xl">
-                For reference, Luma&apos;s pipeline and masking options are documented in the <Ext href={LINKS.luma}>Luma API reference</Ext>. The API accepts video and image inputs and returns a <code>.luma</code> scene file. Dynamic masking is supported, but it needs clean foreground segmentation to suppress movers effectively.
-              </P>
             </article>
 
             {/* 02 */}
             <article className="py-10 sm:py-14 border-b border-zinc-200">
-              <EntryHead n="02" pill="Three Approaches" title="Cloud Splatting vs High-Compute Local Training vs Hybrid UE5 Modelling">
+              <EntryHead n="02" pill="Three Approaches" title="Cloud Splatting vs High-Compute Local Training vs Hybrid UE5 Modeling">
                 <P className="mb-4 max-w-4xl">
-                  The choice is not binary. There is a spectrum from fully automated cloud processing to fully manual UE5 modelling, with meaningful points in between. Understanding what each delivers on a given site type is the starting point for scoping a project correctly.
+                  You do not have to pick between zero-effort cloud splatting and modeling an entire city block from scratch. There is a middle ground, and picking the right one comes down to what is actually happening on your site.
                 </P>
               </EntryHead>
 
@@ -489,12 +504,9 @@ const GaussianSplattingSiteTwinsArticle = () => {
                   </P>
                 </div>
                 <div className="rounded-none bg-zinc-50 border border-zinc-300 p-5 sm:p-6 shadow-sm">
-                  <H4>Hybrid UE5 Modelling: The Elipse Approach</H4>
-                  <P className="mb-3">
-                    Drone capture for the surroundings, with the hero building built in Unreal Engine 5 from drawings, BIM or design-intent documents. It is not a workaround for capture failure. It is a deliberate quality decision.
-                  </P>
+                  <H4>Hybrid UE5 Modeling: The Elipse Approach</H4>
                   <P>
-                    Capture gives authentic shadows, street materials and massing. Modelling gives clean window lines with real interior depth, physically based cladding, landscaping to design intent and interiors a drone can never see.
+                    We capture the surrounding street with a drone and build the hero building inside Unreal Engine 5 from your drawings or BIM files. That is a deliberate quality choice, not a workaround. The drone gives you real neighborhood context and street textures, while UE5 gives you clean window lines, real interiors, and landscaping as it will look on handover day.
                   </P>
                 </div>
               </div>
@@ -508,7 +520,7 @@ const GaussianSplattingSiteTwinsArticle = () => {
 
               <DataTable
                 icon={FiLayers}
-                title="Capture and Modelling Approach Comparison"
+                title="Capture and Modeling Approach Comparison"
                 cols={[
                   { key: 'factor', label: 'Factor', span: 3 },
                   { key: 'cloud', label: 'Cloud Splatting', span: 3 },
@@ -533,14 +545,14 @@ const GaussianSplattingSiteTwinsArticle = () => {
                 <div>
                   <EntryHead n="03" pill="The Hybrid Pipeline" title="Combining Drone 360 Capture with Custom 3D Environments">
                     <P className="mb-4">
-                      The two pipelines run in parallel after the initial site survey, which keeps total project time closer to the modelled timeline than to the sum of both. Because the hero building will be modelled, the drone&apos;s job is narrower and easier: capture the context accurately.
+                      The two pipelines run in parallel after the initial site survey, which keeps total project time closer to the modeled timeline than to the sum of both. Because the hero building will be modeled, the drone&apos;s job is narrower and easier: capture the context accurately.
                     </P>
                   </EntryHead>
                 </div>
                 <Frame
                   src={heroBuildingImg}
-                  cap="The hero building is modelled in UE5; the drone supplies authentic surroundings"
-                  alt="Modelled contemporary villa as the hero building of a hybrid UE5 site twin"
+                  cap="The hero building is modeled in UE5; the drone supplies authentic surroundings"
+                  alt="Modeled contemporary villa as the hero building of a hybrid UE5 site twin"
                 />
               </div>
 
@@ -576,25 +588,25 @@ const GaussianSplattingSiteTwinsArticle = () => {
                 <div className="rounded-none bg-zinc-50 border border-zinc-300 p-5 sm:p-6 shadow-sm">
                   <H4>Processing the Context Environment</H4>
                   <P className="mb-3">
-                    Depending on site conditions, the footage becomes a Gaussian splat or a photogrammetry mesh. Clean sightlines and static context favour a splat for visual quality and file size. Sites with significant capture challenges go through <Ext href={LINKS.realityCapture}>RealityCapture</Ext>, which handles imperfect overlap and mixed lighting more robustly at the cost of a larger file.
+                    Depending on site conditions, the footage becomes a Gaussian splat or a photogrammetry mesh. Clean sightlines and static context favor a splat for visual quality and file size. Sites with significant capture challenges go through <Ext href={LINKS.realityCapture}>RealityScan</Ext> (formerly RealityCapture), which handles imperfect overlap and mixed lighting more robustly at the cost of a larger file.
                   </P>
                   <P>
-                    The context is imported into UE5 as a background asset and streamed with World Partition at full detail within 100 m of the camera and progressively reduced beyond that, holding above 60 fps on a mid-range GPU. RealityCapture uses pay-per-input licensing: see <Ext href={LINKS.realityCapturePricing}>current pricing</Ext>.
+                    The context is imported into UE5 as a background asset and streamed with World Partition at full detail within 100 m of the camera and progressively reduced beyond that, holding above 60 fps on a mid-range GPU. RealityScan is free below $1 million in annual revenue and licensed per seat above that: see <Ext href={LINKS.realityCapturePricing}>current licensing</Ext>.
                   </P>
                 </div>
                 <div className="rounded-none bg-zinc-50 border border-zinc-300 p-5 sm:p-6 shadow-sm">
-                  <H4>Modelling the Hero Building</H4>
+                  <H4>Modeling the Hero Building</H4>
                   <P className="mb-3">
                     We model from the client&apos;s drawings (PDF or DWG), Revit BIM where available, or SketchUp massing at minimum. The shell and facade are built in Blender or 3ds Max and imported to UE5 as a Nanite static mesh.
                   </P>
                   <P>
-                    Nanite streams only the triangles visible at the current distance, so brick detail, window reveals and balustrading can be modelled at full geometric detail without manual LOD work. The modelled building matches the photographic quality of the captured context, with no visible seam between the two.
+                    Nanite streams only the triangles visible at the current distance, so brick detail, window reveals and balustrading can be modeled at full geometric detail without manual LOD work. The modeled building matches the photographic quality of the captured context, with no visible seam between the two.
                   </P>
                 </div>
               </div>
 
               <Delivers label="Why the Composite Looks Physically Coherent">
-                The captured context sits at real-world coordinates and the modelled building is placed and oriented to the site survey. Lumen handles global illumination, so shadows from the captured neighbours fall correctly on the modelled building and the reverse. Substrate gives multi-layer facade materials, such as weathered mortar and surface moss on brick, and thin translucent glass shaders respond to the HDRI sky light exactly as the captured elements do.
+                The captured context sits at real-world coordinates and the modeled building is placed and oriented to the site survey. Lumen handles global illumination, so shadows from the captured neighbors fall correctly on the modeled building and the reverse. Substrate gives multi-layer facade materials, such as weathered mortar and surface moss on brick, and thin translucent glass shaders respond to the HDRI sky light exactly as the captured elements do.
               </Delivers>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 items-start md:items-center mt-8">
@@ -609,8 +621,8 @@ const GaussianSplattingSiteTwinsArticle = () => {
                 </div>
                 <Frame
                   src={interiorImg}
-                  cap="Interiors and finishes are modelled, not captured: the part of the building no drone can reach"
-                  alt="Modelled apartment interiors rendered in real time for a hybrid site twin"
+                  cap="Interiors and finishes are modeled, not captured: the part of the building no drone can reach"
+                  alt="Modeled apartment interiors rendered in real time for a hybrid site twin"
                 />
               </div>
             </article>
@@ -621,7 +633,7 @@ const GaussianSplattingSiteTwinsArticle = () => {
                 <div>
                   <EntryHead n="04" pill="Stakeholder Delivery" title="Delivering Smooth Walkthroughs to Stakeholders">
                     <P className="mb-4">
-                      A site twin is only commercially valuable if the people who need to review it can open it without friction. Investors, planning consultants and sales teams are not 3D artists. A planning committee needs something that opens in a browser meeting, a sales team needs immersive VR for buyer appointments, and a developer needs a link they can send to their architect.
+                      A 3D site twin only helps you close deals or pass planning if your stakeholders can actually open it without calling IT. Investors, planning committees, and sales reps are not 3D artists. You need something that opens in a browser meeting, runs smoothly in VR at a sales gallery, or launches cleanly from a secure desktop link.
                     </P>
                   </EntryHead>
                 </div>
@@ -663,7 +675,7 @@ const GaussianSplattingSiteTwinsArticle = () => {
               <div className="mt-8">
                 <H4>Avoiding File Bloat in Hybrid Scenes</H4>
                 <P className="mb-4 max-w-4xl">
-                  The main source of bloat is the captured context: a raw photogrammetry mesh from a full site survey can exceed 10 GB before optimisation. We manage it in three ways.
+                  The main source of bloat is the captured context: a raw photogrammetry mesh from a full site survey can exceed 10 GB before optimization. We manage it in three ways.
                 </P>
                 <div className="space-y-2.5 text-xs sm:text-sm mb-4">
                   {bloatSteps.map(([title, text]) => (
@@ -672,8 +684,8 @@ const GaussianSplattingSiteTwinsArticle = () => {
                 </div>
               </div>
 
-              <Delivers label="What Optimised Looks Like">
-                A typical hybrid scene for a mid-size residential development packages at 800 MB to 1.5 GB (2 to 3 GB on disk with assets) and streams at 3 to 4 Mbps at 1080p in Pixel Streaming mode. That keeps desktop review and remote streaming practical without asking the client for a data-centre connection.
+              <Delivers label="What Optimized Looks Like">
+                A typical hybrid scene for a mid-size residential development packages at 800 MB to 1.5 GB (2 to 3 GB on disk with assets) and streams at 3 to 4 Mbps at 1080p in Pixel Streaming mode. That keeps desktop review and remote streaming practical without asking the client for a data-center connection.
               </Delivers>
             </article>
 
@@ -681,9 +693,9 @@ const GaussianSplattingSiteTwinsArticle = () => {
             <article className="py-10 sm:py-14 border-b border-zinc-200">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 items-start md:items-center mb-8">
                 <div>
-                  <EntryHead n="05" pill="Scoping" title="Scoping Your Site Twin: Choosing the Right Capture and Modelling Mix">
+                  <EntryHead n="05" pill="Scoping" title="Scoping Your Site Twin: Choosing the Right Capture and Modeling Mix">
                     <P className="mb-4">
-                      The question every developer and contractor asks at the start of a brief is which approach is right for the site and the budget. The answer depends on four factors: site access conditions, stage of construction, intended use of the deliverable and marketing timeline.
+                      Almost every developer asks us the same question on our first call: which approach fits our site and budget? It comes down to four things: how tight the site is, where construction stands, who needs to view it, and when you go to market.
                     </P>
                   </EntryHead>
                 </div>
@@ -707,10 +719,10 @@ const GaussianSplattingSiteTwinsArticle = () => {
                 ))}
               </div>
 
-              <H4>Budget Guidance</H4>
+              <H4>Budget Guidance (Illustrative Scoping Guidance)</H4>
               <DataTable
                 icon={FiLayers}
-                title="Indicative Budgets"
+                title="Budgets (Illustrative Scoping Guidance)"
                 cols={[
                   { key: 'item', label: 'Engagement', span: 4 },
                   { key: 'range', label: 'Range', span: 3, strong: true },
@@ -719,9 +731,25 @@ const GaussianSplattingSiteTwinsArticle = () => {
                 rows={budgetRows}
               />
 
-              <Delivers label="The Commercial Case">
+              <Delivers label="The Commercial Case (Illustrative Scoping Example)">
                 The hybrid approach closes fastest where the marketing period is six months or longer and the value per unit makes production cost a rounding error. A 60-unit scheme at $600,000 per unit has a gross development value of $36 million. A hybrid site twin at $20,000 is 0.055 percent of GDV, and few marketing media deliver the same level of buyer confidence at that cost.
               </Delivers>
+            </article>
+
+            {/* FAQ: text must match the FAQPage schema in the blog route */}
+            <article className="py-10 sm:py-14 border-b border-zinc-200">
+              <Pill>FAQ</Pill>
+              <h3 className="font-serif font-medium text-xl sm:text-2xl md:text-3xl text-zinc-900 leading-tight mb-5">
+                Frequently Asked Questions
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {faqs.map((f) => (
+                  <div key={f.q} className="rounded-none bg-zinc-50 border border-zinc-300 p-5 sm:p-6 shadow-sm">
+                    <H4>{f.q}</H4>
+                    <P>{f.a}</P>
+                  </div>
+                ))}
+              </div>
             </article>
 
             {/* Related Work (internal links) */}

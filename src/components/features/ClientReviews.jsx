@@ -125,11 +125,14 @@ const SoundIcon = ({ muted }) =>
  * Only the active card mounts a real player (autoplay, muted); neighbours show a
  * still poster that the carousel blurs and scales down via CSS.
  */
-const StageSlide = ({ review, isActive, isMuted, onToggleMute, wide = false }) => {
+const StageSlide = ({ review, isActive, isMuted, onToggleMute, wide = false, clickToPlay = false }) => {
   // wide = the video is HD. Only while it is the centred card does it open up to 16:9; neighbours stay reel size.
   const expanded = wide && isActive;
   const videoRef = useRef(null);
   const [paused, setPaused] = useState(false);
+  // With clickToPlay no player is loaded until the visitor presses play.
+  const [started, setStarted] = useState(false);
+  const playing = !clickToPlay || started;
   // For HD cards wait until the open-up animation is done before loading the player.
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -167,7 +170,7 @@ const StageSlide = ({ review, isActive, isMuted, onToggleMute, wide = false }) =
   const [prevActive, setPrevActive] = useState(isActive);
   if (prevActive !== isActive) {
     setPrevActive(isActive);
-    if (!isActive) { setPaused(false); setReady(false); }
+    if (!isActive) { setPaused(false); setReady(false); setStarted(false); }
   }
 
   const togglePlay = () => {
@@ -179,11 +182,20 @@ const StageSlide = ({ review, isActive, isMuted, onToggleMute, wide = false }) =
     <div className={`voice-card relative w-full ${expanded ? 'voice-card-wide' : 'voice-card-tall'} rounded-[18px] md:rounded-[22px] overflow-hidden bg-[#0f0f11]`} style={{ isolation: 'isolate' }}>
       {poster && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+        <img
+          // A large card with no player on top needs the HD frame; YouTube returns a 120px stub when there is none.
+          src={clickToPlay && expanded ? `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg` : poster}
+          onLoad={(e) => { if (e.currentTarget.naturalWidth <= 120) e.currentTarget.src = poster; }}
+          onError={(e) => { e.currentTarget.src = poster; }}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
       )}
 
       {/* Active player: fills 9:16 or 16:9 HD card (cropping baked-in top/bottom bars on letterboxed Shorts) */}
-      {isActive && ready && review.video && (
+      {isActive && playing && ready && review.video && (
         <div
           className={isLetterboxedShort ? 'absolute inset-x-0 w-full' : 'absolute inset-0 w-full h-full'}
           style={isLetterboxedShort ? { top: '50%', height: '208%', transform: 'translateY(-51%)' } : undefined}
@@ -213,7 +225,23 @@ const StageSlide = ({ review, isActive, isMuted, onToggleMute, wide = false }) =
         />
       )}
 
-      {isActive && review.video && (
+      {isActive && !playing && review.video && (
+        <button
+          type="button"
+          onClick={() => setStarted(true)}
+          className="absolute inset-0 z-10 cursor-pointer flex items-center justify-center bg-black/20"
+          aria-label={`Play ${review.clientName} review`}
+        >
+          <span
+            style={{ backgroundColor: 'rgba(255,255,255,0.92)' }}
+            className="w-14 h-14 md:w-18 md:h-18 rounded-full shadow-xl flex items-center justify-center transition-transform hover:scale-105"
+          >
+            <svg className="w-6 h-6 md:w-7 md:h-7 ml-0.5" fill="#111111" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+          </span>
+        </button>
+      )}
+
+      {isActive && playing && review.video && (
         <>
           <button
             type="button"
@@ -406,7 +434,7 @@ const mapReviews = (data) =>
   });
 
 
-const ClientReviews = ({ initialReviews = null, hideHeader = false }) => {
+const ClientReviews = ({ initialReviews = null, hideHeader = false, clickToPlay = false }) => {
   const [reviews, setReviews] = useState(initialReviews ? mapReviews(initialReviews) : []);
   const [activeIdx, setActiveIdx] = useState(0);
   const [muted, setMuted] = useState(true);
@@ -567,7 +595,7 @@ const ClientReviews = ({ initialReviews = null, hideHeader = false }) => {
                 )}
               </div>
               <div className={`w-full rounded-[18px] md:rounded-[22px] overflow-hidden ${active ? 'voices-card-shadow' : 'pointer-events-none'}`} style={{ isolation: 'isolate' }}>
-                <StageSlide review={r} isActive={active} isMuted={muted} wide={isWide} onToggleMute={() => setMuted((m) => !m)} />
+                <StageSlide review={r} isActive={active} isMuted={muted} wide={isWide} clickToPlay={clickToPlay} onToggleMute={() => setMuted((m) => !m)} />
               </div>
             </div>
           );

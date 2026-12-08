@@ -7,6 +7,7 @@ import { MultiJsonLd } from '@/components/seo/JsonLd';
 import dynamic from 'next/dynamic';
 
 const staticArticles = {
+  '3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027': dynamic(() => import('@/components/articles/TradeShowKioskOfflineVsCloudArticle')),
   '3d-configurator-lead-generation-progressive-scoping-funnels-2027': dynamic(() => import('@/components/articles/ConfiguratorLeadGenFunnelsArticle')),
   'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027': dynamic(() => import('@/components/articles/GaussianSplattingSiteTwinsArticle')),
   'unreal-engine-virtual-tour-vs-matterport-off-plan-real-estate-2026': dynamic(() => import('@/components/articles/MatterportVsUe5OffPlanArticle')),
@@ -78,6 +79,20 @@ const staticArticles = {
 };
 
 const staticArticleMetadata = {
+  '3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027': {
+    title: '3D Interactive Showrooms and Trade Show Kiosks for Manufacturing and Aerospace Brands: Offline Builds vs Cloud Streaming (2027 Guide) | Elipse Studio',
+    description: 'Commercial architecture guide for manufacturing marketing directors, aerospace product leads, and trade show managers planning booth experiences. Covers offline UE5 kiosk builds vs Pixel Streaming, 4K attract-loop UI design, QR lead capture and CRM integration, and unified asset reuse across booths, sales laptops, and WebGL.',
+    keywords: [
+      'interactive 3d trade show kiosk',
+      'manufacturing 3d showroom offline',
+      'aerospace 3d product demo unreal engine',
+      'b2b trade show 3d configurator',
+      'Elipse Studio',
+      'Bilal Lania',
+    ],
+    canonical: `${SITE_URL}/blog/3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027`,
+    ogImage: `${SITE_URL}/assets/blog/trade-show-3d-kiosk.webp`,
+  },
   '3d-configurator-lead-generation-progressive-scoping-funnels-2027': {
     title: '3D Configurator Lead Generation & Progressive Scoping Funnels: Turning Interactive 3D Views Into Booked Calls (2027 Guide) | Elipse Studio',
     description: 'A 2027 guide for B2B manufacturers, custom vehicle builders, and property developers on converting high-engagement WebGL and UE5 Pixel Streaming 3D configurator sessions into booked calls using sticky scoping CTAs, three-tap progressive funnels, automated build summaries, and GA4 event tracking.',
@@ -906,6 +921,7 @@ function staticArticleSchemas(slugStr, meta) {
 
   const getPublishedDate = () => {
     if (slugStr === '3d-configurator-lead-generation-progressive-scoping-funnels-2027') return '2026-12-07';
+    if (slugStr === '3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027') return '2026-12-08';
     if (slugStr === 'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027') return '2026-12-04';
     if (slugStr === 'ue5-webgl-automotive-configurators-dealerships-restomod-2027') return '2026-12-03';
     if (slugStr === 'custom-door-millwork-window-3d-configurator-2026') return '2026-11-30';
@@ -1334,8 +1350,34 @@ function staticArticleSchemas(slugStr, meta) {
     ];
   }
 
-  if (slugStr === 'custom-door-millwork-window-3d-configurator-2026' || slugStr === 'ue5-webgl-automotive-configurators-dealerships-restomod-2027' || slugStr === 'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027' || slugStr === '3d-configurator-lead-generation-progressive-scoping-funnels-2027') {
+  if (slugStr === 'custom-door-millwork-window-3d-configurator-2026' || slugStr === '3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027' || slugStr === '3d-configurator-lead-generation-progressive-scoping-funnels-2027') {
     extraSchemas = [authorSchema];
+  }
+
+  if (slugStr === 'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027') {
+    // Must match the FAQ text rendered in GaussianSplattingSiteTwinsArticle.jsx.
+    extraSchemas = [
+      buildFaqSchema([
+        { q: 'When should I use one-click Gaussian Splatting vs a Hybrid UE5 site twin?', a: 'Use cloud Gaussian Splatting when a property is finished, static, and has clean sightlines. Choose a Hybrid UE5 twin when the site is under active construction, surrounded by tight urban neighbors, or still off-plan and needs design-intent landscaping and interiors.' },
+        { q: 'How long does a Hybrid Unreal Engine 5 site twin take to build?', a: 'A typical hybrid engagement for a single mid-rise development takes 2 to 6 weeks, running drone context capture and Unreal Engine 5 hero modeling in parallel after the initial site survey.' },
+        { q: 'What does AWS Pixel Streaming cost per viewer session?', a: 'On an AWS g5.xlarge instance (NVIDIA A10G, 24 GB VRAM), raw compute runs roughly $1.00 to $1.50 per hour per concurrent 1080p stream, meaning a 2-hour planning committee review for 6 viewers costs roughly $12 to $18 in raw cloud compute.' },
+        { q: 'What is the typical starting budget for a Hybrid UE5 site twin?', a: 'Hybrid UE5 engagements typically start from $12,000 for a single mid-rise residential building (including drone context, UE5 hero modeling, and packaged desktop delivery), with optional VR headset (+$3,000 to $6,000) or Pixel Streaming (+$2,000 to $4,000) deployment.' },
+      ]),
+      authorSchema,
+    ];
+  }
+
+  if (slugStr === 'ue5-webgl-automotive-configurators-dealerships-restomod-2027') {
+    // Must match the FAQ text rendered in AutomotiveRestomodConfiguratorArticle.jsx.
+    extraSchemas = [
+      buildFaqSchema([
+        { q: 'Should an automotive dealership or restomod builder choose PlayCanvas WebGL or Unreal Engine 5 Pixel Streaming?', a: 'Choose PlayCanvas WebGL for 60 fps mobile-first switching with zero recurring server fees on production trims and showroom kiosks. Choose Unreal Engine 5 Pixel Streaming for ultra-luxury or $150,000+ bespoke restomod builds where path-traced metallic flake, Lumen lighting, and long guided sessions drive the deposit.' },
+        { q: 'How fast does rule validation run inside a complex automotive configurator?', a: 'Using a JSON dependency graph, option validation evaluates in under 2 ms for configurations of up to 500 option nodes, preventing incompatible wheel offsets, brake clearances, or trim combinations before a build-sheet is generated.' },
+        { q: 'Can a 3D automotive configurator connect directly to HubSpot, Salesforce, and Stripe deposits?', a: 'Yes. Confirmed build-sheets export via webhook directly into HubSpot Deals API v3 or Salesforce REST API, and can attach a Stripe payment link for build-slot deposits.' },
+        { q: 'How long does it take to build a custom automotive 3D configurator?', a: 'PlayCanvas WebGL automotive configurators typically take 10 to 16 weeks, while full Unreal Engine 5 Pixel Streaming builds take 16 to 24 weeks depending on vehicle count and custom CRM integration scope.' },
+      ]),
+      authorSchema,
+    ];
   }
 
   if (isAnamorphicBillboard) extraSchemas = [anamorphicBillboardFaq, authorSchema];

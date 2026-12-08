@@ -178,7 +178,7 @@ const staticCannotShow = [
   ['Side-by-side finish comparison', 'Frozen Silver Matte next to Moonbeam Pearl, swapped in real time, answers a question no swatch book can.'],
   ['Carbon weave and trim finish', 'High gloss, satin and matte carbon read very differently once the buyer can zoom into a real panel.'],
   ['Leather, stitching and dashboard palette', 'Cognac leather against Cioccolato or Grigio Medio stitching only resolves when the whole cockpit is visible together.'],
-  ['Wheel offset against the body', 'Diameter, finish and offset need to be judged on the car, not on a catalogue page.'],
+  ['Wheel offset against the body', 'Diameter, finish and offset need to be judged on the car, not on a catalog page.'],
 ];
 
 const stackRows = [
@@ -194,18 +194,18 @@ const stackRows = [
 const materialCards = [
   {
     name: 'Metallic flake paint',
-    webgl: 'PBR gloss, metallic and baked HDR environment maps. Accurate enough for confident colour decisions and instant to switch.',
+    webgl: 'PBR gloss, metallic and baked HDR environment maps. Accurate enough for confident color decisions and instant to switch.',
     ue5: 'Substrate layered materials simulate base absorption, flake distribution and clearcoat refraction, so each flake catches light as the camera moves.',
   },
   {
     name: 'Carbon weave',
-    webgl: 'Tileable normal map plus an anisotropic highlight that shifts along the fibre. 2048 px tiles minimum for close-ups.',
+    webgl: 'Tileable normal map plus an anisotropic highlight that shifts along the fiber. 2048 px tiles minimum for close-ups.',
     ue5: 'Same material logic with ray-traced reflections. High gloss, satin and matte are authored as separate PBR sets, not a gloss slider.',
   },
   {
     name: 'Leather and stitching',
     webgl: 'Scanned normal map, roughness that varies across grain, baked AO in seams. Stitching via normal-map displacement.',
-    ue5: 'Same maps, with stitching modelled as real Nanite geometry for close-up cockpit views.',
+    ue5: 'Same maps, with stitching modeled as real Nanite geometry for close-up cockpit views.',
   },
 ];
 
@@ -234,6 +234,25 @@ const integrationSteps = [
   { channel: 'Pipeline Update', tag: 'Webhook', flow: 'Payment confirmation moves the deal to Deposit Received, Production Queued.' },
   { channel: 'Team Alert', tag: 'Slack / Email', flow: 'The builder is notified the moment the deposit clears, with the full specification.' },
   { channel: 'Buyer Email', tag: 'Automated', flow: 'Build-sheet PDF, preview render, slot reference number and delivery timeline.' },
+];
+
+const faqs = [
+  {
+    q: 'Should an automotive dealership or restomod builder choose PlayCanvas WebGL or Unreal Engine 5 Pixel Streaming?',
+    a: 'Choose PlayCanvas WebGL for 60 fps mobile-first switching with zero recurring server fees on production trims and showroom kiosks. Choose Unreal Engine 5 Pixel Streaming for ultra-luxury or $150,000+ bespoke restomod builds where path-traced metallic flake, Lumen lighting, and long guided sessions drive the deposit.',
+  },
+  {
+    q: 'How fast does rule validation run inside a complex automotive configurator?',
+    a: 'Using a JSON dependency graph, option validation evaluates in under 2 ms for configurations of up to 500 option nodes, preventing incompatible wheel offsets, brake clearances, or trim combinations before a build-sheet is generated.',
+  },
+  {
+    q: 'Can a 3D automotive configurator connect directly to HubSpot, Salesforce, and Stripe deposits?',
+    a: 'Yes. Confirmed build-sheets export via webhook directly into HubSpot Deals API v3 or Salesforce REST API, and can attach a Stripe payment link for build-slot deposits.',
+  },
+  {
+    q: 'How long does it take to build a custom automotive 3D configurator?',
+    a: 'PlayCanvas WebGL automotive configurators typically take 10 to 16 weeks, while full Unreal Engine 5 Pixel Streaming builds take 16 to 24 weeks depending on vehicle count and custom CRM integration scope.',
+  },
 ];
 
 const RELATED_LINKS = [
@@ -366,16 +385,16 @@ const AutomotiveRestomodConfiguratorArticle = () => {
             <div className="md:pt-2">
               <div className="italic text-[#2563EB] text-sm sm:text-base mb-2 font-serif">TL;DR</div>
               <p className="text-base sm:text-lg text-zinc-700 leading-relaxed font-sans mb-3">
-                Bespoke automotive buyers configuring a $150,000 to $400,000 build will not commit a deposit based on a PDF and a swatch card. They need to see their exact metallic flake, their carbon weave, their wheel offset and their stitched leather cockpit rendered in real time before they sign.
+                Nobody wants to wire a deposit on a $150,000 to $400,000 bespoke car after looking at a PDF and a couple of paint chips. Buyers want to see their exact metallic flake, carbon weave, wheel offset, and stitched leather cockpit in real time before they sign.
               </p>
               <p className="text-xs sm:text-sm md:text-base text-zinc-600 leading-relaxed font-sans">
-                Two technologies make that possible at dealership and restomod scale: PlayCanvas WebGL for 60 fps browser switching with zero server cost, and Unreal Engine 5 Pixel Streaming for ray-traced, path-traced paint streamed from the cloud. This guide covers which one fits your build, how to wire rule validation and CRM integration, and what a production-ready configurator actually delivers.
+                We build automotive configurators on two main stacks depending on what you sell: PlayCanvas WebGL for instant 60 fps mobile and browser switching with zero server fees, and Unreal Engine 5 Pixel Streaming when you need film-grade ray-traced paint from the cloud. Here is how we pick the right stack, wire up rule validation and CRM deposits, and ship a configurator your sales team can actually close deals with.
               </p>
             </div>
             <div className="bg-zinc-50 border border-zinc-300 p-3 sm:p-5 rounded-none relative shadow-sm">
               <p className="text-[10px] sm:text-xs uppercase font-bold tracking-wider text-zinc-500 mb-3">Scoping Snapshot · Automotive 3D Configurators</p>
               <div className="grid grid-cols-2 gap-3">
-                <Stat v="69%" l="Higher Confidence" s="Buyers using a 3D configurator (Deloitte, 2023)" />
+                <Stat v="$0" l="Server Fees" s="Client-side PlayCanvas WebGL" />
                 <Stat v="60 fps" l="WebGL on Mobile" s="Paint and trim switching" />
                 <Stat v="Under 50 ms" l="Streaming Latency" s="UE5 Pixel Streaming, good connection" />
                 <Stat v="Under 2 ms" l="Rule Evaluation" s="Per selection, up to 500 options" />
@@ -394,10 +413,10 @@ const AutomotiveRestomodConfiguratorArticle = () => {
                 <div>
                   <EntryHead n="01" pill="The Deposit Problem" title="Why Bespoke Auto and Restomod Buyers Need Interactive 3D Before Putting Down a Deposit">
                     <P className="mb-4">
-                      The deposit conversation is the hardest moment in a bespoke automotive sale. The buyer is not choosing between trim grades. They are commissioning a vehicle that does not exist yet, and they are being asked to believe in a render, a sample book and the builder&apos;s word that it will come together.
+                      Getting the deposit is always the hardest part of a custom car sale. Your buyer is not picking a standard showroom trim off a lot; they are commissioning a car that has not been built yet, and trusting that their paint, leather, and wheel choices will actually look good together.
                     </P>
                     <P className="mb-4">
-                      Static renders cannot be rotated in the buyer&apos;s own lighting. A swatch cannot swap Frozen Silver Matte for Moonbeam Pearl side by side. So they hesitate, and hesitation at the deposit stage kills deals that should close. A typical restomod can mean 40 to 80 paint options, roof treatments, wheel diameters and offsets, a full leather and stitching spec and mechanical upgrades, with dependencies between many of them.
+                      Static renders do not rotate under different lighting, and physical swatch books cannot show Frozen Silver Matte next to Moonbeam Pearl on the full body. On a restomod with 40 to 80 paint options, wheel offsets, brake packages, and interior stitch colors, that uncertainty stalls buyers right before they pay.
                     </P>
                   </EntryHead>
                 </div>
@@ -418,7 +437,7 @@ const AutomotiveRestomodConfiguratorArticle = () => {
               </div>
 
               <Delivers label="Configurator as Commitment Device">
-                Deloitte&apos;s 2023 Automotive Consumer Study found that 69 percent of buyers who used a 3D configurator reported higher confidence in their final selection than buyers relying on static images and swatches. After 25 minutes of building their own specification, the buyer has already decided emotionally, and the deposit becomes a formality.
+                After 25 minutes of building their own specification, the buyer has already decided emotionally, and the deposit becomes a formality.
               </Delivers>
 
               <P className="mt-5 max-w-3xl">
@@ -432,7 +451,7 @@ const AutomotiveRestomodConfiguratorArticle = () => {
                 <div>
                   <EntryHead n="02" pill="Choosing the Stack" title="PlayCanvas WebGL vs Unreal Engine 5 Pixel Streaming for Automotive">
                     <P className="mb-4">
-                      Neither stack is universally better. The right choice depends on volume, server budget, visual fidelity and the buyer journey.
+                      We get asked all the time whether PlayCanvas WebGL or Unreal Engine 5 Pixel Streaming is better. Honestly, neither one wins every project. It comes down to your car&apos;s price point, where buyers use it, and whether you want recurring GPU server costs.
                     </P>
                   </EntryHead>
                 </div>
@@ -460,7 +479,7 @@ const AutomotiveRestomodConfiguratorArticle = () => {
                   <img src={ue5CardImg} alt="Volvo S90 Unreal Engine 5 Pixel Streaming configurator by Elipse Studio" loading="lazy" decoding="async" className="w-full aspect-video object-cover mb-4 border border-zinc-300" />
                   <H4>UE5 Pixel Streaming: Fidelity Is the Sale</H4>
                   <P className="mb-3">
-                    Unreal Engine 5 renders on a cloud GPU with Lumen global illumination and Nanite geometry, then streams the frames over WebRTC at 1080p or 4K. Perceived latency stays under 50 ms on a good connection. Buyers see ray-traced reflections, accurate caustics on headlamp glass and true tri-coat pearl behaviour.
+                    Unreal Engine 5 renders on a cloud GPU with Lumen global illumination and Nanite geometry, then streams the frames over WebRTC at 1080p or 4K. Perceived latency stays under 50 ms on a good connection. Buyers see ray-traced reflections, accurate caustics on headlamp glass and true tri-coat pearl behavior.
                   </P>
                   <P>
                     The cost is ongoing GPU compute, typically $1.50 to $4.00 per hour per concurrent session on AWS g4dn or g5 instances. See it in our <Int href="/project/volvo-configurator">Volvo S90 Pixel Streaming configurator</Int>.
@@ -492,7 +511,7 @@ const AutomotiveRestomodConfiguratorArticle = () => {
                 <div>
                   <EntryHead n="03" pill="Materials & Shaders" title="Metallic Flake Paint, Carbon Weave and Interior Cockpit Views">
                     <P className="mb-4">
-                      The quality of a bespoke configurator lives or dies on three material systems: paint, carbon fibre and leather. They are what buyers touch, care about most and remember from every static render that disappointed them.
+                      On a bespoke car build, three materials make or break whether the configurator feels real: paint, carbon fiber, and leather. If those look plasticky or flat, buyers stop trusting the preview.
                     </P>
                   </EntryHead>
                 </div>
@@ -516,17 +535,17 @@ const AutomotiveRestomodConfiguratorArticle = () => {
               </div>
 
               <Delivers label="Why Paint Is the Hardest Material">
-                A production metallic is a pigment layer, a flake layer in suspension, a clearcoat that acts as a refractive lens, and on tri-coat pearls a mid-coat that shifts hue at oblique angles. UE5&apos;s Substrate multi-layer material system reproduces that stack. In WebGL we approximate it accurately enough for confident colour decisions, with every finish authored as its own PBR set rather than a slider.
+                A production metallic is a pigment layer, a flake layer in suspension, a clearcoat that acts as a refractive lens, and on tri-coat pearls a mid-coat that shifts hue at oblique angles. UE5&apos;s Substrate multi-layer material system reproduces that stack. In WebGL we approximate it accurately enough for confident color decisions, with every finish authored as its own PBR set rather than a slider.
               </Delivers>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 items-start md:items-center mt-8">
                 <div>
                   <H4>Interior Cockpit: Where the Sale Is Completed</H4>
                   <P className="mb-3">
-                    A buyer who has chosen paint and wheels needs the interior to feel coherent: leather that works with the paint, stitching that accents the trim, and a dashboard insert in wood, aluminium, carbon or Alcantara that resolves the palette.
+                    A buyer who has chosen paint and wheels needs the interior to feel coherent: leather that works with the paint, stitching that accents the trim, and a dashboard insert in wood, aluminum, carbon or Alcantara that resolves the palette.
                   </P>
                   <P>
-                    Leather materials combine a base colour map, a normal map from real leather scans, a roughness map that varies across grain ridges and pores, and baked ambient occlusion in the seams. At cockpit viewing distances the WebGL and UE5 approaches read as equivalent to the eye.
+                    Leather materials combine a base color map, a normal map from real leather scans, a roughness map that varies across grain ridges and pores, and baked ambient occlusion in the seams. At cockpit viewing distances the WebGL and UE5 approaches read as equivalent to the eye.
                   </P>
                 </div>
                 <Frame
@@ -541,7 +560,7 @@ const AutomotiveRestomodConfiguratorArticle = () => {
             <article className="py-10 sm:py-14 border-b border-zinc-200">
               <EntryHead n="04" pill="Rule Validation" title="Trim Bundles, Wheel Offsets and Rule Validation">
                 <P className="mb-4 max-w-4xl">
-                  A configurator without rule validation is a liability. It lets buyers build specifications that cannot be manufactured, that void warranty terms or that need engineering exceptions the shop cannot deliver. The rule engine is not a backend convenience. It is what makes the configurator a reliable commercial tool rather than a visual toy.
+                  A 3D configurator without rule validation creates expensive headaches for your shop floor. If a buyer can pick a wheel offset that hits the brake caliper, or pair two packages that cannot be built together, your sales team ends up apologizing and re-quoting by hand. A real rule engine turns a cool 3D viewer into a reliable sales tool.
                 </P>
               </EntryHead>
 
@@ -582,7 +601,7 @@ const AutomotiveRestomodConfiguratorArticle = () => {
             <article className="py-10 sm:py-14 border-b border-zinc-200">
               <EntryHead n="05" pill="Build-Sheet & CRM" title="Direct Build-Sheet, CRM and Deposit Integration">
                 <P className="mb-4 max-w-4xl">
-                  The session ends with a confirmed specification. What happens next decides whether it becomes a sale or a lead. A buyer who finishes a 35-minute session and is told a quote will arrive in three business days has time to compare competitors and lose the momentum they had. The fix is to collapse the gap from days to minutes with a direct hand-off.
+                  Once a buyer spends 30 minutes dialing in their dream spec, the worst thing you can do is make them wait three days for a manual PDF quote. If you collapse that hand-off from days to minutes, you catch them while excitement is highest.
                 </P>
               </EntryHead>
 
@@ -618,13 +637,29 @@ const AutomotiveRestomodConfiguratorArticle = () => {
                 ))}
               </div>
 
-              <Delivers label="A Restomod Sale in One Sitting">
+              <Delivers label="Illustrative Workflow Example: A Restomod Sale in One Sitting">
                 The buyer spends 28 minutes building a specification, the rule engine confirms every option is buildable, and Save My Build creates the deal in HubSpot. They click Reserve My Build Slot, pay a $15,000 deposit through Stripe, and the deal moves to Deposit Received. The production team gets the build-sheet instantly, and nothing is transcribed by hand.
               </Delivers>
 
               <P className="mt-5 max-w-3xl">
                 The HubSpot integration uses the <Ext href={LINKS.hubspotDeals}>Deals API v3</Ext> with custom properties mapped to the build-sheet fields and a private app token stored server-side, never exposed in the browser. Salesforce uses the standard <Ext href={LINKS.salesforceApi}>REST API</Ext> for opportunity creation.
               </P>
+            </article>
+
+            {/* FAQ: text must match the FAQPage schema in the blog route */}
+            <article className="py-10 sm:py-14 border-b border-zinc-200">
+              <Pill>FAQ</Pill>
+              <h3 className="font-serif font-medium text-xl sm:text-2xl md:text-3xl text-zinc-900 leading-tight mb-5">
+                Frequently Asked Questions
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {faqs.map((f) => (
+                  <div key={f.q} className="rounded-none bg-zinc-50 border border-zinc-300 p-5 sm:p-6 shadow-sm">
+                    <H4>{f.q}</H4>
+                    <P>{f.a}</P>
+                  </div>
+                ))}
+              </div>
             </article>
 
             {/* Related Work (internal links) */}

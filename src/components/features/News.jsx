@@ -43,6 +43,7 @@ import mrTrainingCardRaw from '../../assets/blogs-image/elipsestudio.com.hyperre
 import luxuryDoorsCardRaw from '../../assets/About-page/modern-villas.webp';
 import autoRestomodCardRaw from '../../assets/About-page/newkia.webp';
 import gsplatCardRaw from '../../assets/ElipseImages/personal/Digital twins.webp';
+import tradeShowCardRaw from '../../assets/About-page/aerospace-booth-hero.webp';
 import leadGenCardRaw from '../../assets/About-page/volvo-s90-ue5-hero.webp';
 
 const configuratorBlogsImg = getImgSrc(configuratorBlogsRaw);
@@ -78,6 +79,7 @@ const luxuryDoorsCard = getImgSrc(luxuryDoorsCardRaw);
 const autoRestomodCard = getImgSrc(autoRestomodCardRaw);
 const gsplatCard = getImgSrc(gsplatCardRaw);
 const leadGenCard = getImgSrc(leadGenCardRaw);
+const tradeShowCard = getImgSrc(tradeShowCardRaw);
 const matterportCard = getImgSrc(matterportCardRaw);
 const timBarth = getImgSrc(timBarthRaw);
 
@@ -146,6 +148,15 @@ const News = ({ initialBlogs = null }) => {
   }, []);
 
   const staticPosts = [
+    {
+      id: '3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027',
+      title: '3D Interactive Showrooms and Trade Show Kiosks for Manufacturing and Aerospace Brands: Offline Builds vs Cloud Streaming (2027 Guide)',
+      image: tradeShowCard,
+      date: 'DECEMBER 8, 2026',
+      category: 'Trade Show 3D',
+      readTime: '5 min read',
+      url: '/blog/3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027',
+    },
     {
       id: '3d-configurator-lead-generation-progressive-scoping-funnels-2027',
       title: '3D Configurator Lead Generation & Progressive Scoping Funnels: Turning Interactive 3D Views Into Booked Calls (2027 Guide)',

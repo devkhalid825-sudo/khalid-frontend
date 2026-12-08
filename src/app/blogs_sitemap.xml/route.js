@@ -4,6 +4,7 @@ export const dynamic = 'force-dynamic';
 
 const staticBlogSlugs = [
   '3d-configurator-lead-generation-progressive-scoping-funnels-2027',
+  '3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027',
   'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027',
   'ue5-webgl-automotive-configurators-dealerships-restomod-2027',
   'custom-door-millwork-window-3d-configurator-2026',

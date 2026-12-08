@@ -58,6 +58,7 @@ import mrTrainingCardRaw from '../assets/blogs-image/elipsestudio.com.hyperreale
 import luxuryDoorsCardRaw from '../assets/About-page/modern-villas.webp';
 import autoRestomodCardRaw from '../assets/About-page/newkia.webp';
 import gsplatCardRaw from '../assets/ElipseImages/personal/Digital twins.webp';
+import tradeShowCardRaw from '../assets/About-page/aerospace-booth-hero.webp';
 import leadGenCardRaw from '../assets/About-page/volvo-s90-ue5-hero.webp';
 
 const configuratorBlogs = getImgSrc(configuratorBlogsRaw);
@@ -107,6 +108,8 @@ const articleImg2 = getImgSrc(articleImg2Raw);
 const volvo = getImgSrc(volvoRaw);
 const volvoUe5 = getImgSrc(volvoUe5Raw);
 
+const tradeShowCard = getImgSrc(tradeShowCardRaw);
+
 const staticImages = {
     elephantImg, configuratorHero, arThumbnail, hero, hero4, techBg, volveImg,
     questImg, mainHeroImage, animationMainImg, furnitureImg, edu1, vrHero,
@@ -114,6 +117,15 @@ const staticImages = {
 };
 
 const staticPosts = [
+    {
+        id: 'static-3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027',
+        title: '3D Interactive Showrooms and Trade Show Kiosks for Manufacturing and Aerospace Brands: Offline Builds vs Cloud Streaming (2027 Guide)',
+        excerpt: 'Why venue Wi-Fi breaks cloud-only 3D demos, when offline UE5 kiosk and Quest 3 builds win, how to design 4K attract loops and QR lead capture, and how one asset pipeline serves booth, sales laptop and web.',
+        image: tradeShowCard,
+        date: 'DECEMBER 8, 2026',
+        category: 'Trade Show 3D',
+        url: '/blog/3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027',
+    },
     {
         id: 'static-3d-configurator-lead-generation-progressive-scoping-funnels-2027',
         title: '3D Configurator Lead Generation & Progressive Scoping Funnels: Turning Interactive 3D Views Into Booked Calls (2027 Guide)',
@@ -126,7 +138,7 @@ const staticPosts = [
     {
         id: 'static-gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027',
         title: 'Gaussian Splatting vs Traditional 3D Modeling for Real Estate and Construction Site Twins (2027 Guide)',
-        excerpt: 'Where one-click cloud splatting fails on active sites, what local training can recover, and when a hybrid of drone context and UE5 modelling wins, with delivery formats, streaming costs and budget guidance.',
+        excerpt: 'Where one-click cloud splatting fails on active sites, what local training can recover, and when a hybrid of drone context and UE5 modeling wins, with delivery formats, streaming costs and budget guidance.',
         image: gsplatCard,
         date: 'DECEMBER 4, 2026',
         category: 'Site Twins',

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 export const CONSENT_KEY = 'elipse_cookie_consent'; // 'granted' | 'denied'
@@ -56,6 +56,27 @@ function applyConsent(value) {
  */
 export default function CookieConsent() {
   const [open, setOpen] = useState(false);
+  const bannerRef = useRef(null);
+
+  // Publishes how much of the viewport bottom the banner covers, so pages can keep content clear of it.
+  useEffect(() => {
+    const el = bannerRef.current;
+    if (!open || !el) return undefined;
+    const root = document.documentElement;
+    const update = () => {
+      const covered = Math.ceil(window.innerHeight - el.getBoundingClientRect().top);
+      root.style.setProperty('--cookie-banner-h', `${covered}px`);
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    window.addEventListener('resize', update);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', update);
+      root.style.removeProperty('--cookie-banner-h');
+    };
+  }, [open]);
 
   useEffect(() => {
     const stored = readConsent();
@@ -88,6 +109,7 @@ export default function CookieConsent() {
 
   return (
     <div
+      ref={bannerRef}
       role="dialog"
       aria-live="polite"
       aria-label="Cookie consent"
