@@ -34,7 +34,7 @@ const villaImg = getImgSrc(_villaImg);
 const neveganImg = getImgSrc(_neveganImg);
 
 const CALENDLY_URL = 'https://calendly.com/bilal-lania-elipsestudio/15-mins-meeting';
-const KUMAR_TOUR_URL = '/kumar-residence-360-vitrual-tour/';
+const KUMAR_TOUR_URL = 'https://legacy.elipsestudio.com/kumar-residence-360-vitrual-tour/';
 const HERO_VIDEO_ID = 'rn0Lf782Cug';
 
 const Frame = ({ src, cap, alt, actionLink, actionText, external }) => (

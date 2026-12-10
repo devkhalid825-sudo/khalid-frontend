@@ -118,10 +118,10 @@ const emptyForm = {
 };
 
 const SectionCard = ({ icon, title, children }) => (
-  <div className="bg-[#111] border border-[#222] rounded-xl overflow-hidden">
-    <div className="bg-[#1A1A1A] border-b border-[#222] px-4 md:px-6 py-3 flex items-center gap-2">
-      <span className="text-[#4169E1] text-sm">{icon}</span>
-      <span className="text-[#F2F0EB] text-[9px] font-bold uppercase tracking-[0.2em]">{title}</span>
+  <div className="bg-white border border-[#E5E7EB] rounded-xl overflow-hidden">
+    <div className="bg-[#F9FAFB] border-b border-[#E5E7EB] px-4 md:px-6 py-3 flex items-center gap-2">
+      <span className="text-[#3558D4] text-sm">{icon}</span>
+      <span className="text-[#111827] text-[11px] font-bold uppercase tracking-wider">{title}</span>
     </div>
     <div className="p-4 md:p-6 space-y-4">
       {children}
@@ -142,54 +142,36 @@ const SortableCaseStudyItem = ({ cs, onEdit, onDelete, onMoveUp, onMoveDown, onT
   const thumbSrc = isTop
     ? resolvePreviewUrl(cs.largeBanner)
     : resolvePreviewUrl(cs.smallBanner);
+  const btn = 'h-9 w-9 inline-flex items-center justify-center rounded-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#3558D4]';
+  const quiet = 'text-[#4B5563] hover:text-[#111827] hover:bg-[#F3F4F6]';
   return (
     <div
       ref={setNodeRef}
       style={style}
-      className={`border p-3 md:p-5 rounded-xl transition-all flex items-center gap-2 md:gap-4 group ${
-        hidden
-          ? 'bg-[#141414] border-amber-900/40 hover:border-amber-700/60'
-          : 'bg-[#111] border-[#222] hover:border-[#4169E1]/40'
-      } ${isDragging ? 'shadow-[0_0_30px_rgba(65,105,225,0.15)] border-[#4169E1]/50' : ''}`}
+      className={`bg-white border rounded-xl px-3 py-3 md:px-4 transition-colors flex flex-wrap sm:flex-nowrap items-center gap-3 md:gap-4 ${isDragging ? 'border-[#3558D4] shadow-lg' : hidden ? 'border-amber-300' : 'border-[#E5E7EB] hover:border-[#3558D4]'}`}
     >
-      <div {...attributes} {...listeners} className="cursor-grab active:cursor-grabbing p-1 md:p-1.5 text-[#555] hover:text-[#4169E1] transition-colors shrink-0"><FiMove className="text-sm md:text-lg" /></div>
-      <div className="w-10 h-10 md:w-14 md:h-14 rounded-lg overflow-hidden bg-[#1A1A1A] shrink-0 border border-[#333] relative">
-        {thumbSrc ? <img src={thumbSrc} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-[#555]"><FiImage size={18} /></div>}
-        <span className={`absolute top-0 right-0 text-[6px] font-bold px-1 py-0.5 rounded-bl-lg leading-none ${isTop ? 'bg-[#3558D4]/30 text-[#4169E1]' : 'bg-[#555]/30 text-[#aaa]'}`}>{isTop ? 'TB' : 'SB'}</span>
+      <div {...attributes} {...listeners} aria-label={`Drag to reorder ${cs.title}`} className="cursor-grab active:cursor-grabbing p-1 text-[#6B7280] hover:text-[#111827] transition-colors shrink-0"><FiMove className="text-base" /></div>
+      <div className="w-20 h-12 md:w-24 md:h-14 rounded-lg overflow-hidden bg-[#F3F4F6] shrink-0" title={isTop ? 'Top banner' : 'Small banner'}>
+        {thumbSrc ? <img src={thumbSrc} alt="" className="w-full h-full object-cover" /> : <div className="w-full h-full flex items-center justify-center text-[#6B7280]"><FiImage size={18} /></div>}
       </div>
-      <div className="flex-1 min-w-0">
-        <h4 className="text-xs md:text-sm font-bold tracking-tight text-[#F2F0EB] truncate flex items-center gap-2">
-          {cs.title}
-          {hidden && (
-            <span className="inline-block px-1.5 py-0.5 bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[6px] md:text-[7px] font-bold uppercase tracking-[0.15em] rounded-full leading-none">
-              Hidden
-            </span>
-          )}
-          {cs.featured && <span className="inline-block px-1.5 py-0.5 bg-[#3558D4]/20 text-[#4169E1] text-[6px] md:text-[7px] font-bold uppercase tracking-[0.15em] rounded-full leading-none">Featured</span>}
-        </h4>
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[6px] md:text-[8px] text-[#888] font-bold uppercase tracking-[0.1em] md:tracking-[0.2em] mt-0.5 md:mt-1">
-          {cs.category && <span className="text-[#4169E1]">{cs.category}</span>}
-          {cs.category && cs.slug && <span className="w-1 h-1 rounded-full bg-[#3558D4]/40 shrink-0"></span>}
-          <span className="truncate max-w-[100px] md:max-w-none text-[#555]">/case-study/{cs.slug}</span>
+      <div className="flex-1 min-w-0 basis-40">
+        <h4 className="text-sm md:text-[15px] font-semibold text-[#111827] truncate" title={cs.title}>{cs.title}</h4>
+        <div className="flex flex-wrap items-center gap-1.5 mt-1.5 text-xs">
+          {(cs.category || '').split(',').map((c) => c.trim()).filter(Boolean).map((c) => (
+            <span key={c} className="px-2 py-0.5 rounded-md font-medium bg-[#EEF2FF] text-[#2F4FC4]">{c}</span>
+          ))}
+          {cs.featured && <span className="px-2 py-0.5 rounded-md font-medium bg-[#FEF3C7] text-[#92400E]">Featured</span>}
+          {hidden && <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-medium bg-[#F3F4F6] text-[#4B5563]"><FiEyeOff size={11} /> Hidden</span>}
+          <span className="hidden md:inline min-w-0 truncate max-w-[320px] text-[#6B7280]">/case-study/{cs.slug}</span>
         </div>
       </div>
-      <div className="flex flex-row md:flex-col gap-0.5 md:gap-1">
-        <button onClick={() => onMoveUp(cs.id)} disabled={isFirst} className="p-1 md:p-1.5 bg-[#1A1A1A] text-[#555] hover:text-[#4169E1] rounded-lg transition-all disabled:opacity-20 disabled:cursor-not-allowed"><FiChevronUp className="text-[10px] md:text-xs" /></button>
-        <button onClick={() => onMoveDown(cs.id)} disabled={isLast} className="p-1 md:p-1.5 bg-[#1A1A1A] text-[#555] hover:text-[#4169E1] rounded-lg transition-all disabled:opacity-20 disabled:cursor-not-allowed"><FiChevronDown className="text-[10px] md:text-xs" /></button>
-      </div>
-      <div className="flex items-center gap-1 md:gap-2">
-        <button
-          onClick={() => onToggleHide(cs)}
-          className={`p-1.5 md:p-2.5 bg-[#1A1A1A] rounded-lg transition-all ${
-            hidden ? 'text-amber-400 hover:text-amber-300' : 'text-[#555] hover:text-[#4169E1]'
-          }`}
-          title={hidden ? 'Unhide case study (make visible)' : 'Hide case study from website'}
-        >
-          {hidden ? <FiEyeOff className="text-[10px] md:text-sm" /> : <FiEye className="text-[10px] md:text-sm" />}
-        </button>
-        <button onClick={() => onToggleFeatured(cs)} className={`p-1.5 md:p-2.5 bg-[#1A1A1A] rounded-lg transition-all ${cs.featured ? 'text-yellow-400 hover:text-yellow-300' : 'text-[#555] hover:text-[#4169E1]'}`} title={cs.featured ? 'Unmark featured' : 'Mark as featured'}><FiStar className="text-[10px] md:text-sm" /></button>
-        <button onClick={() => onEdit(cs)} className="p-1.5 md:p-2.5 bg-[#1A1A1A] text-[#555] hover:text-[#4169E1] rounded-lg transition-all"><FiEdit2 className="text-[10px] md:text-sm" /></button>
-        <button onClick={() => onDelete(cs.id)} className="p-1.5 md:p-2.5 bg-red-500/10 text-red-500/50 hover:text-red-400 hover:bg-red-500/20 rounded-lg transition-all"><FiTrash2 className="text-[10px] md:text-sm" /></button>
+      <div className="flex items-center gap-1 shrink-0 ml-auto">
+        <button type="button" onClick={() => onMoveUp(cs.id)} disabled={isFirst} title="Move up" aria-label={`Move ${cs.title} up`} className={`${btn} ${quiet} disabled:opacity-30 disabled:cursor-not-allowed`}><FiChevronUp size={16} /></button>
+        <button type="button" onClick={() => onMoveDown(cs.id)} disabled={isLast} title="Move down" aria-label={`Move ${cs.title} down`} className={`${btn} ${quiet} disabled:opacity-30 disabled:cursor-not-allowed`}><FiChevronDown size={16} /></button>
+        <button type="button" onClick={() => onToggleHide(cs)} title={hidden ? 'Unhide case study (make visible)' : 'Hide case study from website'} aria-label={hidden ? `Unhide ${cs.title}` : `Hide ${cs.title}`} className={`${btn} ${hidden ? 'text-[#92400E] bg-[#FEF3C7] hover:bg-[#FDE68A]' : quiet}`}>{hidden ? <FiEyeOff size={16} /> : <FiEye size={16} />}</button>
+        <button type="button" onClick={() => onToggleFeatured(cs)} title={cs.featured ? 'Unmark featured' : 'Mark as featured'} aria-label={cs.featured ? `Unmark ${cs.title} as featured` : `Mark ${cs.title} as featured`} aria-pressed={Boolean(cs.featured)} className={`${btn} ${cs.featured ? 'text-[#B45309] bg-[#FEF3C7] hover:bg-[#FDE68A]' : quiet}`}><FiStar size={16} /></button>
+        <button type="button" onClick={() => onEdit(cs)} title="Edit" aria-label={`Edit ${cs.title}`} className={`${btn} ${quiet}`}><FiEdit2 size={16} /></button>
+        <button type="button" onClick={() => onDelete(cs.id)} title="Delete" aria-label={`Delete ${cs.title}`} className={`${btn} text-[#DC2626] hover:bg-[#FEE2E2]`}><FiTrash2 size={16} /></button>
       </div>
     </div>
   );
@@ -857,61 +839,61 @@ const CaseStudyDashboard = () => {
   };
 
   return (
-    <div className="space-y-4 md:space-y-6">
+    <div className="space-y-4 md:space-y-6 [color-scheme:light]">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <h3 className="text-[#F2F0EB] text-lg md:text-2xl font-bold tracking-tight">Case Studies</h3>
-          <p className="text-[10px] text-[#888] mt-1">{caseStudies.length} entries</p>
+          <h3 className="text-[#111827] text-lg md:text-2xl font-bold tracking-tight">Case Studies</h3>
+          <p className="text-xs text-[#4B5563] mt-1">{caseStudies.length} entries</p>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={() => { setShowProjectPicker(true); setLoadingProjects(true); apiCall('/projects', 'GET').then(r => { setProjects(Array.isArray(r.data) ? r.data : []); setLoadingProjects(false); }); }} className="flex items-center gap-2 px-4 md:px-5 py-2.5 md:py-3 bg-[#1A1A1A] text-[#888] text-[10px] md:text-xs font-bold uppercase tracking-[0.15em] rounded-full border border-[#333] hover:border-[#4169E1] hover:text-[#4169E1] transition-all">
+          <button onClick={() => { setShowProjectPicker(true); setLoadingProjects(true); apiCall('/projects', 'GET').then(r => { setProjects(Array.isArray(r.data) ? r.data : []); setLoadingProjects(false); }); }} className="flex items-center gap-2 px-4 md:px-5 py-2.5 md:py-3 bg-[#F9FAFB] text-[#4B5563] text-sm font-semibold rounded-lg border border-[#D1D5DB] hover:border-[#4169E1] hover:text-[#3558D4] transition-all">
             <FiFolder /> From Project
           </button>
-          <button onClick={openNewForm} className="flex items-center gap-2 px-4 md:px-6 py-2.5 md:py-3 bg-[#3558D4] text-white text-[10px] md:text-xs font-bold uppercase tracking-[0.15em] rounded-full hover:bg-[#2A48B8] transition-all shadow-lg">
+          <button onClick={openNewForm} className="flex items-center gap-2 px-4 md:px-6 py-2.5 md:py-3 bg-[#3558D4] text-white text-sm font-semibold rounded-lg hover:bg-[#2A48B8] transition-colors">
             <FiPlus /> New Case Study
           </button>
         </div>
       </div>
 
       {msg && (
-        <div className="fixed top-8 right-8 z-[60] bg-[#3558D4] text-white px-6 py-4 rounded-2xl shadow-lg font-bold text-[10px] uppercase tracking-widest animate-in fade-in slide-in-from-top-5">
+        <div className="fixed top-8 right-8 z-[60] bg-[#3558D4] text-white px-6 py-4 rounded-2xl shadow-lg font-bold text-xs uppercase tracking-wide animate-in fade-in slide-in-from-top-5">
           {msg}
         </div>
       )}
 
       {/* Project Picker Modal */}
       {showProjectPicker && (
-        <div className="fixed inset-0 bg-[#0D0D0D]/80 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowProjectPicker(false)}>
-          <div className="bg-[#0D0D0D] border border-[#222] rounded-2xl w-full max-w-2xl max-h-[80vh] overflow-hidden flex flex-col" onClick={e => e.stopPropagation()}>
-            <div className="p-4 border-b border-[#222] flex items-center justify-between">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={() => setShowProjectPicker(false)}>
+          <div className="bg-white border border-[#E5E7EB] rounded-2xl w-full max-w-2xl max-h-[80vh] overflow-hidden flex flex-col" onClick={e => e.stopPropagation()}>
+            <div className="p-4 border-b border-[#E5E7EB] flex items-center justify-between">
               <div>
-                <h4 className="text-[#F2F0EB] text-sm font-bold">Import from Existing Project</h4>
-                <p className="text-[9px] text-[#888] mt-0.5">Select a project to instantly create a matching case study with all its rich data</p>
+                <h4 className="text-[#111827] text-sm font-bold">Import from Existing Project</h4>
+                <p className="text-[11px] text-[#4B5563] mt-0.5">Select a project to instantly create a matching case study with all its rich data</p>
               </div>
-              <button onClick={() => setShowProjectPicker(false)} className="p-1.5 hover:bg-[#1A1A1A] rounded-lg"><FiX /></button>
+              <button onClick={() => setShowProjectPicker(false)} aria-label="Close" className="p-1.5 text-[#4B5563] hover:bg-[#F3F4F6] rounded-lg"><FiX /></button>
             </div>
-            <div className="p-3 bg-[#111] border-b border-[#222] flex items-center justify-between">
-              <span className="text-[9px] text-[#888]">Auto-mark as Featured in top swiper:</span>
-              <button type="button" onClick={() => setAddAsFeatured(!addAsFeatured)} className={`px-3 py-1 rounded-full text-[9px] font-bold ${addAsFeatured ? 'bg-[#3558D4] text-white' : 'bg-[#222] text-[#888]'}`}>
+            <div className="p-3 bg-white border-b border-[#E5E7EB] flex items-center justify-between">
+              <span className="text-[11px] text-[#4B5563]">Auto-mark as Featured in top swiper:</span>
+              <button type="button" onClick={() => setAddAsFeatured(!addAsFeatured)} className={`px-3 py-1 rounded-full text-[11px] font-bold ${addAsFeatured ? 'bg-[#3558D4] text-white' : 'bg-[#E5E7EB] text-[#4B5563]'}`}>
                 {addAsFeatured ? 'Yes, Featured' : 'No, Regular'}
               </button>
             </div>
             <div className="flex-1 overflow-y-auto p-4 space-y-2">
               {loadingProjects ? (
-                <div className="py-8 text-center text-xs text-[#555]">Loading projects...</div>
+                <div className="py-8 text-center text-xs text-[#4B5563]">Loading projects...</div>
               ) : projects.length === 0 ? (
-                <div className="py-8 text-center text-xs text-[#555]">No projects found</div>
+                <div className="py-8 text-center text-xs text-[#4B5563]">No projects found</div>
               ) : (
                 projects.map(p => (
-                  <div key={p.id} className="p-3 bg-[#111] border border-[#222] rounded-xl flex items-center justify-between gap-3 hover:border-[#4169E1]/40 transition-all">
+                  <div key={p.id} className="p-3 bg-white border border-[#E5E7EB] rounded-xl flex items-center justify-between gap-3 hover:border-[#4169E1]/40 transition-all">
                     <div className="flex items-center gap-3 min-w-0">
                       {p.image && <img src={p.image.startsWith('http') ? p.image : `${BACKEND_ORIGIN}${p.image}`} alt="" className="w-10 h-10 rounded-lg object-cover shrink-0" />}
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-[#F2F0EB] truncate">{p.title}</div>
-                        <div className="text-[8px] text-[#888]">{p.category || 'Animation'}</div>
+                        <div className="text-xs font-bold text-[#111827] truncate">{p.title}</div>
+                        <div className="text-[11px] text-[#4B5563]">{p.category || 'Animation'}</div>
                       </div>
                     </div>
-                    <button disabled={addingFromProject} onClick={() => handleAddProjectAsCaseStudy(p)} className="px-3 py-1.5 bg-[#3558D4] text-white text-[9px] font-bold rounded-lg hover:bg-[#2A48B8] transition-all shrink-0 disabled:opacity-50">
+                    <button disabled={addingFromProject} onClick={() => handleAddProjectAsCaseStudy(p)} className="px-3 py-1.5 bg-[#3558D4] text-white text-[11px] font-bold rounded-lg hover:bg-[#2A48B8] transition-all shrink-0 disabled:opacity-50">
                       Import as Case Study
                     </button>
                   </div>
@@ -923,24 +905,24 @@ const CaseStudyDashboard = () => {
       )}
 
       {showForm && (
-        <div className="fixed inset-0 bg-[#0D0D0D]/80 backdrop-blur-sm z-50 flex items-start justify-center pt-[5vh] px-4 overflow-y-auto pb-10" onClick={() => setShowForm(false)}>
-          <div className="bg-[#0D0D0D] border border-[#222] rounded-xl md:rounded-[2rem] w-full max-w-4xl max-h-[90vh] overflow-y-auto animate-in fade-in slide-in-from-bottom-5" onClick={e => e.stopPropagation()}>
-            <div className="sticky top-0 z-10 bg-[#0D0D0D] border-b border-[#222] px-4 md:px-8 py-4 flex items-center justify-between">
-              <h4 className="text-[#F2F0EB] text-sm md:text-base font-bold">{editing ? 'Edit Case Study' : 'New Case Study'}</h4>
-              <button onClick={() => setShowForm(false)} className="p-2 hover:bg-[#1A1A1A] rounded-full transition-colors"><FiX className="text-[#888]" /></button>
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-start justify-center pt-[5vh] px-4 overflow-y-auto pb-10" onClick={() => setShowForm(false)}>
+          <div className="bg-white border border-[#E5E7EB] rounded-xl md:rounded-[2rem] w-full max-w-4xl max-h-[90vh] overflow-y-auto animate-in fade-in slide-in-from-bottom-5" onClick={e => e.stopPropagation()}>
+            <div className="sticky top-0 z-10 bg-white border-b border-[#E5E7EB] px-4 md:px-8 py-4 flex items-center justify-between">
+              <h4 className="text-[#111827] text-sm md:text-base font-bold">{editing ? 'Edit Case Study' : 'New Case Study'}</h4>
+              <button onClick={() => setShowForm(false)} className="p-2 hover:bg-[#F3F4F6] rounded-full transition-colors"><FiX className="text-[#4B5563]" /></button>
             </div>
 
             <form onSubmit={handleSave} className="p-4 md:p-8 space-y-5">
               {/* Visibility / Hidden Status */}
-              <div className="bg-[#141414] border border-[#262626] p-4 rounded-xl flex items-center justify-between gap-4">
+              <div className="bg-[#F9FAFB] border border-[#E5E7EB] p-4 rounded-xl flex items-center justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
                     <span className={`w-2.5 h-2.5 rounded-full ${form.hidden ? 'bg-amber-400' : 'bg-emerald-400'}`} />
-                    <span className="text-xs font-bold uppercase tracking-widest text-[#F2F0EB]">
+                    <span className="text-xs font-bold uppercase tracking-wide text-[#111827]">
                       {form.hidden ? 'Status: Hidden from Website' : 'Status: Published & Visible'}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#888] mt-1">
+                  <p className="text-[11px] text-[#4B5563] mt-1">
                     {form.hidden
                       ? 'This case study is hidden from portfolio feeds, home page, and search index.'
                       : 'This case study is live and visible to visitors on the website.'}
@@ -951,8 +933,8 @@ const CaseStudyDashboard = () => {
                   onClick={() => setForm(f => ({ ...f, hidden: !f.hidden }))}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border shrink-0 ${
                     form.hidden
-                      ? 'bg-amber-500/20 text-amber-300 border-amber-500/40 hover:bg-amber-500/30'
-                      : 'bg-[#1F1F1F] text-[#AAA] border-[#333] hover:text-white hover:border-[#555]'
+                      ? 'bg-amber-500/20 text-amber-800 border-amber-500/40 hover:bg-amber-500/30'
+                      : 'bg-white text-[#4B5563] border-[#D1D5DB] hover:text-[#111827] hover:border-[#6B7280]'
                   }`}
                 >
                   {form.hidden ? 'Hidden (Click to Show)' : 'Visible (Click to Hide)'}
@@ -963,11 +945,11 @@ const CaseStudyDashboard = () => {
               <SectionCard icon={<FiImage />} title="1. Basic Information">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">Case Study Title <span className="text-red-400">*</span></label>
-                    <input type="text" required value={form.title} onChange={handleTitleChange} className="w-full bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs" placeholder="e.g. Malka Food — Dynamic Commercial" />
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-2">Case Study Title <span className="text-red-600">*</span></label>
+                    <input type="text" required value={form.title} onChange={handleTitleChange} className="w-full bg-[#F9FAFB] border border-[#D1D5DB] rounded-xl px-4 py-3 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs" placeholder="e.g. Malka Food — Dynamic Commercial" />
                   </div>
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">Categories <span className="text-red-400">*</span></label>
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-2">Categories <span className="text-red-600">*</span></label>
                     <div className="flex flex-wrap gap-2">
                       {categories.map(c => {
                         const selected = (form.category || '').split(',').map(s => s.trim()).includes(c);
@@ -976,16 +958,16 @@ const CaseStudyDashboard = () => {
                             const current = form.category ? form.category.split(',').map(s => s.trim()).filter(Boolean) : [];
                             const next = selected ? current.filter(x => x !== c) : [...current, c];
                             setForm(f => ({ ...f, category: next.join(', ') }));
-                          }} className={`text-[10px] font-bold uppercase tracking-[0.12em] px-3.5 py-2 rounded-xl border transition-all ${
-                            selected ? 'bg-[#3558D4] text-white border-[#4169E1]' : 'bg-[#1A1A1A] text-[#555] border-[#333] hover:border-[#4169E1]/50'
+                          }} className={`text-xs font-bold uppercase tracking-[0.12em] px-3.5 py-2 rounded-xl border transition-all ${
+                            selected ? 'bg-[#3558D4] text-white border-[#4169E1]' : 'bg-[#F9FAFB] text-[#4B5563] border-[#D1D5DB] hover:border-[#4169E1]/50'
                           }`}>{c}</button>
                         );
                       })}
                     </div>
                   </div>
                   <div className="md:col-span-2">
-                    <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">Slug (URL: /case-study/{form.slug || 'your-slug'}) <span className="text-red-400">*</span></label>
-                    <input type="text" required value={form.slug} onChange={(e) => setForm(f => ({ ...f, slug: generateSlug(e.target.value) }))} className="w-full bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs font-mono" placeholder="your-case-study-slug" />
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-2">Slug (URL: /case-study/{form.slug || 'your-slug'}) <span className="text-red-600">*</span></label>
+                    <input type="text" required value={form.slug} onChange={(e) => setForm(f => ({ ...f, slug: generateSlug(e.target.value) }))} className="w-full bg-[#F9FAFB] border border-[#D1D5DB] rounded-xl px-4 py-3 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs font-mono" placeholder="your-case-study-slug" />
                   </div>
                 </div>
               </SectionCard>
@@ -994,20 +976,20 @@ const CaseStudyDashboard = () => {
               <SectionCard icon="📌" title="2. Hero Meta Info">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">Client</label>
-                    <input type="text" value={form.client} onChange={(e) => setForm(f => ({ ...f, client: e.target.value }))} className="w-full bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs" placeholder="e.g. Malka Food" />
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-2">Client</label>
+                    <input type="text" value={form.client} onChange={(e) => setForm(f => ({ ...f, client: e.target.value }))} className="w-full bg-[#F9FAFB] border border-[#D1D5DB] rounded-xl px-4 py-3 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs" placeholder="e.g. Malka Food" />
                   </div>
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">Service</label>
-                    <input type="text" value={form.service} onChange={(e) => setForm(f => ({ ...f, service: e.target.value }))} className="w-full bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs" placeholder="e.g. 3D Product Commercial" />
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-2">Service</label>
+                    <input type="text" value={form.service} onChange={(e) => setForm(f => ({ ...f, service: e.target.value }))} className="w-full bg-[#F9FAFB] border border-[#D1D5DB] rounded-xl px-4 py-3 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs" placeholder="e.g. 3D Product Commercial" />
                   </div>
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">Duration</label>
-                    <input type="text" value={form.duration} onChange={(e) => setForm(f => ({ ...f, duration: e.target.value }))} className="w-full bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs" placeholder="e.g. 4 weeks" />
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-2">Duration</label>
+                    <input type="text" value={form.duration} onChange={(e) => setForm(f => ({ ...f, duration: e.target.value }))} className="w-full bg-[#F9FAFB] border border-[#D1D5DB] rounded-xl px-4 py-3 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs" placeholder="e.g. 4 weeks" />
                   </div>
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">Deliverables</label>
-                    <input type="text" value={form.deliverables} onChange={(e) => setForm(f => ({ ...f, deliverables: e.target.value }))} className="w-full bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs" placeholder="e.g. Product video" />
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-2">Deliverables</label>
+                    <input type="text" value={form.deliverables} onChange={(e) => setForm(f => ({ ...f, deliverables: e.target.value }))} className="w-full bg-[#F9FAFB] border border-[#D1D5DB] rounded-xl px-4 py-3 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs" placeholder="e.g. Product video" />
                   </div>
                 </div>
               </SectionCard>
@@ -1016,10 +998,10 @@ const CaseStudyDashboard = () => {
               <SectionCard icon="🖼" title="3. Banners & Video">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">Large Banner / Hero Image</label>
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-2">Large Banner / Hero Image</label>
                     <div className="flex items-center gap-3">
                       {form.largeBanner && (
-                        <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-[#333] shrink-0 group">
+                        <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-[#D1D5DB] shrink-0 group">
                           <img src={resolvePreviewUrl(form.largeBanner)} alt="" className="w-full h-full object-cover" />
                           <button type="button" onClick={() => { setForm(f => ({ ...f, largeBanner: '' })); setSelectedBannerFile(null); }} className="absolute inset-0 bg-[#0D0D0D]/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all"><FiX className="text-white text-xs" /></button>
                         </div>
@@ -1032,20 +1014,20 @@ const CaseStudyDashboard = () => {
                           setSelectedBannerFile(null);
                         }}
                         placeholder="Paste https://api.elipsestudio.com/media/... or choose image"
-                        className="flex-1 bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#444]"
+                        className="flex-1 bg-[#F9FAFB] border border-[#D1D5DB] rounded-xl px-4 py-3 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#6B7280]"
                       />
-                      <label className="flex items-center justify-center gap-2 border border-dashed border-[#333] rounded-xl px-4 py-3 cursor-pointer hover:border-[#4169E1]/50 transition-all shrink-0">
-                        <FiUpload className="text-[#555]" />
-                        <span className="text-[#555] text-[9px] font-bold uppercase tracking-widest">{uploadingBanner ? 'Uploading...' : 'Choose File'}</span>
+                      <label className="flex items-center justify-center gap-2 border border-dashed border-[#D1D5DB] rounded-xl px-4 py-3 cursor-pointer hover:border-[#4169E1]/50 transition-all shrink-0">
+                        <FiUpload className="text-[#4B5563]" />
+                        <span className="text-[#4B5563] text-[11px] font-bold uppercase tracking-wide">{uploadingBanner ? 'Uploading...' : 'Choose File'}</span>
                         <input type="file" accept="image/*" onChange={(e) => { const file = e.target.files[0]; if (!file) return; setForm(f => ({ ...f, largeBanner: URL.createObjectURL(file) })); setSelectedBannerFile(file); }} className="hidden" />
                       </label>
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">Small Banner / Card Thumbnail</label>
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-2">Small Banner / Card Thumbnail</label>
                     <div className="flex items-center gap-3">
                       {form.smallBanner && (
-                        <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-[#333] shrink-0 group">
+                        <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-[#D1D5DB] shrink-0 group">
                           <img src={resolvePreviewUrl(form.smallBanner)} alt="" className="w-full h-full object-cover" />
                           <button type="button" onClick={() => { setForm(f => ({ ...f, smallBanner: '' })); setSelectedSmallFile(null); }} className="absolute inset-0 bg-[#0D0D0D]/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all"><FiX className="text-white text-xs" /></button>
                         </div>
@@ -1058,11 +1040,11 @@ const CaseStudyDashboard = () => {
                           setSelectedSmallFile(null);
                         }}
                         placeholder="Paste https://api.elipsestudio.com/media/... or choose image"
-                        className="flex-1 bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#444]"
+                        className="flex-1 bg-[#F9FAFB] border border-[#D1D5DB] rounded-xl px-4 py-3 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#6B7280]"
                       />
-                      <label className="flex items-center justify-center gap-2 border border-dashed border-[#333] rounded-xl px-4 py-3 cursor-pointer hover:border-[#4169E1]/50 transition-all shrink-0">
-                        <FiUpload className="text-[#555]" />
-                        <span className="text-[#555] text-[9px] font-bold uppercase tracking-widest">{uploadingSmall ? 'Uploading...' : 'Choose File'}</span>
+                      <label className="flex items-center justify-center gap-2 border border-dashed border-[#D1D5DB] rounded-xl px-4 py-3 cursor-pointer hover:border-[#4169E1]/50 transition-all shrink-0">
+                        <FiUpload className="text-[#4B5563]" />
+                        <span className="text-[#4B5563] text-[11px] font-bold uppercase tracking-wide">{uploadingSmall ? 'Uploading...' : 'Choose File'}</span>
                         <input type="file" accept="image/*" onChange={(e) => { const file = e.target.files[0]; if (!file) return; setForm(f => ({ ...f, smallBanner: URL.createObjectURL(file) })); setSelectedSmallFile(file); }} className="hidden" />
                       </label>
                     </div>
@@ -1070,10 +1052,10 @@ const CaseStudyDashboard = () => {
                 </div>
 
                 <div className="pt-2">
-                  <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">Hero Video (Optional YouTube / Shorts URL or Upload from Computer)</label>
+                  <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-2">Hero Video (Optional YouTube / Shorts URL or Upload from Computer)</label>
                   <div className="flex flex-wrap sm:flex-nowrap items-center gap-3">
                     {form.heroVideo && (
-                      <div className="relative w-16 h-12 rounded-xl overflow-hidden border border-[#333] shrink-0 group bg-black">
+                      <div className="relative w-16 h-12 rounded-xl overflow-hidden border border-[#D1D5DB] shrink-0 group bg-black">
                         <DashboardMediaThumb url={form.heroVideo} resolveUrl={resolvePreviewUrl} showBadge={false} />
                         <button type="button" onClick={() => { setSelectedHeroVideoFile(null); setForm(f => ({ ...f, heroVideo: '', videoUrl: '' })); }} className="absolute inset-0 bg-[#0D0D0D]/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all z-20"><FiX className="text-white text-xs" /></button>
                       </div>
@@ -1085,12 +1067,12 @@ const CaseStudyDashboard = () => {
                         setSelectedHeroVideoFile(null);
                         setForm(f => ({ ...f, heroVideo: e.target.value, videoUrl: e.target.value }));
                       }}
-                      className="flex-1 min-w-[200px] bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs"
+                      className="flex-1 min-w-[200px] bg-[#F9FAFB] border border-[#D1D5DB] rounded-xl px-4 py-3 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs"
                       placeholder="Paste YouTube / Shorts / MP4 link, or upload video..."
                     />
-                    <label className="flex items-center justify-center gap-2 border border-dashed border-[#333] rounded-xl px-4 py-3 cursor-pointer hover:border-[#4169E1]/50 transition-all shrink-0">
-                      <FiUpload className="text-[#4169E1]" />
-                      <span className="text-[#F2F0EB] text-[9px] font-bold uppercase tracking-widest">
+                    <label className="flex items-center justify-center gap-2 border border-dashed border-[#D1D5DB] rounded-xl px-4 py-3 cursor-pointer hover:border-[#4169E1]/50 transition-all shrink-0">
+                      <FiUpload className="text-[#3558D4]" />
+                      <span className="text-[#111827] text-[11px] font-bold uppercase tracking-wide">
                         {selectedHeroVideoFile ? 'Change Video' : 'Upload Video'}
                       </span>
                       <input
@@ -1115,10 +1097,10 @@ const CaseStudyDashboard = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">Video Tabs (Optional — YouTube URL or Upload Video)</label>
+                  <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-2">Video Tabs (Optional — YouTube URL or Upload Video)</label>
                   {form.videoTabs.map((tab, i) => (
                     <div key={i} className="flex flex-wrap sm:flex-nowrap items-center gap-2 mb-2">
-                      <input type="text" value={tab.label} onChange={(e) => updateArray('videoTabs', i, 'label', e.target.value)} placeholder="Tab label" className="w-full sm:flex-1 bg-[#1A1A1A] border border-[#333] rounded-xl px-3 py-2.5 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs" />
+                      <input type="text" value={tab.label} onChange={(e) => updateArray('videoTabs', i, 'label', e.target.value)} placeholder="Tab label" className="w-full sm:flex-1 bg-[#F9FAFB] border border-[#D1D5DB] rounded-xl px-3 py-2.5 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs" />
                       <input
                         type="text"
                         value={tab.url}
@@ -1127,11 +1109,11 @@ const CaseStudyDashboard = () => {
                           updateArray('videoTabs', i, 'url', e.target.value);
                         }}
                         placeholder="YouTube / Shorts / Video URL"
-                        className="flex-[2] min-w-[180px] bg-[#1A1A1A] border border-[#333] rounded-xl px-3 py-2.5 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs"
+                        className="flex-[2] min-w-[180px] bg-[#F9FAFB] border border-[#D1D5DB] rounded-xl px-3 py-2.5 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs"
                       />
-                      <label className="flex items-center gap-1.5 px-3 py-2.5 bg-[#1A1A1A] border border-dashed border-[#444] hover:border-[#4169E1] rounded-xl cursor-pointer transition-all shrink-0">
-                        <FiUpload className="text-[#4169E1] text-xs" />
-                        <span className="text-[8px] font-bold uppercase tracking-wider text-[#F2F0EB]">Upload Video</span>
+                      <label className="flex items-center gap-1.5 px-3 py-2.5 bg-[#F9FAFB] border border-dashed border-[#D1D5DB] hover:border-[#4169E1] rounded-xl cursor-pointer transition-all shrink-0">
+                        <FiUpload className="text-[#3558D4] text-xs" />
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#111827]">Upload Video</span>
                         <input
                           type="file"
                           accept="video/*"
@@ -1149,16 +1131,16 @@ const CaseStudyDashboard = () => {
                           className="hidden"
                         />
                       </label>
-                      {form.videoTabs.length > 1 && <button type="button" onClick={() => removeArrayItem('videoTabs', i)} className="p-2 text-red-400 hover:text-red-300"><FiX size={14} /></button>}
+                      {form.videoTabs.length > 1 && <button type="button" onClick={() => removeArrayItem('videoTabs', i)} className="p-2 text-red-600 hover:text-red-700"><FiX size={14} /></button>}
                     </div>
                   ))}
-                  <button type="button" onClick={() => addArrayItem('videoTabs', { label: '', url: '' })} className="text-[#4169E1] text-[8px] uppercase tracking-widest font-bold hover:underline"><FiPlus className="inline mr-1" />Add Video Tab</button>
+                  <button type="button" onClick={() => addArrayItem('videoTabs', { label: '', url: '' })} className="text-[#3558D4] text-[11px] uppercase tracking-wide font-bold hover:underline"><FiPlus className="inline mr-1" />Add Video Tab</button>
                 </div>
               </SectionCard>
 
               {/* ===== SECTION ORDER CONTROLLER ===== */}
               <SectionCard title="Page Section Order & Positioning" icon={<FiMove size={12} />}>
-                <p className="text-[#888] text-[8px] uppercase tracking-widest -mt-2">
+                <p className="text-[#4B5563] text-[11px] uppercase tracking-wide -mt-2">
                   Arrange the display order of sections on your public case study page:
                 </p>
                 <div className="space-y-2">
@@ -1173,8 +1155,8 @@ const CaseStudyDashboard = () => {
                       content: '6. Description (HTML Editor Content)',
                     };
                     return (
-                      <div key={secKey} className="flex items-center justify-between p-2.5 bg-[#1A1A1A] border border-[#26262e] rounded-xl">
-                        <span className="text-xs font-semibold text-[#F2F0EB]">
+                      <div key={secKey} className="flex items-center justify-between p-2.5 bg-[#F9FAFB] border border-[#E5E7EB] rounded-xl">
+                        <span className="text-xs font-semibold text-[#111827]">
                           {secLabels[secKey] || secKey}
                         </span>
                         <div className="flex items-center gap-1">
@@ -1182,7 +1164,7 @@ const CaseStudyDashboard = () => {
                             type="button"
                             disabled={idx === 0}
                             onClick={() => moveSectionOrder(idx, -1)}
-                            className="p-1.5 bg-[#0D0D0D] text-[#888] hover:text-[#4169E1] rounded-lg disabled:opacity-20 transition-all"
+                            className="p-1.5 bg-white text-[#4B5563] hover:text-[#3558D4] rounded-lg disabled:opacity-20 transition-all"
                             title="Move section up"
                           >
                             <FiChevronUp size={14} />
@@ -1191,7 +1173,7 @@ const CaseStudyDashboard = () => {
                             type="button"
                             disabled={idx === (form.sectionOrder || defaultSectionOrder).length - 1}
                             onClick={() => moveSectionOrder(idx, 1)}
-                            className="p-1.5 bg-[#0D0D0D] text-[#888] hover:text-[#4169E1] rounded-lg disabled:opacity-20 transition-all"
+                            className="p-1.5 bg-white text-[#4B5563] hover:text-[#3558D4] rounded-lg disabled:opacity-20 transition-all"
                             title="Move section down"
                           >
                             <FiChevronDown size={14} />
@@ -1205,18 +1187,18 @@ const CaseStudyDashboard = () => {
 
               {/* ===== SECTION 4: OVERVIEW & CHALLENGE (STORY BLOCKS) ===== */}
               <SectionCard title="4. Overview & Challenge (Story Blocks)" icon="💡">
-                <p className="text-[#888] text-[8px] uppercase tracking-widest -mt-2">
+                <p className="text-[#4B5563] text-[11px] uppercase tracking-wide -mt-2">
                   Alternating image & content blocks. Set image to Left or Right for each block, and click Add Block to add more.
                 </p>
                 <div className="space-y-4">
                   {(form.storyBlocks || []).map((block, i) => {
                     const isLeft = (block.position || (i % 2 === 0 ? 'left' : 'right')) === 'left';
                     return (
-                      <div key={i} className="p-4 bg-[#1A1A1A] rounded-xl border border-[#26262e] space-y-3">
-                        <div className="flex items-center justify-between border-b border-[#26262e] pb-2">
+                      <div key={i} className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-3">
+                        <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-2">
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-[#4169E1]">#{i + 1}</span>
-                            <span className="text-[10px] font-bold uppercase tracking-widest text-[#F2F0EB]">
+                            <span className="text-xs font-bold text-[#3558D4]">#{i + 1}</span>
+                            <span className="text-xs font-bold uppercase tracking-wide text-[#111827]">
                               {block.tag || (i === 0 ? 'Overview' : (i === 1 ? 'The challenge' : `Block ${i + 1}`))}
                             </span>
                           </div>
@@ -1227,16 +1209,16 @@ const CaseStudyDashboard = () => {
                                 const newPos = isLeft ? 'right' : 'left';
                                 updateArray('storyBlocks', i, 'position', newPos);
                               }}
-                              className="text-[8px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border border-[#444] text-[#ccc] hover:border-[#4169E1] hover:text-[#4169E1] transition-all"
+                              className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg border border-[#D1D5DB] text-[#374151] hover:border-[#4169E1] hover:text-[#3558D4] transition-all"
                               title="Toggle Image Left or Right"
                             >
-                              Image: <span className="text-[#4169E1]">{isLeft ? 'LEFT ◀' : 'RIGHT ▶'}</span>
+                              Image: <span className="text-[#3558D4]">{isLeft ? 'LEFT ◀' : 'RIGHT ▶'}</span>
                             </button>
                             <button
                               type="button"
                               disabled={i === 0}
                               onClick={() => moveArrayItem('storyBlocks', i, -1)}
-                              className="p-1 text-[#666] hover:text-[#4169E1] disabled:opacity-20"
+                              className="p-1 text-[#4B5563] hover:text-[#3558D4] disabled:opacity-20"
                             >
                               <FiChevronUp size={14} />
                             </button>
@@ -1244,7 +1226,7 @@ const CaseStudyDashboard = () => {
                               type="button"
                               disabled={i === (form.storyBlocks || []).length - 1}
                               onClick={() => moveArrayItem('storyBlocks', i, 1)}
-                              className="p-1 text-[#666] hover:text-[#4169E1] disabled:opacity-20"
+                              className="p-1 text-[#4B5563] hover:text-[#3558D4] disabled:opacity-20"
                             >
                               <FiChevronDown size={14} />
                             </button>
@@ -1252,7 +1234,7 @@ const CaseStudyDashboard = () => {
                               <button
                                 type="button"
                                 onClick={() => removeArrayItem('storyBlocks', i)}
-                                className="p-1 text-red-400 hover:text-red-300"
+                                className="p-1 text-red-600 hover:text-red-700"
                               >
                                 <FiX size={14} />
                               </button>
@@ -1262,45 +1244,45 @@ const CaseStudyDashboard = () => {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                           <div>
-                            <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-1">Tag / Label</label>
+                            <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-1">Tag / Label</label>
                             <input
                               type="text"
                               value={block.tag || ''}
                               onChange={(e) => updateArray('storyBlocks', i, 'tag', e.target.value)}
                               placeholder="e.g. Overview or The challenge"
-                              className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs"
+                              className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs"
                             />
                           </div>
                           <div>
-                            <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-1">Heading</label>
+                            <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-1">Heading</label>
                             <input
                               type="text"
                               value={block.heading || ''}
                               onChange={(e) => updateArray('storyBlocks', i, 'heading', e.target.value)}
                               placeholder="e.g. Enterprise VR Training & Simulation"
-                              className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs"
+                              className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-1">Content / Description</label>
+                          <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-1">Content / Description</label>
                           <textarea
                             value={block.text || ''}
                             onChange={(e) => updateArray('storyBlocks', i, 'text', e.target.value)}
                             rows={3}
                             placeholder="Write or paste the description..."
-                            className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs resize-none"
+                            className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs resize-none"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-1">
+                          <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-1">
                             Block Media (Image, System Video Upload, or YouTube URL)
                           </label>
                           <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
                             {block.image && (
-                              <div className="relative w-20 h-12 rounded-lg overflow-hidden border border-[#333] shrink-0 group bg-black">
+                              <div className="relative w-20 h-12 rounded-lg overflow-hidden border border-[#D1D5DB] shrink-0 group bg-black">
                                 <DashboardMediaThumb url={block.image} resolveUrl={resolvePreviewUrl} showBadge={true} />
                                 <button
                                   type="button"
@@ -1322,11 +1304,11 @@ const CaseStudyDashboard = () => {
                                 updateArray('storyBlocks', i, 'image', e.target.value);
                               }}
                               placeholder="Paste Image URL, Video URL, or YouTube / Shorts link..."
-                              className="flex-1 min-w-[180px] bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs"
+                              className="flex-1 min-w-[180px] bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs"
                             />
-                            <label className="flex items-center gap-1.5 px-3 py-2 bg-[#0D0D0D] border border-dashed border-[#333] rounded-lg cursor-pointer hover:border-[#4169E1] transition-all shrink-0">
-                              <FiUpload className="text-[#4169E1] text-xs" />
-                              <span className="text-[8px] font-bold uppercase tracking-widest text-[#F2F0EB]">Upload Image</span>
+                            <label className="flex items-center gap-1.5 px-3 py-2 bg-white border border-dashed border-[#D1D5DB] rounded-lg cursor-pointer hover:border-[#4169E1] transition-all shrink-0">
+                              <FiUpload className="text-[#3558D4] text-xs" />
+                              <span className="text-[11px] font-bold uppercase tracking-wide text-[#111827]">Upload Image</span>
                               <input
                                 type="file"
                                 accept="image/*"
@@ -1340,9 +1322,9 @@ const CaseStudyDashboard = () => {
                                 className="hidden"
                               />
                             </label>
-                            <label className="flex items-center gap-1.5 px-3 py-2 bg-[#0D0D0D] border border-dashed border-[#333] rounded-lg cursor-pointer hover:border-[#4169E1] transition-all shrink-0">
-                              <FiUpload className="text-[#4169E1] text-xs" />
-                              <span className="text-[8px] font-bold uppercase tracking-widest text-[#F2F0EB]">Upload Video</span>
+                            <label className="flex items-center gap-1.5 px-3 py-2 bg-white border border-dashed border-[#D1D5DB] rounded-lg cursor-pointer hover:border-[#4169E1] transition-all shrink-0">
+                              <FiUpload className="text-[#3558D4] text-xs" />
+                              <span className="text-[11px] font-bold uppercase tracking-wide text-[#111827]">Upload Video</span>
                               <input
                                 type="file"
                                 accept="video/*"
@@ -1369,7 +1351,7 @@ const CaseStudyDashboard = () => {
                                 onChange={(e) => updateArray('storyBlocks', i, 'mediaFormat', e.target.checked ? 'reel' : 'landscape')}
                                 className="accent-[#4169E1]"
                               />
-                              <span className="text-[9px] font-bold uppercase tracking-widest text-[#F2F0EB]">
+                              <span className="text-[11px] font-bold uppercase tracking-wide text-[#111827]">
                                 Reel video (9:16) — centered vertical reel beside content
                               </span>
                             </label>
@@ -1388,7 +1370,7 @@ const CaseStudyDashboard = () => {
                     image: '',
                     position: (form.storyBlocks || []).length % 2 === 0 ? 'left' : 'right',
                   })}
-                  className="mt-2 text-[#4169E1] text-[8px] uppercase tracking-widest font-bold hover:underline inline-flex items-center gap-1"
+                  className="mt-2 text-[#3558D4] text-[11px] uppercase tracking-wide font-bold hover:underline inline-flex items-center gap-1"
                 >
                   <FiPlus size={12} /> Add More Block
                 </button>
@@ -1396,18 +1378,18 @@ const CaseStudyDashboard = () => {
 
               {/* ===== SECTION 5: GALLERY (THUMBNAILS & STILLS) ===== */}
               <SectionCard title="5. Gallery (16:9 Thumbnails & Still Images / Videos / YouTube)" icon="🖼">
-                <p className="text-[#888] text-[8px] uppercase tracking-widest -mt-2">
+                <p className="text-[#4B5563] text-[11px] uppercase tracking-wide -mt-2">
                   Upload images or videos from your computer, or add YouTube / Shorts / media URLs. Thumbnails display 3 per row (16:9); Stills display 4 per row.
                 </p>
 
                 {/* Sub-section: 16:9 Thumbnails */}
-                <div className="p-4 bg-[#1A1A1A] rounded-xl border border-[#26262e] space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#26262e] pb-2">
-                    <span className="text-xs font-bold text-[#F2F0EB]">Thumbnails (16:9 Aspect Ratio - 3 per row)</span>
+                <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-2">
+                    <span className="text-xs font-bold text-[#111827]">Thumbnails (16:9 Aspect Ratio - 3 per row)</span>
                     <div className="flex flex-wrap items-center gap-2">
-                      <label className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0D0D0D] border border-dashed border-[#444] rounded-lg cursor-pointer hover:border-[#4169E1] transition-all">
-                        <FiUpload className="text-[#4169E1] text-xs" />
-                        <span className="text-[8px] font-bold uppercase tracking-wider text-[#F2F0EB]">Upload Images</span>
+                      <label className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-dashed border-[#D1D5DB] rounded-lg cursor-pointer hover:border-[#4169E1] transition-all">
+                        <FiUpload className="text-[#3558D4] text-xs" />
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#111827]">Upload Images</span>
                         <input
                           type="file"
                           accept="image/*"
@@ -1419,9 +1401,9 @@ const CaseStudyDashboard = () => {
                           className="hidden"
                         />
                       </label>
-                      <label className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0D0D0D] border border-dashed border-[#444] rounded-lg cursor-pointer hover:border-[#4169E1] transition-all">
-                        <FiUpload className="text-[#4169E1] text-xs" />
-                        <span className="text-[8px] font-bold uppercase tracking-wider text-[#F2F0EB]">Upload Videos</span>
+                      <label className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-dashed border-[#D1D5DB] rounded-lg cursor-pointer hover:border-[#4169E1] transition-all">
+                        <FiUpload className="text-[#3558D4] text-xs" />
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#111827]">Upload Videos</span>
                         <input
                           type="file"
                           accept="video/*"
@@ -1447,12 +1429,12 @@ const CaseStudyDashboard = () => {
                         }
                       }}
                       placeholder="Paste YouTube / Shorts URL, Video URL, or Image URL and click Add..."
-                      className="flex-1 bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs"
+                      className="flex-1 bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs"
                     />
                     <button
                       type="button"
                       onClick={() => appendGalleryUrlsFromDraft('galleryThumbnails', thumbUrlDraft, setThumbUrlDraft)}
-                      className="px-3.5 py-2 bg-[#3558D4] hover:bg-[#2A48B8] text-white rounded-lg text-[9px] font-bold uppercase tracking-wider transition-all shrink-0 inline-flex items-center gap-1"
+                      className="px-3.5 py-2 bg-[#3558D4] hover:bg-[#2A48B8] text-white rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all shrink-0 inline-flex items-center gap-1"
                     >
                       <FiPlus size={12} /> Add URL
                     </button>
@@ -1462,12 +1444,12 @@ const CaseStudyDashboard = () => {
                     value={form.galleryThumbnails || ''}
                     onChange={(e) => setForm(f => ({ ...f, galleryThumbnails: e.target.value }))}
                     placeholder="All thumbnail URLs (comma-separated — images, uploaded videos, or YouTube links)..."
-                    className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#888] focus:text-[#F2F0EB] focus:border-[#4169E1] outline-none text-[11px]"
+                    className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#4B5563] focus:text-[#111827] focus:border-[#4169E1] outline-none text-[11px]"
                   />
                   {splitMediaList(form.galleryThumbnails).length > 0 && (
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 pt-1">
                       {splitMediaList(form.galleryThumbnails).map((url, idx, allUrls) => (
-                        <div key={`${idx}-${url}`} className="relative aspect-[16/9] rounded-lg overflow-hidden border border-[#333] group bg-[#0D0D0D]">
+                        <div key={`${idx}-${url}`} className="relative aspect-[16/9] rounded-lg overflow-hidden border border-[#D1D5DB] group bg-white">
                           <DashboardMediaThumb url={url} resolveUrl={resolvePreviewUrl} />
                           <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 bg-black/70 backdrop-blur-sm rounded text-[9px] font-bold text-white/90 z-10">
                             #{idx + 1}
@@ -1511,13 +1493,13 @@ const CaseStudyDashboard = () => {
                 </div>
 
                 {/* Sub-section: Still Images & Videos */}
-                <div className="p-4 bg-[#1A1A1A] rounded-xl border border-[#26262e] space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#26262e] pb-2">
-                    <span className="text-xs font-bold text-[#F2F0EB]">Still Images / Gallery Media (4 per row)</span>
+                <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] pb-2">
+                    <span className="text-xs font-bold text-[#111827]">Still Images / Gallery Media (4 per row)</span>
                     <div className="flex flex-wrap items-center gap-2">
-                      <label className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0D0D0D] border border-dashed border-[#444] rounded-lg cursor-pointer hover:border-[#4169E1] transition-all">
-                        <FiUpload className="text-[#4169E1] text-xs" />
-                        <span className="text-[8px] font-bold uppercase tracking-wider text-[#F2F0EB]">Upload Images</span>
+                      <label className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-dashed border-[#D1D5DB] rounded-lg cursor-pointer hover:border-[#4169E1] transition-all">
+                        <FiUpload className="text-[#3558D4] text-xs" />
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#111827]">Upload Images</span>
                         <input
                           type="file"
                           accept="image/*"
@@ -1529,9 +1511,9 @@ const CaseStudyDashboard = () => {
                           className="hidden"
                         />
                       </label>
-                      <label className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0D0D0D] border border-dashed border-[#444] rounded-lg cursor-pointer hover:border-[#4169E1] transition-all">
-                        <FiUpload className="text-[#4169E1] text-xs" />
-                        <span className="text-[8px] font-bold uppercase tracking-wider text-[#F2F0EB]">Upload Videos</span>
+                      <label className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-dashed border-[#D1D5DB] rounded-lg cursor-pointer hover:border-[#4169E1] transition-all">
+                        <FiUpload className="text-[#3558D4] text-xs" />
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#111827]">Upload Videos</span>
                         <input
                           type="file"
                           accept="video/*"
@@ -1557,12 +1539,12 @@ const CaseStudyDashboard = () => {
                         }
                       }}
                       placeholder="Paste YouTube / Shorts URL, Video URL, or Image URL and click Add..."
-                      className="flex-1 bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs"
+                      className="flex-1 bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs"
                     />
                     <button
                       type="button"
                       onClick={() => appendGalleryUrlsFromDraft('galleryStills', stillUrlDraft, setStillUrlDraft)}
-                      className="px-3.5 py-2 bg-[#3558D4] hover:bg-[#2A48B8] text-white rounded-lg text-[9px] font-bold uppercase tracking-wider transition-all shrink-0 inline-flex items-center gap-1"
+                      className="px-3.5 py-2 bg-[#3558D4] hover:bg-[#2A48B8] text-white rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all shrink-0 inline-flex items-center gap-1"
                     >
                       <FiPlus size={12} /> Add URL
                     </button>
@@ -1572,12 +1554,12 @@ const CaseStudyDashboard = () => {
                     value={form.galleryStills || ''}
                     onChange={(e) => setForm(f => ({ ...f, galleryStills: e.target.value }))}
                     placeholder="All gallery media URLs (comma-separated — images, uploaded videos, or YouTube links)..."
-                    className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#888] focus:text-[#F2F0EB] focus:border-[#4169E1] outline-none text-[11px]"
+                    className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#4B5563] focus:text-[#111827] focus:border-[#4169E1] outline-none text-[11px]"
                   />
                   {splitMediaList(form.galleryStills).length > 0 && (
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 pt-1">
                       {splitMediaList(form.galleryStills).map((url, idx, allUrls) => (
-                        <div key={`${idx}-${url}`} className="relative aspect-[4/5] rounded-lg overflow-hidden border border-[#333] group bg-[#0D0D0D] flex items-center justify-center">
+                        <div key={`${idx}-${url}`} className="relative aspect-[4/5] rounded-lg overflow-hidden border border-[#D1D5DB] group bg-white flex items-center justify-center">
                           <DashboardMediaThumb url={url} resolveUrl={resolvePreviewUrl} className="w-full h-full object-cover object-center" />
                           <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 bg-black/70 backdrop-blur-sm rounded text-[9px] font-bold text-white/90 z-10">
                             #{idx + 1}
@@ -1623,117 +1605,117 @@ const CaseStudyDashboard = () => {
 
               {/* ===== SECTION 6: RESULTS ===== */}
               <SectionCard title="6. Measurable Impact (Results)" icon="📈">
-                <p className="text-[#888] text-[8px] uppercase tracking-widest -mt-2">
+                <p className="text-[#4B5563] text-[11px] uppercase tracking-wide -mt-2">
                   Highlight project results — each with Stat, Label, and Description. Use arrows to change item position.
                 </p>
                 {form.results.map((r, i) => (
-                  <div key={i} className="flex items-start gap-2 p-3 bg-[#1A1A1A] rounded-xl border border-[#222]">
+                  <div key={i} className="flex items-start gap-2 p-3 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB]">
                     <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-2">
-                      <input type="text" value={r.stat} onChange={(e) => updateArray('results', i, 'stat', e.target.value)} placeholder="Stat (e.g. 4k)" className="bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2.5 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#444]" />
-                      <input type="text" value={r.label} onChange={(e) => updateArray('results', i, 'label', e.target.value)} placeholder="Label (e.g. Retention)" className="bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2.5 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#444]" />
-                      <input type="text" value={r.desc} onChange={(e) => updateArray('results', i, 'desc', e.target.value)} placeholder="Description (e.g. Safe simulation environment...)" className="bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2.5 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#444]" />
+                      <input type="text" value={r.stat} onChange={(e) => updateArray('results', i, 'stat', e.target.value)} placeholder="Stat (e.g. 4k)" className="bg-white border border-[#D1D5DB] rounded-lg px-3 py-2.5 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#6B7280]" />
+                      <input type="text" value={r.label} onChange={(e) => updateArray('results', i, 'label', e.target.value)} placeholder="Label (e.g. Retention)" className="bg-white border border-[#D1D5DB] rounded-lg px-3 py-2.5 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#6B7280]" />
+                      <input type="text" value={r.desc} onChange={(e) => updateArray('results', i, 'desc', e.target.value)} placeholder="Description (e.g. Safe simulation environment...)" className="bg-white border border-[#D1D5DB] rounded-lg px-3 py-2.5 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#6B7280]" />
                     </div>
                     <div className="flex items-center gap-1 mt-1">
-                      <button type="button" disabled={i === 0} onClick={() => moveArrayItem('results', i, -1)} className="p-1 text-[#666] hover:text-[#4169E1] disabled:opacity-20"><FiChevronUp size={14} /></button>
-                      <button type="button" disabled={i === form.results.length - 1} onClick={() => moveArrayItem('results', i, 1)} className="p-1 text-[#666] hover:text-[#4169E1] disabled:opacity-20"><FiChevronDown size={14} /></button>
-                      {form.results.length > 1 && <button type="button" onClick={() => removeArrayItem('results', i)} className="p-1 text-red-400 hover:text-red-300"><FiX size={14} /></button>}
+                      <button type="button" disabled={i === 0} onClick={() => moveArrayItem('results', i, -1)} className="p-1 text-[#4B5563] hover:text-[#3558D4] disabled:opacity-20"><FiChevronUp size={14} /></button>
+                      <button type="button" disabled={i === form.results.length - 1} onClick={() => moveArrayItem('results', i, 1)} className="p-1 text-[#4B5563] hover:text-[#3558D4] disabled:opacity-20"><FiChevronDown size={14} /></button>
+                      {form.results.length > 1 && <button type="button" onClick={() => removeArrayItem('results', i)} className="p-1 text-red-600 hover:text-red-700"><FiX size={14} /></button>}
                     </div>
                   </div>
                 ))}
-                <button type="button" onClick={() => addArrayItem('results', { stat: '', label: '', desc: '' })} className="text-[#4169E1] text-[8px] uppercase tracking-widest font-bold hover:underline"><FiPlus className="inline mr-1" />Add Result</button>
+                <button type="button" onClick={() => addArrayItem('results', { stat: '', label: '', desc: '' })} className="text-[#3558D4] text-[11px] uppercase tracking-wide font-bold hover:underline"><FiPlus className="inline mr-1" />Add Result</button>
               </SectionCard>
 
               {/* ===== SECTION 7: PROCESS ===== */}
               <SectionCard title="7. How We Did It (Process Steps)" icon="⚙">
-                <p className="text-[#888] text-[8px] uppercase tracking-widest -mt-2">
+                <p className="text-[#4B5563] text-[11px] uppercase tracking-wide -mt-2">
                   Process steps with Step Number, Phase, Title, and Description. Use arrows to position each step.
                 </p>
                 {form.processSteps.map((p, i) => (
-                  <div key={i} className="flex items-start gap-2 p-3 bg-[#1A1A1A] rounded-xl border border-[#222]">
+                  <div key={i} className="flex items-start gap-2 p-3 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB]">
                     <div className="flex-1 grid grid-cols-1 md:grid-cols-4 gap-2">
-                      <input type="text" value={p.step} onChange={(e) => updateArray('processSteps', i, 'step', e.target.value)} placeholder="Step (e.g. 01)" className="bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2.5 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#444] w-16" />
-                      <input type="text" value={p.phase} onChange={(e) => updateArray('processSteps', i, 'phase', e.target.value)} placeholder="Phase (e.g. Research)" className="bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2.5 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#444]" />
-                      <input type="text" value={p.title} onChange={(e) => updateArray('processSteps', i, 'title', e.target.value)} placeholder="Title (e.g. Research)" className="bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2.5 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#444]" />
-                      <input type="text" value={p.desc} onChange={(e) => updateArray('processSteps', i, 'desc', e.target.value)} placeholder="Description" className="bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2.5 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#444]" />
+                      <input type="text" value={p.step} onChange={(e) => updateArray('processSteps', i, 'step', e.target.value)} placeholder="Step (e.g. 01)" className="bg-white border border-[#D1D5DB] rounded-lg px-3 py-2.5 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#6B7280] w-16" />
+                      <input type="text" value={p.phase} onChange={(e) => updateArray('processSteps', i, 'phase', e.target.value)} placeholder="Phase (e.g. Research)" className="bg-white border border-[#D1D5DB] rounded-lg px-3 py-2.5 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#6B7280]" />
+                      <input type="text" value={p.title} onChange={(e) => updateArray('processSteps', i, 'title', e.target.value)} placeholder="Title (e.g. Research)" className="bg-white border border-[#D1D5DB] rounded-lg px-3 py-2.5 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#6B7280]" />
+                      <input type="text" value={p.desc} onChange={(e) => updateArray('processSteps', i, 'desc', e.target.value)} placeholder="Description" className="bg-white border border-[#D1D5DB] rounded-lg px-3 py-2.5 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#6B7280]" />
                     </div>
                     <div className="flex items-center gap-1 mt-1">
-                      <button type="button" disabled={i === 0} onClick={() => moveArrayItem('processSteps', i, -1)} className="p-1 text-[#666] hover:text-[#4169E1] disabled:opacity-20"><FiChevronUp size={14} /></button>
-                      <button type="button" disabled={i === form.processSteps.length - 1} onClick={() => moveArrayItem('processSteps', i, 1)} className="p-1 text-[#666] hover:text-[#4169E1] disabled:opacity-20"><FiChevronDown size={14} /></button>
-                      {form.processSteps.length > 1 && <button type="button" onClick={() => removeArrayItem('processSteps', i)} className="p-1 text-red-400 hover:text-red-300"><FiX size={14} /></button>}
+                      <button type="button" disabled={i === 0} onClick={() => moveArrayItem('processSteps', i, -1)} className="p-1 text-[#4B5563] hover:text-[#3558D4] disabled:opacity-20"><FiChevronUp size={14} /></button>
+                      <button type="button" disabled={i === form.processSteps.length - 1} onClick={() => moveArrayItem('processSteps', i, 1)} className="p-1 text-[#4B5563] hover:text-[#3558D4] disabled:opacity-20"><FiChevronDown size={14} /></button>
+                      {form.processSteps.length > 1 && <button type="button" onClick={() => removeArrayItem('processSteps', i)} className="p-1 text-red-600 hover:text-red-700"><FiX size={14} /></button>}
                     </div>
                   </div>
                 ))}
-                <button type="button" onClick={() => addArrayItem('processSteps', { step: String(form.processSteps.length + 1).padStart(2, '0'), phase: '', title: '', desc: '' })} className="text-[#4169E1] text-[8px] uppercase tracking-widest font-bold hover:underline"><FiPlus className="inline mr-1" />Add Step</button>
+                <button type="button" onClick={() => addArrayItem('processSteps', { step: String(form.processSteps.length + 1).padStart(2, '0'), phase: '', title: '', desc: '' })} className="text-[#3558D4] text-[11px] uppercase tracking-wide font-bold hover:underline"><FiPlus className="inline mr-1" />Add Step</button>
               </SectionCard>
 
               {/* ===== SECTION 8: FORMAL PROJECT CREDITS ===== */}
               <SectionCard title="8. Formal Project Credits & Pipeline" icon="🎬">
-                <p className="text-[#888] text-[8px] uppercase tracking-widest -mt-2">
+                <p className="text-[#4B5563] text-[11px] uppercase tracking-wide -mt-2">
                   Display a sleek centered card with production eyebrow, title, and tool pill badges on your case study page.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-wider mb-1">Card Eyebrow Tag</label>
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wider mb-1">Card Eyebrow Tag</label>
                     <input
                       type="text"
                       value={form.creditsEyebrow || ''}
                       onChange={(e) => setForm(f => ({ ...f, creditsEyebrow: e.target.value }))}
                       placeholder="Default: PRODUCTION PIPELINE"
-                      className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs"
+                      className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs"
                     />
                   </div>
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-wider mb-1">Section Title</label>
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wider mb-1">Section Title</label>
                     <input
                       type="text"
                       value={form.creditsHeading || ''}
                       onChange={(e) => setForm(f => ({ ...f, creditsHeading: e.target.value }))}
                       placeholder="Default: Formal Project Credits"
-                      className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs"
+                      className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-wider mb-1">Tools Sub-Heading Label</label>
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wider mb-1">Tools Sub-Heading Label</label>
                     <input
                       type="text"
                       value={form.creditsToolsLabel || ''}
                       onChange={(e) => setForm(f => ({ ...f, creditsToolsLabel: e.target.value }))}
                       placeholder="Default: CORE TOOLS & PIPELINE:"
-                      className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs"
+                      className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs"
                     />
                   </div>
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-wider mb-1">Lead Creative Agency (optional)</label>
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wider mb-1">Lead Creative Agency (optional)</label>
                     <input
                       type="text"
                       value={form.creditsAgency || ''}
                       onChange={(e) => setForm(f => ({ ...f, creditsAgency: e.target.value }))}
                       placeholder="e.g. Digitz"
-                      className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs"
+                      className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[#888] text-[8px] uppercase tracking-wider mb-1">Core Tools (comma-separated)</label>
+                  <label className="block text-[#4B5563] text-[11px] uppercase tracking-wider mb-1">Core Tools (comma-separated)</label>
                   <input
                     type="text"
                     value={form.creditsTools || ''}
                     onChange={(e) => setForm(f => ({ ...f, creditsTools: e.target.value }))}
                     placeholder="e.g. Autodesk Maya, Redshift, Foundry Nuke, SpeedTree, Blender, Adobe After Effects, AI 8K Upscaling"
-                    className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs"
+                    className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs"
                   />
                   {form.creditsTools && (
-                    <div className="mt-2.5 flex flex-wrap gap-1.5 p-2.5 bg-[#0D0D0D] rounded-lg border border-[#222]">
-                      <span className="text-[9px] text-[#666] uppercase tracking-wider mr-1 self-center">Live Badges Preview:</span>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5 p-2.5 bg-white rounded-lg border border-[#E5E7EB]">
+                      <span className="text-[11px] text-[#4B5563] uppercase tracking-wider mr-1 self-center">Live Badges Preview:</span>
                       {form.creditsTools.split(',').map((t, idx) => {
                         const trimmed = t.trim();
                         if (!trimmed) return null;
                         return (
-                          <span key={idx} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#3558D4]/20 text-[#60a5fa] border border-[#4169E1]/30">
+                          <span key={idx} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#3558D4]/20 text-[#2F4FC4] border border-[#4169E1]/30">
                             {trimmed}
                           </span>
                         );
@@ -1745,29 +1727,29 @@ const CaseStudyDashboard = () => {
 
               {/* ===== SECTION 9: FAQ ===== */}
               <SectionCard title="9. Frequently Asked Questions (FAQ)" icon="❓">
-                <p className="text-[#888] text-[8px] uppercase tracking-widest -mt-2">
+                <p className="text-[#4B5563] text-[11px] uppercase tracking-wide -mt-2">
                   Add project FAQs with question and answer inputs. Renders centered and matching the site layout.
                 </p>
                 <div>
-                  <label className="block text-[#888] text-[8px] uppercase tracking-wider mb-1">FAQ Section Heading</label>
+                  <label className="block text-[#4B5563] text-[11px] uppercase tracking-wider mb-1">FAQ Section Heading</label>
                   <input
                     type="text"
                     value={form.faqHeading || ''}
                     onChange={(e) => setForm(f => ({ ...f, faqHeading: e.target.value }))}
                     placeholder="Default: FAQ"
-                    className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs"
+                    className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs"
                   />
                 </div>
 
                 <div className="space-y-3">
                   {(form.faqItems || []).map((faq, i) => (
-                    <div key={i} className="p-3 bg-[#1A1A1A] rounded-xl border border-[#222] space-y-2">
-                      <div className="flex items-center justify-between border-b border-[#26262e] pb-1.5">
-                        <span className="text-[10px] font-bold text-[#4169E1]">Question #{i + 1}</span>
+                    <div key={i} className="p-3 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-2">
+                      <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-1.5">
+                        <span className="text-xs font-bold text-[#3558D4]">Question #{i + 1}</span>
                         <div className="flex items-center gap-1">
-                          <button type="button" disabled={i === 0} onClick={() => moveArrayItem('faqItems', i, -1)} className="p-1 text-[#666] hover:text-[#4169E1] disabled:opacity-20"><FiChevronUp size={14} /></button>
-                          <button type="button" disabled={i === (form.faqItems || []).length - 1} onClick={() => moveArrayItem('faqItems', i, 1)} className="p-1 text-[#666] hover:text-[#4169E1] disabled:opacity-20"><FiChevronDown size={14} /></button>
-                          <button type="button" onClick={() => removeArrayItem('faqItems', i)} className="p-1 text-red-400 hover:text-red-300" title="Remove question"><FiX size={14} /></button>
+                          <button type="button" disabled={i === 0} onClick={() => moveArrayItem('faqItems', i, -1)} className="p-1 text-[#4B5563] hover:text-[#3558D4] disabled:opacity-20"><FiChevronUp size={14} /></button>
+                          <button type="button" disabled={i === (form.faqItems || []).length - 1} onClick={() => moveArrayItem('faqItems', i, 1)} className="p-1 text-[#4B5563] hover:text-[#3558D4] disabled:opacity-20"><FiChevronDown size={14} /></button>
+                          <button type="button" onClick={() => removeArrayItem('faqItems', i)} className="p-1 text-red-600 hover:text-red-700" title="Remove question"><FiX size={14} /></button>
                         </div>
                       </div>
                       <div>
@@ -1776,7 +1758,7 @@ const CaseStudyDashboard = () => {
                           value={faq.q || ''}
                           onChange={(e) => updateArray('faqItems', i, 'q', e.target.value)}
                           placeholder="Question: e.g. What software and techniques were used to create the Lahore Zoo 3D billboard?"
-                          className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs font-semibold"
+                          className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs font-semibold"
                         />
                       </div>
                       <div>
@@ -1785,7 +1767,7 @@ const CaseStudyDashboard = () => {
                           onChange={(e) => updateArray('faqItems', i, 'a', e.target.value)}
                           rows={3}
                           placeholder="Answer: e.g. The production pipeline utilized Autodesk Maya and Redshift for 3D animation..."
-                          className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs resize-none font-light leading-relaxed"
+                          className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs resize-none font-light leading-relaxed"
                         />
                       </div>
                     </div>
@@ -1795,7 +1777,7 @@ const CaseStudyDashboard = () => {
                 <button
                   type="button"
                   onClick={() => addArrayItem('faqItems', { q: '', a: '' })}
-                  className="text-[#4169E1] text-[8px] uppercase tracking-widest font-bold hover:underline"
+                  className="text-[#3558D4] text-[11px] uppercase tracking-wide font-bold hover:underline"
                 >
                   <FiPlus className="inline mr-1" />Add FAQ Question
                 </button>
@@ -1803,59 +1785,59 @@ const CaseStudyDashboard = () => {
 
               {/* 10. Callout Banner (Above Related Work) */}
               <SectionCard icon="📢" title="10. Commercial Callout Banner (Above Related Work)">
-                <p className="text-[#888] text-[8px] uppercase tracking-widest -mt-2">
+                <p className="text-[#4B5563] text-[11px] uppercase tracking-wide -mt-2">
                   Display a sleek cinema-caliber conversion banner directly above the &ldquo;Related Work&rdquo; section.
                 </p>
                 <div className="space-y-3">
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-wider mb-1">Eyebrow Pill Tag</label>
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wider mb-1">Eyebrow Pill Tag</label>
                     <input
                       type="text"
                       value={form.calloutEyebrow || ''}
                       onChange={(e) => setForm(f => ({ ...f, calloutEyebrow: e.target.value }))}
                       placeholder="e.g. READY TO ELEVATE YOUR COMMERCIAL CAMPAIGNS?"
-                      className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs"
+                      className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs"
                     />
                   </div>
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-wider mb-1">Headline</label>
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wider mb-1">Headline</label>
                     <input
                       type="text"
                       value={form.calloutHeadline || ''}
                       onChange={(e) => setForm(f => ({ ...f, calloutHeadline: e.target.value }))}
                       placeholder="e.g. Replace Costly Film Sets with Cinema-Caliber 3D CGI"
-                      className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs font-semibold"
+                      className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs font-semibold"
                     />
                   </div>
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-wider mb-1">Body / Subtext</label>
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wider mb-1">Body / Subtext</label>
                     <textarea
                       value={form.calloutBody || ''}
                       onChange={(e) => setForm(f => ({ ...f, calloutBody: e.target.value }))}
                       rows={3}
                       placeholder="e.g. Eliminate unpredictable live-action food shoots. Send us your campaign brief or product CAD files, and our lead animation director will provide a 3D commercial feasibility breakdown within 24 hours."
-                      className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs resize-none font-light leading-relaxed"
+                      className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs resize-none font-light leading-relaxed"
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-[#888] text-[8px] uppercase tracking-wider mb-1">Button Text</label>
+                      <label className="block text-[#4B5563] text-[11px] uppercase tracking-wider mb-1">Button Text</label>
                       <input
                         type="text"
                         value={form.calloutButtonText || ''}
                         onChange={(e) => setForm(f => ({ ...f, calloutButtonText: e.target.value }))}
                         placeholder="Default: Schedule a 15-Minute Scoping Call"
-                        className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs"
+                        className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs"
                       />
                     </div>
                     <div>
-                      <label className="block text-[#888] text-[8px] uppercase tracking-wider mb-1">Button Link / Calendly URL</label>
+                      <label className="block text-[#4B5563] text-[11px] uppercase tracking-wider mb-1">Button Link / Calendly URL</label>
                       <input
                         type="text"
                         value={form.calloutButtonUrl || ''}
                         onChange={(e) => setForm(f => ({ ...f, calloutButtonUrl: e.target.value }))}
                         placeholder="Default: https://calendly.com/bilal-lania-elipsestudio/15-mins-meeting"
-                        className="w-full bg-[#0D0D0D] border border-[#333] rounded-lg px-3 py-2 text-[#F2F0EB] focus:border-[#4169E1] outline-none text-xs"
+                        className="w-full bg-white border border-[#D1D5DB] rounded-lg px-3 py-2 text-[#111827] focus:border-[#4169E1] outline-none text-xs"
                       />
                     </div>
                   </div>
@@ -1869,46 +1851,46 @@ const CaseStudyDashboard = () => {
 
               {/* 12. Featured Switch & SEO */}
               <SectionCard icon="⭐" title="12. Featured & SEO Settings">
-                <div className="flex items-center justify-between p-3 bg-[#1A1A1A] rounded-xl border border-[#333] mb-4">
+                <div className="flex items-center justify-between p-3 bg-[#F9FAFB] rounded-xl border border-[#D1D5DB] mb-4">
                   <div>
-                    <span className="text-xs font-bold text-[#F2F0EB] block">Featured Case Study</span>
-                    <span className="text-[8px] text-[#888]">Display this case study in the top interactive swiper on the home and case studies pages</span>
+                    <span className="text-xs font-bold text-[#111827] block">Featured Case Study</span>
+                    <span className="text-[11px] text-[#4B5563]">Display this case study in the top interactive swiper on the home and case studies pages</span>
                   </div>
-                  <button type="button" onClick={() => setForm(f => ({ ...f, featured: !f.featured }))} className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${form.featured ? 'bg-[#3558D4] text-white' : 'bg-[#222] text-[#888]'}`}>
+                  <button type="button" onClick={() => setForm(f => ({ ...f, featured: !f.featured }))} className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${form.featured ? 'bg-[#3558D4] text-white' : 'bg-[#E5E7EB] text-[#4B5563]'}`}>
                     {form.featured ? 'Featured' : 'Not Featured'}
                   </button>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">Meta Title</label>
-                    <input type="text" value={form.metaTitle} onChange={(e) => setForm(f => ({ ...f, metaTitle: e.target.value }))} className="w-full bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs" placeholder="Leave blank to use case study title" />
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-2">Meta Title</label>
+                    <input type="text" value={form.metaTitle} onChange={(e) => setForm(f => ({ ...f, metaTitle: e.target.value }))} className="w-full bg-[#F9FAFB] border border-[#D1D5DB] rounded-xl px-4 py-3 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs" placeholder="Leave blank to use case study title" />
                   </div>
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">Meta Description</label>
-                    <input type="text" value={form.metaDescription} onChange={(e) => setForm(f => ({ ...f, metaDescription: e.target.value }))} className="w-full bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs" placeholder="Leave blank to use overview" />
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-2">Meta Description</label>
+                    <input type="text" value={form.metaDescription} onChange={(e) => setForm(f => ({ ...f, metaDescription: e.target.value }))} className="w-full bg-[#F9FAFB] border border-[#D1D5DB] rounded-xl px-4 py-3 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs" placeholder="Leave blank to use overview" />
                   </div>
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-[#222]">
-                  <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-1">
-                    Target Keywords (SEO / AEO) <span className="text-[#555]">(comma-separated)</span>
+                <div className="mt-4 pt-4 border-t border-[#E5E7EB]">
+                  <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-1">
+                    Target Keywords (SEO / AEO) <span className="text-[#4B5563]">(comma-separated)</span>
                   </label>
-                  <p className="text-[#555] text-[8px] mb-2">Used for meta keyword tags, Schema.org Article, and AI discovery.</p>
+                  <p className="text-[#4B5563] text-[11px] mb-2">Used for meta keyword tags, Schema.org Article, and AI discovery.</p>
                   <input
                     type="text"
                     value={form.targetKeywords || ''}
                     onChange={(e) => setForm(f => ({ ...f, targetKeywords: e.target.value }))}
-                    className="w-full bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#444]"
+                    className="w-full bg-[#F9FAFB] border border-[#D1D5DB] rounded-xl px-4 py-3 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#6B7280]"
                     placeholder="e.g. Lahore Zoo 3D billboard, anamorphic wildlife animation, naked-eye 3D creature CGI, SpeedTree 3D forest environment, corner LED screen animation, Elipse Studio"
                   />
                   {form.targetKeywords && (
-                    <div className="mt-2.5 flex flex-wrap gap-1.5 p-2.5 bg-[#0D0D0D] rounded-lg border border-[#222]">
-                      <span className="text-[9px] text-[#666] uppercase tracking-wider mr-1 self-center">Keywords Preview:</span>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5 p-2.5 bg-white rounded-lg border border-[#E5E7EB]">
+                      <span className="text-[11px] text-[#4B5563] uppercase tracking-wider mr-1 self-center">Keywords Preview:</span>
                       {form.targetKeywords.split(',').map((k, idx) => {
                         const trimmed = k.trim();
                         if (!trimmed) return null;
                         return (
-                          <span key={idx} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-medium bg-[#3558D4]/15 text-[#93c5fd] border border-[#4169E1]/30">
+                          <span key={idx} className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#3558D4]/15 text-[#2F4FC4] border border-[#4169E1]/30">
                             #{trimmed}
                           </span>
                         );
@@ -1917,11 +1899,11 @@ const CaseStudyDashboard = () => {
                   )}
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-[#222]">
-                  <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-1">
-                    Custom JSON-LD Schema <span className="text-[#555]">(Optional — paste &lt;script&gt; or {`{}`} JSON)</span>
+                <div className="mt-4 pt-4 border-t border-[#E5E7EB]">
+                  <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-1">
+                    Custom JSON-LD Schema <span className="text-[#4B5563]">(Optional — paste &lt;script&gt; or {`{}`} JSON)</span>
                   </label>
-                  <p className="text-[#555] text-[8px] mb-2">
+                  <p className="text-[#4B5563] text-[11px] mb-2">
                     Paste custom schema (e.g. CreativeWork / Article with contributors, customer, genre). If left blank, the website automatically generates standard Article + Breadcrumb + FAQ schema.
                   </p>
                   <textarea
@@ -1929,7 +1911,7 @@ const CaseStudyDashboard = () => {
                     onChange={(e) => setForm(f => ({ ...f, customSchema: e.target.value }))}
                     rows={4}
                     placeholder='{ "@context": "https://schema.org", "@type": "CreativeWork", "name": "...", "creator": { ... }, "contributor": [ ... ] }'
-                    className="w-full bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs font-mono placeholder:text-[#444] resize-y"
+                    className="w-full bg-[#F9FAFB] border border-[#D1D5DB] rounded-xl px-4 py-3 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs font-mono placeholder:text-[#6B7280] resize-y"
                   />
                 </div>
               </SectionCard>
@@ -1938,20 +1920,20 @@ const CaseStudyDashboard = () => {
               <SectionCard icon="🔗" title="10. CTA Button">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">Button Text</label>
-                    <input type="text" value={form.ctaText} onChange={(e) => setForm(f => ({ ...f, ctaText: e.target.value }))} className="w-full bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs" placeholder="e.g. Start a Project" />
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-2">Button Text</label>
+                    <input type="text" value={form.ctaText} onChange={(e) => setForm(f => ({ ...f, ctaText: e.target.value }))} className="w-full bg-[#F9FAFB] border border-[#D1D5DB] rounded-xl px-4 py-3 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs" placeholder="e.g. Start a Project" />
                   </div>
                   <div>
-                    <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">Button URL</label>
-                    <input type="text" value={form.ctaUrl} onChange={(e) => setForm(f => ({ ...f, ctaUrl: e.target.value }))} className="w-full bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs font-mono" placeholder="/contact or https://..." />
+                    <label className="block text-[#4B5563] text-[11px] uppercase tracking-wide mb-2">Button URL</label>
+                    <input type="text" value={form.ctaUrl} onChange={(e) => setForm(f => ({ ...f, ctaUrl: e.target.value }))} className="w-full bg-[#F9FAFB] border border-[#D1D5DB] rounded-xl px-4 py-3 text-[#111827] focus:border-[#4169E1] outline-none transition-all text-xs font-mono" placeholder="/contact or https://..." />
                   </div>
                 </div>
               </SectionCard>
 
               {/* Action Buttons */}
-              <div className="flex gap-3 pt-4 sticky bottom-0 bg-[#0D0D0D] pb-2">
-                <button type="button" onClick={() => setShowForm(false)} className="flex-1 border border-[#333] text-[#888] font-bold py-3.5 rounded-xl hover:bg-[#1A1A1A] transition-all text-[8px] uppercase tracking-[0.2em]">Cancel</button>
-                <button type="submit" disabled={saving} className="flex-1 bg-[#3558D4] text-white font-bold py-3.5 rounded-xl hover:bg-[#2A48B8] transition-all disabled:opacity-50 text-[8px] uppercase tracking-[0.2em]">
+              <div className="flex gap-3 pt-4 sticky bottom-0 bg-white pb-2">
+                <button type="button" onClick={() => setShowForm(false)} className="flex-1 border border-[#D1D5DB] text-[#4B5563] font-bold py-3.5 rounded-xl hover:bg-[#F3F4F6] transition-all text-[11px] uppercase tracking-wider">Cancel</button>
+                <button type="submit" disabled={saving} className="flex-1 bg-[#3558D4] text-white font-bold py-3.5 rounded-xl hover:bg-[#2A48B8] transition-all disabled:opacity-50 text-[11px] uppercase tracking-wider">
                   {saving ? 'Saving...' : editing ? 'Update Case Study' : 'Create Case Study'}
                 </button>
               </div>

@@ -95,7 +95,7 @@ const ARCHVIZ_BUILDS = [
     desc: 'Full web-based panoramic tour of an architectural modern residence. Enables instant interactive walkthroughs on client phones and tablets without software installation.',
     image: kumarImg,
     tech: 'Web 360° · Luxury Residence',
-    liveLink: 'https://elipsestudio.com/kumar-residence-360-vitrual-tour/',
+    liveLink: 'https://legacy.elipsestudio.com/kumar-residence-360-vitrual-tour/',
   },
   {
     title: 'Penthouse VR Walkthrough',
@@ -202,7 +202,7 @@ const ARCHVIZ_BUILDS = [
     desc: 'Immersive 360° virtual tour of a festive Christmas market setting — bringing seasonal experiences to life through interactive web-based panoramic exploration.',
     image: 'https://api.elipsestudio.com/media/244',
     tech: 'Event 360° · Panoramic Tour',
-    liveLink: 'https://elipsestudio.com/ChristmasMarket_360_Virtual_Tour/',
+    liveLink: 'https://legacy.elipsestudio.com/ChristmasMarket_360_Virtual_Tour/index.htm',
   },
   {
     title: 'Hyperstar | 360° Store Tour',
@@ -211,7 +211,7 @@ const ARCHVIZ_BUILDS = [
     desc: 'Interactive 360° virtual tour of a Hyperstar retail environment — allowing customers to explore the store layout, aisles, and departments from anywhere in the world.',
     image: 'https://api.elipsestudio.com/media/401',
     tech: 'Retail 360° · Web Tour',
-    liveLink: 'https://elipsestudio.com/Hyperstar-360-tour/',
+    liveLink: 'https://legacy.elipsestudio.com/Hyperstar-360-tour/',
   },
   {
     title: 'Office Tour | 360° Virtual Experience',
@@ -220,7 +220,7 @@ const ARCHVIZ_BUILDS = [
     desc: 'Professional 360° virtual office tour enabling remote visitors to explore workspaces, meeting rooms, and facilities through an engaging web-based panoramic experience.',
     image: 'https://api.elipsestudio.com/media/402',
     tech: 'Corporate 360° · Office Walkthrough',
-    liveLink: 'https://elipsestudio.com/office-tour/',
+    liveLink: 'https://legacy.elipsestudio.com/office-tour/',
   },
   {
     title: 'Apartment Tour | 360° Virtual Walkthrough',
@@ -229,7 +229,7 @@ const ARCHVIZ_BUILDS = [
     desc: 'Web-based 360° apartment tour delivering an immersive panoramic walkthrough experience for off-plan residential marketing, accessible on any device without installation.',
     image: 'https://api.elipsestudio.com/media/400',
     tech: 'Web 360° · Apartment Showcase',
-    liveLink: 'https://elipsestudio.com/apartment-tour/',
+    liveLink: 'https://legacy.elipsestudio.com/apartment-tour/',
   },
 ];
 

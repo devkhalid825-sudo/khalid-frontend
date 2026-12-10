@@ -139,6 +139,24 @@ const permanent301Redirects: Array<[string, string]> = [
     "/blog/product-configurator-examples-2026",
     "/blog/3d-product-configurators-complete-guide-2026",
   ],
+  // Legacy static 360° tours & WebGL demos hosted on legacy.elipsestudio.com
+  ["/Hyperstar-360-tour", "https://legacy.elipsestudio.com/Hyperstar-360-tour/"],
+  [
+    "/ChristmasMarket_360_Virtual_Tour",
+    "https://legacy.elipsestudio.com/ChristmasMarket_360_Virtual_Tour/index.htm",
+  ],
+  [
+    "/ChristmasMarket_360_Virtual_Tour/index.htm",
+    "https://legacy.elipsestudio.com/ChristmasMarket_360_Virtual_Tour/index.htm",
+  ],
+  ["/office-tour", "https://legacy.elipsestudio.com/office-tour/"],
+  ["/apartment-tour", "https://legacy.elipsestudio.com/apartment-tour/"],
+  [
+    "/kumar-residence-360-vitrual-tour",
+    "https://legacy.elipsestudio.com/kumar-residence-360-vitrual-tour/",
+  ],
+  ["/Steering_Configurator", "https://legacy.elipsestudio.com/Steering_Configurator/"],
+  ["/Metatour", "https://legacy.elipsestudio.com/Metatour/"],
 ];
 
 const oldWordPressRedirects = [
