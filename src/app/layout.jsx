@@ -1,30 +1,39 @@
-import { Poppins, Lora, Inter } from 'next/font/google';
+import localFont from 'next/font/local';
 import Script from 'next/script';
 import './globals.css';
 import { SITE_URL } from '@/utils/api';
 import { SITE_SCHEMA } from '@/seo/schemas';
 import SiteShell from '@/components/SiteShell';
 
-const inter = Inter({
+// Self-hosted: next/font/google fails the Turbopack build whenever Google
+// answers with multi-parameter font URLs.
+const inter = localFont({
   variable: '--font-inter',
-  subsets: ['latin'],
   display: 'swap',
-  weight: ['400', '500', '600', '700', '800'],
+  src: './fonts/inter-latin.woff2',
+  weight: '400 800',
 });
 
-const poppins = Poppins({
+const poppins = localFont({
   variable: '--font-poppins',
-  subsets: ['latin'],
   display: 'swap',
-  weight: ['400', '500', '600', '700', '800'],
+  src: [
+    { path: './fonts/poppins-latin-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/poppins-latin-500.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/poppins-latin-600.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/poppins-latin-700.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/poppins-latin-800.woff2', weight: '800', style: 'normal' },
+  ],
 });
 
-const lora = Lora({
+const lora = localFont({
   variable: '--font-lora',
-  subsets: ['latin'],
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+  adjustFontFallback: 'Times New Roman',
+  src: [
+    { path: './fonts/lora-latin.woff2', weight: '400 700', style: 'normal' },
+    { path: './fonts/lora-latin-italic.woff2', weight: '400 700', style: 'italic' },
+  ],
 });
 
 export const viewport = {
