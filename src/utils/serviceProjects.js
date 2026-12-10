@@ -5,10 +5,13 @@ import { hasCategory, parseCategories, SUBCATEGORIES } from '../constants/projec
 const slugOf = (value = '') =>
   String(value)
     .toLowerCase()
-    .replace(/^https?:\/\/[^/]+/i, '')
-    .replace(/\/+$/g, '')
+    .replace(/^https?:\/\//i, '')
+    .replace(/\/(index\.html?)?$/g, '')
     .split('/')
     .pop();
+
+// A hardcoded card can be listed in the dashboard by its page or by its live link.
+const buildSlugs = (b) => [b.projectPath, b.liveLink].filter(Boolean).map(slugOf).filter(Boolean);
 
 const stripHtml = (value = '') => String(value).replace(/<[^>]*>/g, '').trim();
 
@@ -32,7 +35,7 @@ export function getDashboardBuilds(dbProjects, mainCategory, existing = [], tagM
   const knownSlugs = new Set();
   const knownTitles = new Set();
   existing.forEach((b) => {
-    if (b.projectPath) knownSlugs.add(slugOf(b.projectPath));
+    buildSlugs(b).forEach((slug) => knownSlugs.add(slug));
     if (b.title) knownTitles.add(stripHtml(b.title).toLowerCase());
   });
 
@@ -47,36 +50,56 @@ export function getDashboardBuilds(dbProjects, mainCategory, existing = [], tagM
     })
     .map((p) => {
       const subs = parseCategories(p.category).filter((c) => validSubs.has(c));
+      // 360° tours saved with an external URL open the tour itself; they have no case study page.
+      const isTour = /^https?:/i.test(p.path || '') && hasCategory(p.category, '360° Virtual Tour');
       return {
         title: stripHtml(p.title),
         category: subs[0] || mainCategory,
         desc: stripHtml(p.description || p.metaDescription || '').slice(0, 160),
         image: resolveImage(p.image || p.heroImage),
         tech: subs.join(' · ') || mainCategory,
-        projectPath: p.path || (p.slug ? `/project/${p.slug}` : ''),
+        ...(isTour
+          ? { liveLink: p.path }
+          : { projectPath: p.path || (p.slug ? `/project/${p.slug}` : '') }),
         tags: subs.map((s) => tagMap[s] || s),
       };
     });
 }
 
 /**
- * Full card list for a service page: dashboard projects first, then the page's
- * hardcoded builds. Hardcoded cards stay as they are; if the same project exists
- * in the dashboard, its sub-categories are added to the card's filter tags.
+ * Full card list for a service page, in the dashboard's project order (the order
+ * /projects returns). Hardcoded cards keep their own content, pick up the
+ * sub-categories of the matching dashboard project and take its place in the
+ * order; those with no matching project come last.
  */
 export function mergeServiceBuilds(dbProjects, mainCategory, existing = [], tagMap = {}) {
-  const projects = Array.isArray(dbProjects) ? dbProjects : [];
+  const projects = Array.isArray(dbProjects) ? dbProjects.filter(Boolean) : [];
   const validSubs = new Set(SUBCATEGORIES[mainCategory] || []);
 
-  const hardcoded = existing.map((build) => {
-    const slug = slugOf(build.projectPath || '');
+  const findIndexes = (build) => {
+    const slugs = buildSlugs(build);
     const title = stripHtml(build.title || '').toLowerCase();
-    const extra = projects
-      .filter((p) => p && hasCategory(p.category, mainCategory)
-        && ((slug && slugOf(p.path || p.slug || '') === slug) || stripHtml(p.title).toLowerCase() === title))
-      .flatMap((p) => parseCategories(p.category).filter((c) => validSubs.has(c)).map((c) => tagMap[c] || c));
-    return extra.length ? { ...build, tags: [...new Set([...(build.tags || []), ...extra])] } : build;
+    return projects.flatMap((p, i) =>
+      slugs.includes(slugOf(p.path || p.slug || '')) || stripHtml(p.title).toLowerCase() === title ? [i] : []);
+  };
+
+  const hardcoded = existing.map((build) => {
+    const matches = findIndexes(build);
+    const extra = matches
+      .filter((i) => hasCategory(projects[i].category, mainCategory))
+      .flatMap((i) => parseCategories(projects[i].category).filter((c) => validSubs.has(c)).map((c) => tagMap[c] || c));
+    return {
+      order: matches.length ? matches[0] : Infinity,
+      card: extra.length ? { ...build, tags: [...new Set([...(build.tags || []), ...extra])] } : build,
+    };
   });
 
-  return [...getDashboardBuilds(projects, mainCategory, existing, tagMap), ...hardcoded];
+  const dynamic = getDashboardBuilds(projects, mainCategory, existing, tagMap).map((card) => ({
+    order: findIndexes(card)[0] ?? Infinity,
+    card,
+  }));
+
+  return [...hardcoded, ...dynamic]
+    .sort((a, b) => (a.order === b.order ? 0 : a.order - b.order))
+    .map((x) => x.card);
 }

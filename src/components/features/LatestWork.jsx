@@ -257,7 +257,7 @@ const VideoHoverCard = ({ project, isLight, index = 0 }) => {
     : '';
   const cardVideo = getCardVideo(project, imageSrc);
 
-  const is360Tour = getMainCategories(project.category).join(',').toLowerCase().includes('360');
+  const is360Tour = /^https?:/i.test(project.path || '') && (project.category || '').includes('360');
   const isVolvo = (project.title || '').toLowerCase().includes('volvo') ||
     (project.slug || '').toLowerCase().includes('volvo') ||
     (project.path || '').toLowerCase().includes('volvo');
@@ -350,7 +350,7 @@ const VideoHoverCard = ({ project, isLight, index = 0 }) => {
               : 'bg-zinc-900 text-zinc-200 border border-zinc-700/80 group-hover:bg-[#2563EB] group-hover:!text-white group-hover:border-[#2563EB]'
               }`}
           >
-            {is360Tour ? 'View 360 Tour' : 'View Case Study'}
+            {is360Tour ? 'View Tour' : 'View Case Study'}
             <svg
               className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform duration-300"
               fill="none"
