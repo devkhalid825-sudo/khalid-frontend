@@ -1,6 +1,7 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { MAIN_CATEGORIES, SUBCATEGORIES, EXTRA_CATEGORY, PILLARS, parseCategories, getPillars } from '../constants/projectCategories';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { apiCall, API_BASE_URL, BACKEND_ORIGIN } from '../utils/api';
 import { getAdminToken } from '../utils/auth';
 import {
@@ -21,7 +22,10 @@ import { DndContext, closestCenter, PointerSensor, useSensor, useSensors } from 
 import { SortableContext, verticalListSortingStrategy, useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 
-const categories = ['Configurator', 'Architecture', 'Animation'];
+const categories = [...MAIN_CATEGORIES, EXTRA_CATEGORY];
+
+const FILTER_TABS = [{ key: 'all', label: 'All' }, ...PILLARS, { key: EXTRA_CATEGORY, label: 'Extra' }];
+const PILLAR_LABEL = Object.fromEntries(FILTER_TABS.map((t) => [t.key, t.label]));
 
 export const defaultSectionOrder = ['storyBlocks', 'thumbnails', 'stills', 'clientReview', 'results', 'process', 'content'];
 
@@ -194,83 +198,63 @@ const demoData = {
   videoTabs: [],
 };
 
+const iconBtn = 'h-9 w-9 inline-flex items-center justify-center rounded-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#4169E1]';
+
 const SortableProjectItem = ({ project, onEdit, onDelete, onMoveUp, onMoveDown, onToggleHide, isFirst, isLast }) => {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: project.id });
   const style = { transform: CSS.Transform.toString(transform), transition, opacity: isDragging ? 0.4 : 1, zIndex: isDragging ? 10 : 1, position: 'relative' };
   const isHidden = isProjectHidden(project);
+  const title = stripHtml(project.title);
+  const pillars = getPillars(project.category);
+  const details = parseCategories(project.category).filter((c) => !MAIN_CATEGORIES.includes(c) && c !== EXTRA_CATEGORY);
 
   return (
     <div
       ref={setNodeRef}
       style={style}
-      className={`bg-[#111] border p-3 md:p-5 rounded-[1rem] md:rounded-[1.5rem] transition-all flex items-center gap-2 md:gap-4 group ${isDragging ? 'shadow-[0_0_30px_rgba(65,105,225,0.15)] border-[#4169E1]/50' : ''
-        } ${isHidden
-          ? 'border-amber-500/30 opacity-70 hover:opacity-100 hover:border-amber-500/50'
-          : 'border-[#222] hover:border-[#4169E1]/40'
-        }`}
+      className={`bg-[#141414] border rounded-xl px-3 py-3 md:px-4 transition-colors flex flex-wrap sm:flex-nowrap items-center gap-3 md:gap-4 ${isDragging ? 'border-[#4169E1]' : isHidden ? 'border-amber-500/40' : 'border-[#262626] hover:border-[#4169E1]/60'}`}
     >
-      <div {...attributes} {...listeners} className="cursor-grab active:cursor-grabbing p-1 md:p-1.5 text-[#555] hover:text-[#4169E1] transition-colors shrink-0">
-        <FiMove className="text-sm md:text-lg" />
+      <div {...attributes} {...listeners} aria-label={`Drag to reorder ${title}`} className="cursor-grab active:cursor-grabbing p-1 text-[#8A8A8A] hover:text-white transition-colors shrink-0">
+        <FiMove className="text-base" />
       </div>
-      <div className="w-10 h-10 md:w-16 md:h-16 rounded-lg md:rounded-xl overflow-hidden bg-[#1A1A1A] shrink-0 border border-[#333] relative">
+      <div className="w-20 h-12 md:w-24 md:h-14 rounded-lg overflow-hidden bg-[#1F1F1F] shrink-0 relative">
         {project.image ? (
           <DashboardMediaThumb url={project.image} resolveUrl={resolvePreviewUrl} showBadge={false} />
         ) : project.video ? (
           <DashboardMediaThumb url={project.video} resolveUrl={resolvePreviewUrl} showBadge={false} />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-[#555]">
-            <FiImage size={20} />
-          </div>
-        )}
-        {isHidden && (
-          <div className="absolute inset-0 bg-black/60 flex items-center justify-center" title="Project is Hidden">
-            <FiEyeOff className="text-amber-400 text-xs md:text-sm" />
-          </div>
+          <div className="w-full h-full flex items-center justify-center text-[#8A8A8A]"><FiImage size={18} /></div>
         )}
       </div>
-      <div className="flex-1 min-w-0">
-        <h4 className="text-xs md:text-base font-bold tracking-tight text-[#F2F0EB] truncate flex items-center gap-2">
-          <span className="truncate">{stripHtml(project.title)}</span>
-          {isHidden && (
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[7px] md:text-[8px] font-bold uppercase tracking-wider rounded-md shrink-0">
-              <FiEyeOff size={9} /> Hidden
-            </span>
-          )}
-        </h4>
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[6px] md:text-[8px] text-[#888] font-bold uppercase tracking-[0.1em] md:tracking-[0.2em] mt-0.5 md:mt-1">
-          {(project.category || '').split(',').map((c, i) => (
-            <span key={i} className="text-[#4169E1]">{c.trim()}{i < (project.category || '').split(',').length - 1 ? ', ' : ''}</span>
+      <div className="flex-1 min-w-0 basis-40">
+        <h4 className={`text-sm md:text-[15px] font-semibold truncate ${isHidden ? 'text-[#A3A3A3]' : 'text-white'}`} title={title}>{title}</h4>
+        <div className="flex flex-wrap items-center gap-1.5 mt-1.5 text-xs">
+          {pillars.map((key) => (
+            <span key={key} className={`px-2 py-0.5 rounded-md font-medium ${key === EXTRA_CATEGORY ? 'bg-[#2A2A2A] text-[#D4D4D4]' : 'bg-[#4169E1]/20 text-[#9DB4FF]'}`}>{PILLAR_LABEL[key]}</span>
           ))}
-          <span className="w-1 h-1 rounded-full bg-[#3558D4]/40 shrink-0"></span>
-          <span className="truncate max-w-[60px] md:max-w-none text-[#555]">{project.path}</span>
+          {details.map((d) => (
+            <span key={d} className="px-2 py-0.5 rounded-md border border-[#333] text-[#B3B3B3]">{d}</span>
+          ))}
+          {isHidden && (
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 font-medium"><FiEyeOff size={11} /> Hidden</span>
+          )}
+          <span className="hidden md:inline min-w-0 truncate max-w-[320px] text-[#8A8A8A]" title={project.path}>{project.path}</span>
         </div>
       </div>
-      <div className="flex flex-row md:flex-col gap-0.5 md:gap-1">
-        <button onClick={() => onMoveUp(project.id)} disabled={isFirst} className="p-1 md:p-1.5 bg-[#1A1A1A] text-[#555] hover:text-[#4169E1] hover:bg-[#1A1A1A] rounded-lg transition-all disabled:opacity-20 disabled:cursor-not-allowed">
-          <FiChevronUp className="text-[10px] md:text-xs" />
-        </button>
-        <button onClick={() => onMoveDown(project.id)} disabled={isLast} className="p-1 md:p-1.5 bg-[#1A1A1A] text-[#555] hover:text-[#4169E1] hover:bg-[#1A1A1A] rounded-lg transition-all disabled:opacity-20 disabled:cursor-not-allowed">
-          <FiChevronDown className="text-[10px] md:text-xs" />
-        </button>
-      </div>
-      <div className="flex items-center gap-1 md:gap-2">
+      <div className="flex items-center gap-1 shrink-0 ml-auto">
+        <button type="button" onClick={() => onMoveUp(project.id)} disabled={isFirst} aria-label={`Move ${title} up`} title="Move up" className={`${iconBtn} text-[#A3A3A3] hover:text-white hover:bg-[#262626] disabled:opacity-25 disabled:cursor-not-allowed`}><FiChevronUp size={16} /></button>
+        <button type="button" onClick={() => onMoveDown(project.id)} disabled={isLast} aria-label={`Move ${title} down`} title="Move down" className={`${iconBtn} text-[#A3A3A3] hover:text-white hover:bg-[#262626] disabled:opacity-25 disabled:cursor-not-allowed`}><FiChevronDown size={16} /></button>
         <button
           type="button"
           onClick={() => onToggleHide(project)}
-          className={`p-1.5 md:p-2.5 rounded-lg md:rounded-xl transition-all ${isHidden
-            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30'
-            : 'text-[#555] bg-[#1A1A1A] hover:text-[#4169E1] hover:bg-[#1A1A1A]'
-            }`}
-          title={isHidden ? 'Hidden from website (Click to Make Visible)' : 'Visible on website (Click to Hide)'}
+          aria-label={isHidden ? `Show ${title} on website` : `Hide ${title} from website`}
+          title={isHidden ? 'Hidden from website (click to show)' : 'Visible on website (click to hide)'}
+          className={`${iconBtn} ${isHidden ? 'text-amber-300 bg-amber-500/15 hover:bg-amber-500/25' : 'text-[#A3A3A3] hover:text-white hover:bg-[#262626]'}`}
         >
-          {isHidden ? <FiEyeOff className="text-[10px] md:text-sm" /> : <FiEye className="text-[10px] md:text-sm" />}
+          {isHidden ? <FiEyeOff size={16} /> : <FiEye size={16} />}
         </button>
-        <button onClick={() => onEdit(project)} className="p-1.5 md:p-2.5 bg-[#1A1A1A] text-[#555] hover:text-[#4169E1] hover:bg-[#1A1A1A] rounded-lg md:rounded-xl transition-all">
-          <FiEdit2 className="text-[10px] md:text-sm" />
-        </button>
-        <button onClick={() => onDelete(project.id)} className="p-1.5 md:p-2.5 bg-red-500/10 text-red-500/50 hover:text-red-400 hover:bg-red-500/20 rounded-lg md:rounded-xl transition-all">
-          <FiTrash2 className="text-[10px] md:text-sm" />
-        </button>
+        <button type="button" onClick={() => onEdit(project)} aria-label={`Edit ${title}`} title="Edit" className={`${iconBtn} text-[#A3A3A3] hover:text-white hover:bg-[#262626]`}><FiEdit2 size={16} /></button>
+        <button type="button" onClick={() => onDelete(project.id)} aria-label={`Delete ${title}`} title="Delete" className={`${iconBtn} text-red-400 hover:text-red-300 hover:bg-red-500/15`}><FiTrash2 size={16} /></button>
       </div>
     </div>
   );
@@ -293,6 +277,9 @@ const ProjectDashboard = () => {
   const [editing, setEditing] = useState(null);
   const [form, setForm] = useState({ ...emptyForm });
   const [saving, setSaving] = useState(false);
+  // null = auto-detect (custom if the saved path isn't a plain /project/slug); true/false = user toggled
+  const [customPathOverride, setCustomPathOverride] = useState(null);
+  const isCustomPath = customPathOverride ?? Boolean(form.path && !/^\/project\/[a-z0-9-]*$/.test(form.path));
   const [uploading, setUploading] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
   const [selectedVideoFile, setSelectedVideoFile] = useState(null);
@@ -306,6 +293,8 @@ const ProjectDashboard = () => {
   const [crVideoFile, setCrVideoFile] = useState(null);
   const [crLogoFile, setCrLogoFile] = useState(null);
   const [msg, setMsg] = useState('');
+  const [categoryTab, setCategoryTab] = useState('all');
+  const [search, setSearch] = useState('');
   const token = getAdminToken();
 
   const fetchProjects = async () => {
@@ -343,28 +332,41 @@ const ProjectDashboard = () => {
     });
   };
 
+  const tabCounts = useMemo(() => {
+    const counts = { all: projects.length };
+    projects.forEach((p) => getPillars(p.category).forEach((k) => { counts[k] = (counts[k] || 0) + 1; }));
+    return counts;
+  }, [projects]);
+
+  const shownProjects = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return projects.filter((p) =>
+      (categoryTab === 'all' || getPillars(p.category).includes(categoryTab)) &&
+      (!q || `${stripHtml(p.title)} ${p.category || ''} ${p.path || ''}`.toLowerCase().includes(q))
+    );
+  }, [projects, categoryTab, search]);
+
+  // Moves past the neighbouring row on screen, so it also works inside a category tab.
   const moveProject = (id, direction) => {
-    setProjects((prev) => {
-      const index = prev.findIndex((p) => p.id === id);
-      if (index === -1) return prev;
-      const newIndex = index + direction;
-      if (newIndex < 0 || newIndex >= prev.length) return prev;
-      const updated = [...prev];
-      updated[index] = updated[newIndex];
-      updated[newIndex] = prev[index];
-      persistOrder(updated);
-      return updated;
-    });
+    const at = shownProjects.findIndex((p) => p.id === id);
+    const neighbour = shownProjects[at + direction];
+    if (at === -1 || !neighbour) return;
+    const updated = projects.filter((p) => p.id !== id);
+    const target = updated.findIndex((p) => p.id === neighbour.id);
+    updated.splice(direction > 0 ? target + 1 : target, 0, shownProjects[at]);
+    setProjects(updated);
+    persistOrder(updated);
   };
 
   const generatePath = (title) => '/project/' + title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
   const handleTitleChange = (e) => {
     const title = e.target.value;
-    setForm(f => ({ ...f, title, path: editing ? f.path : generatePath(title) }));
+    setForm(f => ({ ...f, title, path: (editing || isCustomPath) ? f.path : generatePath(title) }));
   };
 
   const openNewForm = () => {
+    setCustomPathOverride(null);
     setEditing(null);
     setForm({
       ...emptyForm,
@@ -391,6 +393,7 @@ const ProjectDashboard = () => {
   const parseJSON = (val, fallback) => { if (!val) return fallback; try { return typeof val === 'string' ? JSON.parse(val) : val; } catch { return fallback; } };
 
   const openEditForm = (project) => {
+    setCustomPathOverride(null);
     setEditing(project);
     const parsedSections = parseJSON(project.sections, []);
     let storyBlocks = [];
@@ -1078,25 +1081,55 @@ const ProjectDashboard = () => {
     <div className="bg-[#0D0D0D] p-4 md:p-6 rounded-2xl">
       {msg && <div className="fixed top-8 right-8 z-[60] bg-[#3558D4] text-white px-6 py-4 rounded-2xl shadow-lg font-bold flex items-center gap-3 animate-in fade-in text-[10px] uppercase tracking-widest"><FiSave size={18} /> {msg}</div>}
 
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6 md:mb-8">
-        <div>
-          <h3 className="text-base md:text-lg font-bold uppercase tracking-tight text-[#F2F0EB]">Projects</h3>
-          <p className="text-[#888] text-[7px] md:text-[8px] uppercase tracking-widest mt-1">Manage portfolio projects — drag to reorder</p>
-        </div>
-        <button onClick={openNewForm} className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#3558D4] text-white font-bold px-5 py-3 rounded-xl hover:bg-[#2A48B8] transition-all text-[8px] uppercase tracking-[0.2em]"><FiPlus /> New Project</button>
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-4">
+        <input
+          type="search"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search projects"
+          aria-label="Search projects"
+          className="w-full sm:max-w-sm bg-[#1A1A1A] border border-[#333] rounded-lg px-4 py-2.5 text-sm text-white placeholder:text-[#8A8A8A] focus:border-[#4169E1] outline-none transition-colors"
+        />
+        <button type="button" onClick={openNewForm} className="inline-flex items-center justify-center gap-2 bg-[#3558D4] text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-[#2A48B8] transition-colors shrink-0"><FiPlus size={16} /> New project</button>
       </div>
 
-      {projects.length === 0 ? (
-        <div className="bg-[#111] border border-[#222] border-dashed rounded-[2rem] p-16 md:p-32 text-center">
-          <p className="text-[#555] text-[9px] font-bold tracking-[0.4em] uppercase">No Projects Yet</p>
-          <button onClick={openNewForm} className="mt-4 text-[#4169E1] text-[8px] uppercase tracking-widest underline underline-offset-4">Add your first project</button>
+      <div className="flex gap-2 overflow-x-auto pb-1 mb-4" role="group" aria-label="Filter projects by category">
+        {FILTER_TABS.map((t) => {
+          const active = categoryTab === t.key;
+          return (
+            <button
+              key={t.key}
+              type="button"
+              aria-pressed={active}
+              onClick={() => setCategoryTab(t.key)}
+              className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-colors ${active ? 'bg-[#3558D4] border-[#3558D4] text-white' : 'bg-[#1A1A1A] border-[#333] text-[#C4C4C4] hover:text-white hover:border-[#4169E1]'}`}
+            >
+              {t.label}
+              <span className={`text-xs tabular-nums ${active ? 'text-white' : 'text-[#9A9A9A]'}`}>{tabCounts[t.key] || 0}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {categoryTab === EXTRA_CATEGORY && shownProjects.length > 0 && (
+        <p className="text-sm text-[#B3B3B3] mb-4">These projects are in none of the three pillars, so they do not appear on a service page. Edit one and pick a category to move it.</p>
+      )}
+
+      {shownProjects.length === 0 ? (
+        <div className="bg-[#141414] border border-[#333] border-dashed rounded-xl px-6 py-16 text-center">
+          <p className="text-sm text-[#C4C4C4]">{projects.length === 0 ? 'No projects yet.' : 'No projects match this category and search.'}</p>
+          {projects.length === 0 ? (
+            <button type="button" onClick={openNewForm} className="mt-3 text-sm text-[#9DB4FF] underline underline-offset-4">Add your first project</button>
+          ) : (
+            <button type="button" onClick={() => { setCategoryTab('all'); setSearch(''); }} className="mt-3 text-sm text-[#9DB4FF] underline underline-offset-4">Show all projects</button>
+          )}
         </div>
       ) : (
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
-          <SortableContext items={projects.map(p => p.id)} strategy={verticalListSortingStrategy}>
-            <div className="space-y-3">
-              {projects.map((project, index) => (
-                <SortableProjectItem key={project.id} project={project} onEdit={openEditForm} onDelete={handleDelete} onToggleHide={handleToggleHide} onMoveUp={(id) => moveProject(id, -1)} onMoveDown={(id) => moveProject(id, 1)} isFirst={index === 0} isLast={index === projects.length - 1} />
+          <SortableContext items={shownProjects.map(p => p.id)} strategy={verticalListSortingStrategy}>
+            <div className="space-y-2">
+              {shownProjects.map((project, index) => (
+                <SortableProjectItem key={project.id} project={project} onEdit={openEditForm} onDelete={handleDelete} onToggleHide={handleToggleHide} onMoveUp={(id) => moveProject(id, -1)} onMoveDown={(id) => moveProject(id, 1)} isFirst={index === 0} isLast={index === shownProjects.length - 1} />
               ))}
             </div>
           </SortableContext>
@@ -1161,33 +1194,81 @@ const ProjectDashboard = () => {
                   <div>
                     <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">Categories <span className="text-red-400">*</span> <span className="text-[#555]">(select one or more)</span></label>
                     <div className="flex flex-wrap gap-2">
-                      {categories.map(c => {
+                      {[...categories, ...parseCategories(form.category).filter(x => !categories.includes(x) && !Object.values(SUBCATEGORIES).flat().includes(x))].map(c => {
                         const selected = form.category.split(',').map(s => s.trim()).includes(c);
                         return (
                           <button key={c} type="button" onClick={() => {
                             const current = form.category ? form.category.split(',').map(s => s.trim()).filter(Boolean) : [];
-                            const next = selected ? current.filter(x => x !== c) : [...current, c];
+                            let next = selected ? current.filter(x => x !== c) : [...current, c];
+                            // Deselecting a main category also drops its sub-categories.
+                            if (selected) next = next.filter(x => !(SUBCATEGORIES[c] || []).includes(x) || Object.entries(SUBCATEGORIES).some(([m, subs]) => m !== c && next.includes(m) && subs.includes(x)));
                             setForm(f => ({ ...f, category: next.join(', ') }));
                           }} className={`text-[10px] font-bold uppercase tracking-[0.12em] px-3.5 py-2 rounded-xl border transition-all ${selected ? 'bg-[#3558D4] text-white border-[#4169E1]' : 'bg-[#1A1A1A] text-[#555] border-[#333] hover:border-[#4169E1]/50'
                             }`}>{c}</button>
                         );
                       })}
                     </div>
+                    {categories.filter(c => form.category.split(',').map(s => s.trim()).includes(c) && SUBCATEGORIES[c]).map(c => (
+                      <div key={`sub-${c}`} className="mt-3">
+                        <div className="text-[#666] text-[8px] uppercase tracking-widest mb-2">{c} sub-categories <span className="text-[#444]">(shows on the {c} service page filter)</span></div>
+                        <div className="flex flex-wrap gap-2">
+                          {SUBCATEGORIES[c].map(sc => {
+                            const current = form.category ? form.category.split(',').map(s => s.trim()).filter(Boolean) : [];
+                            const on = current.includes(sc);
+                            return (
+                              <button key={sc} type="button" onClick={() => {
+                                const next = on ? current.filter(x => x !== sc) : [...current, sc];
+                                setForm(f => ({ ...f, category: next.join(', ') }));
+                              }} className={`text-[9px] font-bold uppercase tracking-[0.1em] px-3 py-1.5 rounded-lg border transition-all ${on ? 'bg-[#4169E1]/20 text-[#8ca8ff] border-[#4169E1]' : 'bg-[#141414] text-[#555] border-[#2a2a2a] hover:border-[#4169E1]/50'}`}>{sc}</button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
                   </div>
                   <div className="md:col-span-2">
                     <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">Subtitle / Subheading <span className="text-[#555]">(appears directly below project heading in hero)</span></label>
                     <input type="text" value={form.subtitle || ''} onChange={(e) => setForm(f => ({ ...f, subtitle: e.target.value }))} className="w-full bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs placeholder:text-[#444]" placeholder="e.g. High-fidelity 3D product visualization and CGI animation pipeline cutting turnaround by 70%." />
                   </div>
                   <div className="md:col-span-2">
-                    <label className="block text-[#888] text-[8px] uppercase tracking-widest mb-2">URL Path <span className="text-red-400">*</span></label>
-                    <input type="text" required value={form.path} onChange={(e) => {
-                      const typed = e.target.value.trim().replace(/^\/?(project\/)?/i, '');
-                      // External links (e.g. hosted 360 tours) are stored as-is; everything else becomes a /project/ slug.
-                      const path = /^https?:/i.test(typed)
-                        ? typed
-                        : '/project/' + typed.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-                      setForm(f => ({ ...f, path }));
-                    }} className="w-full bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs font-mono placeholder:text-[#444]" placeholder="/project/your-project-slug" />
+                    <div className="flex items-center justify-between mb-2">
+                      <label className="block text-[#888] text-[8px] uppercase tracking-widest">URL Path <span className="text-red-400">*</span></label>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={isCustomPath}
+                        onClick={() => {
+                          const next = !isCustomPath;
+                          setCustomPathOverride(next);
+                          // Switching back to auto: rebuild a clean /project/ slug.
+                          if (!next) setForm(f => ({ ...f, path: generatePath(/^https?:/i.test(f.path || '') ? f.title : (f.path || f.title || '').replace(/^\/+/, '').replace(/^project\//i, '')) }));
+                        }}
+                        className="flex items-center gap-2 text-[9px] uppercase tracking-widest text-[#888] hover:text-[#F2F0EB] transition-all"
+                      >
+                        <span>Custom path</span>
+                        <span className={`relative inline-block w-8 h-4 rounded-full transition-all ${isCustomPath ? 'bg-[#3558D4]' : 'bg-[#333]'}`}>
+                          <span className={`absolute top-0.5 w-3 h-3 rounded-full bg-white transition-all ${isCustomPath ? 'left-[18px]' : 'left-0.5'}`} />
+                        </span>
+                      </button>
+                    </div>
+                    {isCustomPath ? (
+                      <>
+                        <input type="text" required value={form.path}
+                          onChange={(e) => setForm(f => ({ ...f, path: e.target.value.replace(/\s+/g, '') }))}
+                          onBlur={() => setForm(f => {
+                            const v = (f.path || '').trim();
+                            return v && !/^https?:\/\//i.test(v) && !v.startsWith('/') ? { ...f, path: '/' + v } : f;
+                          })}
+                          className="w-full bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs font-mono placeholder:text-[#444]"
+                          placeholder="/any/custom-path  or  https://external-link.com" />
+                        <p className="text-[#555] text-[9px] mt-1.5">Saved exactly as typed. Only /project/... pages are built by the site; use a full https:// link for external pages.</p>
+                      </>
+                    ) : (
+                      <input type="text" required value={form.path} onChange={(e) => {
+                        const typed = e.target.value.trim().replace(/^\/?(project\/)?/i, '');
+                        setForm(f => ({ ...f, path: '/project/' + typed.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') }));
+                      }} className="w-full bg-[#1A1A1A] border border-[#333] rounded-xl px-4 py-3 text-[#F2F0EB] focus:border-[#4169E1] outline-none transition-all text-xs font-mono placeholder:text-[#444]" placeholder="/project/your-project-slug" />
+                    )}
                   </div>
                 </div>
               </SectionCard>

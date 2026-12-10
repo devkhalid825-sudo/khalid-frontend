@@ -7,7 +7,8 @@ import ArchVizHeader from '../layouts/ArchVizHeader';
 import Footer from '../layouts/Footer';
 import Contact from '../features/Contact';
 import ClientReviews from '../features/ClientReviews';
-import { getImgSrc } from '../../utils/api';
+import { getImgSrc, apiCall } from '../../utils/api';
+import { mergeServiceBuilds } from '../../utils/serviceProjects';
 
 import loveImgRaw from '../../assets/About-page/love.webp';
 import zenithImgRaw from '../../assets/About-page/zenith.webp';
@@ -442,13 +443,28 @@ const ArchitecturalVisualizationPage = () => {
   const [activeTab, setActiveTab] = useState('all');
   const [visibleCount, setVisibleCount] = useState(6);
 
+  const [dbProjects, setDbProjects] = useState([]);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+    let cancelled = false;
+    apiCall('/projects', 'GET')
+      .then(({ data, status }) => {
+        if (!cancelled && status === 200 && Array.isArray(data)) setDbProjects(data);
+      })
+      .catch(() => { });
+    return () => { cancelled = true; };
   }, []);
 
+  // Dashboard projects tagged "Architecture" (+ sub-categories) show up here too.
+  const allBuilds = useMemo(
+    () => mergeServiceBuilds(dbProjects, 'Architecture', ARCHVIZ_BUILDS, { '360° Virtual Tour': '360' }),
+    [dbProjects]
+  );
+
   const filteredBuilds = useMemo(() => {
-    if (activeTab === 'all') return ARCHVIZ_BUILDS;
-    return ARCHVIZ_BUILDS.filter((item) => {
+    if (activeTab === 'all') return allBuilds;
+    return allBuilds.filter((item) => {
       if (activeTab === 'cinematic') return item.tags?.includes('Cinematics & Flythrough');
       if (activeTab === 'interactive-tour') return item.tags?.includes('Interactive Virtual Tour');
       if (activeTab === 'vr') return item.tags?.includes('VR');
@@ -456,7 +472,7 @@ const ArchitecturalVisualizationPage = () => {
       if (activeTab === '3d-viz') return item.tags?.includes('3D Visualization');
       return true;
     });
-  }, [activeTab]);
+  }, [activeTab, allBuilds]);
 
   const visibleBuilds = filteredBuilds.slice(0, visibleCount);
 

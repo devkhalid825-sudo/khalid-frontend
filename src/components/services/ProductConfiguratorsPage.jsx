@@ -8,6 +8,7 @@ import Footer from '../layouts/Footer';
 import Contact from '../features/Contact';
 import ClientReviews from '../features/ClientReviews';
 import { getImgSrc, apiCall, BACKEND_ORIGIN } from '../../utils/api';
+import { mergeServiceBuilds } from '../../utils/serviceProjects';
 
 import volvoImgRaw from '../../assets/ElipseImages/hero/volve-configrator.webp';
 import inverexImgRaw from '../../assets/ElipseImages/projects/G-1.webp';
@@ -586,7 +587,7 @@ const ProductConfiguratorsPage = () => {
 
   const mergedBuilds = useMemo(() => {
     if (!dbProjects || dbProjects.length === 0) return CONFIGURATOR_BUILDS;
-    return CONFIGURATOR_BUILDS.map((build) => {
+    const merged = CONFIGURATOR_BUILDS.map((build) => {
       const match = dbProjects.find((p) => {
         const pPath = (p.path || '').toLowerCase().replace(/^\/+/, '');
         const bPath = (build.projectPath || '').toLowerCase().replace(/^\/+/, '');
@@ -615,6 +616,8 @@ const ProductConfiguratorsPage = () => {
       }
       return build;
     });
+    // Dashboard projects tagged "Configurator" (+ sub-categories) show up here too.
+    return mergeServiceBuilds(dbProjects, 'Configurator', merged);
   }, [dbProjects]);
 
   const filteredBuilds = useMemo(() => {

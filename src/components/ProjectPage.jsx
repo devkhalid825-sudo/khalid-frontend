@@ -1,5 +1,6 @@
 'use client';
 
+import { getMainCategories } from '../constants/projectCategories';
 import React, { useEffect, useState } from "react";
 import { notFound } from 'next/navigation';
 import CaseStudyLayout from "./projects/CaseStudyLayout";
@@ -83,7 +84,7 @@ const DynamicProjectView = ({ data, type = 'project' }) => {
 
   const meta = [
     ...(data.client ? [{ label: 'Client', value: data.client }] : []),
-    ...(data.service ? [{ label: 'Service', value: data.service }] : (data.category ? [{ label: 'Category', value: data.category }] : [])),
+    ...(data.service ? [{ label: 'Service', value: data.service }] : (data.category ? [{ label: 'Category', value: getMainCategories(data.category).join(', ') }] : [])),
     ...(data.duration ? [{ label: 'Duration', value: data.duration }] : []),
     ...(data.deliverables ? [{ label: 'Deliverables', value: data.deliverables }] : []),
   ];

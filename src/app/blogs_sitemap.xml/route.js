@@ -3,6 +3,8 @@ import { apiCall, SITE_URL } from '@/utils/api';
 export const dynamic = 'force-dynamic';
 
 const staticBlogSlugs = [
+  'interactive-3d-product-visuals-vs-traditional-studio-photography-2027',
+  '3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027',
   '3d-configurator-lead-generation-progressive-scoping-funnels-2027',
   '3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027',
   'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027',

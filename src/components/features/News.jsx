@@ -43,6 +43,8 @@ import mrTrainingCardRaw from '../../assets/blogs-image/elipsestudio.com.hyperre
 import luxuryDoorsCardRaw from '../../assets/About-page/modern-villas.webp';
 import autoRestomodCardRaw from '../../assets/About-page/newkia.webp';
 import gsplatCardRaw from '../../assets/ElipseImages/personal/Digital twins.webp';
+import pricingGuideCardRaw from '../../assets/About-page/volvo-s90-ue5-hero.webp';
+import studioPhotoCardRaw from '../../assets/About-page/towel.webp';
 import tradeShowCardRaw from '../../assets/About-page/aerospace-booth-hero.webp';
 import leadGenCardRaw from '../../assets/About-page/volvo-s90-ue5-hero.webp';
 
@@ -79,6 +81,8 @@ const luxuryDoorsCard = getImgSrc(luxuryDoorsCardRaw);
 const autoRestomodCard = getImgSrc(autoRestomodCardRaw);
 const gsplatCard = getImgSrc(gsplatCardRaw);
 const leadGenCard = getImgSrc(leadGenCardRaw);
+const pricingGuideCard = getImgSrc(pricingGuideCardRaw);
+const studioPhotoCard = getImgSrc(studioPhotoCardRaw);
 const tradeShowCard = getImgSrc(tradeShowCardRaw);
 const matterportCard = getImgSrc(matterportCardRaw);
 const timBarth = getImgSrc(timBarthRaw);
@@ -148,6 +152,24 @@ const News = ({ initialBlogs = null }) => {
   }, []);
 
   const staticPosts = [
+    {
+        id: 'static-interactive-3d-product-visuals-vs-traditional-studio-photography-2027',
+        title: "Interactive 3D Product Visuals vs Traditional Studio Shoots: Cost, Variant Scale and WebGL ROI (2027 Buyer's Guide)",
+        image: studioPhotoCard,
+        date: 'DECEMBER 10, 2026',
+        category: '3D Ecommerce',
+        readTime: '10 min read',
+        url: '/blog/interactive-3d-product-visuals-vs-traditional-studio-photography-2027',
+    },
+    {
+        id: 'static-3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027',
+        title: '3D Product Configurator Pricing in 2027: WebGL vs Unreal Engine 5 Cost, Hosting & ROI Breakdown',
+        image: pricingGuideCard,
+        date: 'DECEMBER 9, 2026',
+        category: '3D Configurators',
+        readTime: '9 min read',
+        url: '/blog/3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027',
+    },
     {
       id: '3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027',
       title: '3D Interactive Showrooms and Trade Show Kiosks for Manufacturing and Aerospace Brands: Offline Builds vs Cloud Streaming (2027 Guide)',

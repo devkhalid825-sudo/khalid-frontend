@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation';
 import { apiCall, SITE_URL } from '@/utils/api';
+import { PRICING_GUIDE_FAQ } from '@/data/pricingGuideFaq';
+import { STUDIO_PHOTO_FAQ } from '@/data/studioPhotographyFaq';
 import { buildMetadata, buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema, buildVideoObjectSchema } from '@/lib/seo';
 import BlogArticle from '@/components/BlogArticle';
 import { MultiJsonLd } from '@/components/seo/JsonLd';
@@ -19,6 +21,8 @@ const staticArticles = {
   'enterprise-3d-configurator-usa-uk-australia-2026': dynamic(() => import('@/components/articles/EnterpriseConfiguratorUsUkAuArticle')),
   'campervan-3d-configurator': dynamic(() => import('@/components/articles/CampervanInteriorConfiguratorArticle')),
   'unreal-engine-pixel-streaming-vs-standalone-build': dynamic(() => import('@/components/articles/UE5PixelStreamingVsStandaloneArticle')),
+  '3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027': dynamic(() => import('@/components/articles/ConfiguratorPricingGuideArticle')),
+  'interactive-3d-product-visuals-vs-traditional-studio-photography-2027': dynamic(() => import('@/components/articles/Interactive3dVsStudioPhotographyArticle')),
   '3d-configurator-ip-ownership-saas-tco': dynamic(() => import('@/components/articles/ConfiguratorIpOwnershipTcoArticle')),
   'golf-cart-3d-configurator-lsv': dynamic(() => import('@/components/articles/GolfCart3dConfiguratorArticle')),
   'interactive-3d-virtual-tours-vs-360-video-luxury-real-estate-2026': dynamic(() => import('@/components/articles/VirtualTours360VsUe5Article')),
@@ -79,6 +83,20 @@ const staticArticles = {
 };
 
 const staticArticleMetadata = {
+  'interactive-3d-product-visuals-vs-traditional-studio-photography-2027': {
+    title: "Interactive 3D Product Visuals vs Studio Photography: 2027 Cost & ROI Guide | Elipse Studio",
+    description: 'Studio photography vs interactive 3D product visuals for ecommerce: per-image costs, variant multiplication, WebGL viewer pricing, conversion and return data, and a framework for choosing by catalog size.',
+    keywords: ['3d product photography vs studio shoot', 'threejs 3d product viewer ecommerce', 'interactive 3d product visuals', 'replace product photography with 3d', 'Elipse Studio', 'Bilal Lania'],
+    canonical: `${SITE_URL}/blog/interactive-3d-product-visuals-vs-traditional-studio-photography-2027`,
+    ogImage: `${SITE_URL}/assets/About-page/towel.webp`,
+  },
+  '3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027': {
+    title: '3D Product Configurator Pricing in 2027: WebGL vs Unreal Engine 5 | Elipse Studio',
+    description: 'What a custom 3D product configurator really costs in 2027. We compare a WebGL build against Unreal Engine 5 Pixel Streaming over 10,000 monthly sessions, with hosting fees, 12-month total cost of ownership, and a fixed-milestone pilot.',
+    keywords: ['3d configurator pricing', 'webgl vs unreal engine 5 configurator', 'custom 3d product configurator cost', 'pixel streaming vs threejs roi', 'Elipse Studio', 'Bilal Lania'],
+    canonical: `${SITE_URL}/blog/3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027`,
+    ogImage: `${SITE_URL}/assets/blog/volvo-s90-ue5-hero.webp`,
+  },
   '3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027': {
     title: '3D Interactive Showrooms and Trade Show Kiosks for Manufacturing and Aerospace Brands: Offline Builds vs Cloud Streaming (2027 Guide) | Elipse Studio',
     description: 'Commercial architecture guide for manufacturing marketing directors, aerospace product leads, and trade show managers planning booth experiences. Covers offline UE5 kiosk builds vs Pixel Streaming, 4K attract-loop UI design, QR lead capture and CRM integration, and unified asset reuse across booths, sales laptops, and WebGL.',
@@ -920,6 +938,8 @@ function staticArticleSchemas(slugStr, meta) {
   const isNewOctober = isInteractive3d || isUkArchViz || isArProduct || isCadToWebgl || isAutomotiveConfigurator || isAuProductConfigurator;
 
   const getPublishedDate = () => {
+    if (slugStr === 'interactive-3d-product-visuals-vs-traditional-studio-photography-2027') return '2026-12-10';
+    if (slugStr === '3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027') return '2026-12-09';
     if (slugStr === '3d-configurator-lead-generation-progressive-scoping-funnels-2027') return '2026-12-07';
     if (slugStr === '3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027') return '2026-12-08';
     if (slugStr === 'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027') return '2026-12-04';
@@ -1353,6 +1373,9 @@ function staticArticleSchemas(slugStr, meta) {
   if (slugStr === 'custom-door-millwork-window-3d-configurator-2026' || slugStr === '3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027' || slugStr === '3d-configurator-lead-generation-progressive-scoping-funnels-2027') {
     extraSchemas = [authorSchema];
   }
+
+  if (slugStr === '3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027') extraSchemas = [buildFaqSchema(PRICING_GUIDE_FAQ), authorSchema];
+  if (slugStr === 'interactive-3d-product-visuals-vs-traditional-studio-photography-2027') extraSchemas = [buildFaqSchema(STUDIO_PHOTO_FAQ), authorSchema];
 
   if (slugStr === 'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027') {
     // Must match the FAQ text rendered in GaussianSplattingSiteTwinsArticle.jsx.

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { FaWhatsapp } from '@/components/ui/Icons';
 import FramerProvider from '@/components/providers/FramerProvider';
 import { ThemeProvider } from '@/components/providers/ThemeProvider';
@@ -8,6 +9,8 @@ import TrackingEvents from '@/components/analytics/TrackingEvents';
 import CookieConsent from '@/components/analytics/CookieConsent';
 
 export default function SiteShell({ children }) {
+  const isAdmin = usePathname()?.startsWith('/admin');
+
   useEffect(() => {
     document.documentElement.classList.add('hydrated');
   }, []);
@@ -21,7 +24,7 @@ export default function SiteShell({ children }) {
           </main>
         <TrackingEvents />
         <CookieConsent />
-        <a
+        {!isAdmin && <a
           href="https://wa.me/923323141556?text=Hi%20Elipse%20Studio%2C%20I%27d%20like%20a%20quick%20inquiry%20about%20your%203D%20services."
           target="_blank"
           rel="noopener noreferrer"
@@ -34,7 +37,7 @@ export default function SiteShell({ children }) {
         >
           <FaWhatsapp className="w-5 h-5 md:w-6 md:h-6" />
           <span className="text-xs md:text-sm font-semibold whitespace-nowrap">Quick Inquiries</span>
-        </a>
+        </a>}
       </div>
       </FramerProvider>
     </ThemeProvider>

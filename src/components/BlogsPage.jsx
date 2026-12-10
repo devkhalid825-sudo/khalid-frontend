@@ -58,6 +58,8 @@ import mrTrainingCardRaw from '../assets/blogs-image/elipsestudio.com.hyperreale
 import luxuryDoorsCardRaw from '../assets/About-page/modern-villas.webp';
 import autoRestomodCardRaw from '../assets/About-page/newkia.webp';
 import gsplatCardRaw from '../assets/ElipseImages/personal/Digital twins.webp';
+import pricingGuideCardRaw from '../assets/About-page/volvo-s90-ue5-hero.webp';
+import studioPhotoCardRaw from '../assets/About-page/towel.webp';
 import tradeShowCardRaw from '../assets/About-page/aerospace-booth-hero.webp';
 import leadGenCardRaw from '../assets/About-page/volvo-s90-ue5-hero.webp';
 
@@ -108,6 +110,8 @@ const articleImg2 = getImgSrc(articleImg2Raw);
 const volvo = getImgSrc(volvoRaw);
 const volvoUe5 = getImgSrc(volvoUe5Raw);
 
+const pricingGuideCard = getImgSrc(pricingGuideCardRaw);
+const studioPhotoCard = getImgSrc(studioPhotoCardRaw);
 const tradeShowCard = getImgSrc(tradeShowCardRaw);
 
 const staticImages = {
@@ -117,6 +121,24 @@ const staticImages = {
 };
 
 const staticPosts = [
+    {
+        id: 'static-interactive-3d-product-visuals-vs-traditional-studio-photography-2027',
+        title: "Interactive 3D Product Visuals vs Traditional Studio Shoots: Cost, Variant Scale and WebGL ROI (2027 Buyer's Guide)",
+        excerpt: 'Photography rate cards, variant costs, WebGL viewer pricing, conversion and return data, and a catalog-size framework for choosing between studio shoots and interactive 3D.',
+        image: studioPhotoCard,
+        date: 'DECEMBER 10, 2026',
+        category: '3D Ecommerce',
+        url: '/blog/interactive-3d-product-visuals-vs-traditional-studio-photography-2027',
+    },
+    {
+        id: 'static-3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027',
+        title: '3D Product Configurator Pricing in 2027: WebGL vs Unreal Engine 5 Cost, Hosting & ROI Breakdown',
+        excerpt: 'What a custom 3D configurator really costs: WebGL vs Unreal Engine 5 Pixel Streaming on the same 10,000 session month, with hosting fees, 12-month TCO and a fixed-milestone pilot.',
+        image: pricingGuideCard,
+        date: 'DECEMBER 9, 2026',
+        category: '3D Configurators',
+        url: '/blog/3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027',
+    },
     {
         id: 'static-3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027',
         title: '3D Interactive Showrooms and Trade Show Kiosks for Manufacturing and Aerospace Brands: Offline Builds vs Cloud Streaming (2027 Guide)',

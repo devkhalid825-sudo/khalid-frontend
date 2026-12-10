@@ -1,5 +1,6 @@
 'use client';
 
+import { getMainCategories } from '../../constants/projectCategories';
 import React, { useState, useEffect, useRef, Suspense, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -256,7 +257,7 @@ const VideoHoverCard = ({ project, isLight, index = 0 }) => {
     : '';
   const cardVideo = getCardVideo(project, imageSrc);
 
-  const is360Tour = (project.category || '').toLowerCase().includes('360');
+  const is360Tour = getMainCategories(project.category).join(',').toLowerCase().includes('360');
   const isVolvo = (project.title || '').toLowerCase().includes('volvo') ||
     (project.slug || '').toLowerCase().includes('volvo') ||
     (project.path || '').toLowerCase().includes('volvo');
@@ -335,9 +336,9 @@ const VideoHoverCard = ({ project, isLight, index = 0 }) => {
         {/* 3. Bottom Row: Category on Left, Case Study Button on the RIGHT */}
         <div className={`flex items-center justify-between gap-3 pt-3 mt-auto border-t ${isLightMode ? 'border-zinc-200' : 'border-zinc-800/80'
           }`}>
-          {project.category ? (
+          {getMainCategories(project.category).length ? (
             <span className="text-[11px] md:text-xs 2xl:text-sm font-semibold uppercase tracking-wider text-zinc-500 truncate max-w-[50%]">
-              {project.category}
+              {getMainCategories(project.category).join(', ')}
             </span>
           ) : (
             <span />

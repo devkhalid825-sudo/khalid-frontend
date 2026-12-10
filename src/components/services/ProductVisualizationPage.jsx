@@ -7,7 +7,8 @@ import ProductVizHeader from '../layouts/ProductVizHeader';
 import Footer from '../layouts/Footer';
 import Contact from '../features/Contact';
 import ClientReviews from '../features/ClientReviews';
-import { getImgSrc } from '../../utils/api';
+import { getImgSrc, apiCall } from '../../utils/api';
+import { mergeServiceBuilds } from '../../utils/serviceProjects';
 
 // Project images
 import ahmedJamSpreadImgRaw from '../../assets/Ahmed-food/jam&spread/15.webp';
@@ -356,15 +357,30 @@ const ProductVisualizationPage = () => {
   const [activeTab, setActiveTab] = useState('all');
   const [visibleCount, setVisibleCount] = useState(6);
 
+  const [dbProjects, setDbProjects] = useState([]);
+
   useEffect(() => {
     window.scrollTo(0, 0);
+    let cancelled = false;
+    apiCall('/projects', 'GET')
+      .then(({ data, status }) => {
+        if (!cancelled && status === 200 && Array.isArray(data)) setDbProjects(data);
+      })
+      .catch(() => { });
+    return () => { cancelled = true; };
   }, []);
 
+  // Dashboard projects tagged "Animation" (+ sub-categories) show up here too.
+  const allBuilds = useMemo(
+    () => mergeServiceBuilds(dbProjects, 'Animation', PRODUCT_VIZ_BUILDS),
+    [dbProjects]
+  );
+
   const filteredBuilds = useMemo(() => {
-    if (activeTab === 'all') return PRODUCT_VIZ_BUILDS;
+    if (activeTab === 'all') return allBuilds;
     const label = PRODUCT_VIZ_TABS.find((t) => t.id === activeTab)?.label;
-    return PRODUCT_VIZ_BUILDS.filter((item) => item.tags?.includes(label));
-  }, [activeTab]);
+    return allBuilds.filter((item) => item.tags?.includes(label));
+  }, [activeTab, allBuilds]);
 
   const visibleBuilds = filteredBuilds.slice(0, visibleCount);
 
