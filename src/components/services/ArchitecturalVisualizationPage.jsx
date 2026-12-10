@@ -8,6 +8,7 @@ import Footer from '../layouts/Footer';
 import Contact from '../features/Contact';
 import ClientReviews from '../features/ClientReviews';
 import { getImgSrc, apiCall } from '../../utils/api';
+import { CardVideo, getCardVideo } from '../features/CardVideo';
 import { mergeServiceBuilds } from '../../utils/serviceProjects';
 
 import loveImgRaw from '../../assets/About-page/love.webp';
@@ -639,21 +640,25 @@ const ArchitecturalVisualizationPage = () => {
               >
                 {/* 16:9 HD Media Container */}
                 <div className="relative w-full aspect-[16/9] overflow-hidden bg-zinc-900 shrink-0">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    width="1280"
-                    height="720"
-                    loading={idx < 2 ? "eager" : "lazy"}
-                    decoding="async"
-                    fetchPriority={idx === 0 ? "high" : "auto"}
-                    onError={(e) => {
-                      if (item.fallbackImg && e.currentTarget.src !== item.fallbackImg) {
-                        e.currentTarget.src = item.fallbackImg;
-                      }
-                    }}
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] will-change-transform"
-                  />
+                  {item.video ? (
+                    <CardVideo {...getCardVideo(item, item.image)} alt={item.title} />
+                  ) : (
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      width="1280"
+                      height="720"
+                      loading={idx < 2 ? "eager" : "lazy"}
+                      decoding="async"
+                      fetchPriority={idx === 0 ? "high" : "auto"}
+                      onError={(e) => {
+                        if (item.fallbackImg && e.currentTarget.src !== item.fallbackImg) {
+                          e.currentTarget.src = item.fallbackImg;
+                        }
+                      }}
+                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] will-change-transform"
+                    />
+                  )}
                 </div>
 
                 {/* Content Details */}

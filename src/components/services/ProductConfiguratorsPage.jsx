@@ -7,7 +7,8 @@ import ConfiguratorHeader from '../layouts/ConfiguratorHeader';
 import Footer from '../layouts/Footer';
 import Contact from '../features/Contact';
 import ClientReviews from '../features/ClientReviews';
-import { getImgSrc, apiCall, BACKEND_ORIGIN } from '../../utils/api';
+import { getImgSrc, apiCall } from '../../utils/api';
+import { CardVideo, getCardVideo } from '../features/CardVideo';
 import { mergeServiceBuilds } from '../../utils/serviceProjects';
 
 import volvoImgRaw from '../../assets/ElipseImages/hero/volve-configrator.webp';
@@ -585,40 +586,11 @@ const ProductConfiguratorsPage = () => {
     return () => { cancelled = true; };
   }, []);
 
-  const mergedBuilds = useMemo(() => {
-    if (!dbProjects || dbProjects.length === 0) return CONFIGURATOR_BUILDS;
-    const merged = CONFIGURATOR_BUILDS.map((build) => {
-      const match = dbProjects.find((p) => {
-        const pPath = (p.path || '').toLowerCase().replace(/^\/+/, '');
-        const bPath = (build.projectPath || '').toLowerCase().replace(/^\/+/, '');
-        const pSlug = (p.slug || '').toLowerCase();
-        return (
-          pPath === bPath ||
-          (pPath && bPath.endsWith(pPath)) ||
-          (pSlug && bPath.includes(pSlug)) ||
-          (build.title && p.title && p.title.toLowerCase().trim() === build.title.toLowerCase().trim()) ||
-          (bPath.includes('seat') && (pPath.includes('seat') || pSlug.includes('seat') || (p.title && p.title.toLowerCase().includes('seat'))))
-        );
-      });
-      if (match) {
-        const isKia = (build.projectPath || '').includes('kia') || (build.title || '').toLowerCase().includes('kia');
-        const liveImg = isKia ? null : (match.image || match.heroImage);
-        const resolvedImg = liveImg
-          ? (liveImg.startsWith('http') ? liveImg : `${BACKEND_ORIGIN}${liveImg.startsWith('/') ? '' : '/'}${liveImg}`)
-          : build.image;
-        return {
-          ...build,
-          image: isKia ? build.image : (resolvedImg || build.image),
-          title: match.title || build.title,
-          desc: match.description ? match.description.replace(/<[^>]*>/g, '').slice(0, 160) : build.desc,
-          projectPath: match.path || build.projectPath,
-        };
-      }
-      return build;
-    });
-    // Dashboard projects tagged "Configurator" (+ sub-categories) show up here too.
-    return mergeServiceBuilds(dbProjects, 'Configurator', merged);
-  }, [dbProjects]);
+  // Dashboard projects in "Configurator" replace their hardcoded card; the rest stay.
+  const mergedBuilds = useMemo(
+    () => mergeServiceBuilds(dbProjects, 'Configurator', CONFIGURATOR_BUILDS),
+    [dbProjects]
+  );
 
   const filteredBuilds = useMemo(() => {
     if (activeTab === 'all') return mergedBuilds;
@@ -795,16 +767,20 @@ const ProductConfiguratorsPage = () => {
 
               {/* 16:9 HD Media Container */}
               <div className="relative w-full aspect-[16/9] overflow-hidden bg-zinc-900 shrink-0">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  width="1280"
-                  height="720"
-                  loading={idx < 2 ? "eager" : "lazy"}
-                  decoding="async"
-                  fetchPriority={idx === 0 ? "high" : "auto"}
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] will-change-transform"
-                />
+                {item.video ? (
+                  <CardVideo {...getCardVideo(item, item.image)} alt={item.title} />
+                ) : (
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    width="1280"
+                    height="720"
+                    loading={idx < 2 ? "eager" : "lazy"}
+                    decoding="async"
+                    fetchPriority={idx === 0 ? "high" : "auto"}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] will-change-transform"
+                  />
+                )}
               </div>
 
               {/* Content Details */}
