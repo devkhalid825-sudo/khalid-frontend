@@ -9,12 +9,12 @@ import { STUDIO_PHOTO_FAQ } from '../../data/studioPhotographyFaq';
 import _heroImg from '../../assets/About-page/towel.webp';
 import _viewerImg from '../../assets/About-page/towel-2.webp';
 import _variantImg from '../../assets/About-page/cap-1.webp';
-import _hybridImg from '../../assets/Ahmed-food/jelly/03.webp';
+import _decisionImg from '../../assets/web-app-ui/cloth.webp';
 
 const heroImg = getImgSrc(_heroImg);
 const viewerImg = getImgSrc(_viewerImg);
 const variantImg = getImgSrc(_variantImg);
-const hybridImg = getImgSrc(_hybridImg);
+const decisionImg = getImgSrc(_decisionImg);
 
 const LINKS = {
   shopifyPhoto: 'https://www.shopify.com/blog/product-photography-pricing',
@@ -325,7 +325,7 @@ const Interactive3dVsStudioPhotographyArticle = () => (
         pill="Decision Framework"
         title="How to Decide: A Practical Framework for 2027"
         intro="The right choice depends on your catalog. This is the decision framework we use at Elipse Studio when scoping ecommerce visual strategy for new clients."
-        frame={<Frame src={hybridImg} cap="Hero and campaign visuals need a different treatment from the product page viewer. CGI for Ahmed Foods by Elipse Studio" alt="CGI dessert bowl with colorful jelly cubes and custard, created for Ahmed Foods" />}
+        frame={<Frame src={decisionImg} cap="When one product comes in many colors, sizes and designs, a single 3D model covers them all without a reshoot" alt="3D t-shirt configurator showing color and size options next to a pink t-shirt" />}
       >
         <H4>Use traditional studio photography when</H4>
         <UL items={[
@@ -370,17 +370,19 @@ const Interactive3dVsStudioPhotographyArticle = () => (
 
     {/* Conclusion */}
     <Section>
-      <EntryHead pill="Conclusion" title="Which Route Fits Your Catalog?">
-        <P className="mb-3 max-w-4xl">
-          Traditional photography is faster, cheaper and better for small catalogs with lifestyle storytelling needs. 3D works better for mid-to-large catalogs where variant multiplication makes photography economics unsustainable, where spatial understanding drives purchase confidence, and where seasonal refreshes widen the cost gap every year.
-        </P>
-        <P className="mb-3 max-w-4xl">
-          The conversion and return data points the same way, but it is vendor-reported, so validate it with your own A/B test before you build the business case on it. The mobile performance objection has largely been solved by Draco and Basis Universal compression.
-        </P>
-        <P className="max-w-4xl">
-          For catalogs below the break-even threshold, building the 3D pipeline early means variant expansion costs little later. For catalogs already past it, the compounding cost of avoided reshoots makes the case.
-        </P>
-      </EntryHead>
+      <div className="max-w-4xl mx-auto text-center">
+        <EntryHead pill="Conclusion" title="Which Route Fits Your Catalog?">
+          <P className="mb-3">
+            Traditional photography is faster, cheaper and better for small catalogs with lifestyle storytelling needs. 3D works better for mid-to-large catalogs where variant multiplication makes photography economics unsustainable, where spatial understanding drives purchase confidence, and where seasonal refreshes widen the cost gap every year.
+          </P>
+          <P className="mb-3">
+            The conversion and return data points the same way, but it is vendor-reported, so validate it with your own A/B test before you build the business case on it. The mobile performance objection has largely been solved by Draco and Basis Universal compression.
+          </P>
+          <P>
+            For catalogs below the break-even threshold, building the 3D pipeline early means variant expansion costs little later. For catalogs already past it, the compounding cost of avoided reshoots makes the case.
+          </P>
+        </EntryHead>
+      </div>
     </Section>
 
     <FaqBlock items={STUDIO_PHOTO_FAQ} />

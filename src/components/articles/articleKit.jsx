@@ -1,9 +1,9 @@
 'use client';
 
 // Small presentational helpers shared by the 2027 pricing / product-visual guides.
-import React from 'react';
+import React, { useId, useState } from 'react';
 import Link from 'next/link';
-import { FiZap } from 'react-icons/fi';
+import { FiPlus, FiZap } from 'react-icons/fi';
 
 export const Ext = ({ href, children }) => (
   <a href={href} target="_blank" rel="noopener noreferrer" className="underline font-semibold text-zinc-900 hover:text-[#2563EB]">
@@ -139,17 +139,54 @@ export const RelatedLinks = ({ links }) => (
   </Section>
 );
 
-export const FaqBlock = ({ items }) => (
-  <Section>
-    <Pill>FAQ</Pill>
-    <h3 className="font-serif font-medium text-xl sm:text-2xl md:text-3xl text-zinc-900 leading-tight mb-6">Frequently Asked Questions</h3>
-    <div className="space-y-6 max-w-4xl">
-      {items.map((item) => (
-        <div key={item.q}>
-          <h4 className="font-bold text-sm sm:text-base text-zinc-900 mb-2">{item.q}</h4>
-          <P>{item.a}</P>
+const FaqItem = ({ q, a, isOpen, onToggle }) => {
+  const id = useId();
+  return (
+    <div>
+      <h4>
+        <button
+          type="button"
+          id={`${id}-q`}
+          aria-expanded={isOpen}
+          aria-controls={`${id}-a`}
+          onClick={onToggle}
+          className="group w-full flex items-center justify-between gap-4 py-4 sm:py-5 text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#2563EB]"
+        >
+          <span className={`font-semibold text-sm sm:text-base md:text-lg transition-colors duration-300 ${isOpen ? 'text-[#2563EB]' : 'text-zinc-900 group-hover:text-[#2563EB]'}`}>{q}</span>
+          <FiPlus aria-hidden="true" className={`shrink-0 text-xl text-[#2563EB] transition-transform duration-300 motion-reduce:transition-none ${isOpen ? 'rotate-45' : ''}`} />
+        </button>
+      </h4>
+      {/* Closed answers stay in the HTML so search engines still read them. */}
+      <div
+        id={`${id}-a`}
+        role="region"
+        aria-labelledby={`${id}-q`}
+        inert={!isOpen}
+        className={`grid transition-all duration-300 ease-out motion-reduce:transition-none ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+      >
+        <div className="overflow-hidden">
+          <P className="pb-5 pr-8">{a}</P>
         </div>
-      ))}
+      </div>
     </div>
-  </Section>
-);
+  );
+};
+
+export const FaqBlock = ({ items }) => {
+  const [open, setOpen] = useState(0);
+  return (
+    <Section>
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-6 sm:mb-8">
+          <Pill>FAQ</Pill>
+          <h3 className="font-serif font-medium text-xl sm:text-2xl md:text-3xl text-zinc-900 leading-tight">Frequently Asked Questions</h3>
+        </div>
+        <div className="border-y border-zinc-200 divide-y divide-zinc-200">
+          {items.map((item, i) => (
+            <FaqItem key={item.q} q={item.q} a={item.a} isOpen={open === i} onToggle={() => setOpen(open === i ? -1 : i)} />
+          ))}
+        </div>
+      </div>
+    </Section>
+  );
+};
