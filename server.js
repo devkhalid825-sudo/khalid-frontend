@@ -58,7 +58,27 @@ const GONE_PATH = /^[/](?:ctg|sf|mbr|ja)(?:[/]|$)|^[/]products[/][0-9]+[/]?$/;
 // Volvo: one 301 straight to the live project page, with or without a slash.
 const VOLVO_PATH = /^[/]volvo-configurator[/]?$/;
 
+// Static tours hosted on legacy.elipsestudio.com. Handled here (before Next.js) so the
+// URL with a trailing slash goes to legacy in ONE 301 instead of Next's 308 (slash
+// stripped) followed by the 301 from next.config.ts. Keep in sync with that file.
+const LEGACY_TOURS = {
+  "/Hyperstar-360-tour": "/Hyperstar-360-tour/",
+  "/ChristmasMarket_360_Virtual_Tour": "/ChristmasMarket_360_Virtual_Tour/",
+  "/ChristmasMarket_360_Virtual_Tour/index.htm": "/ChristmasMarket_360_Virtual_Tour/",
+  "/office-tour": "/office-tour/",
+  "/apartment-tour": "/apartment-tour/",
+  "/kumar-residence-360-vitrual-tour": "/kumar-residence-360-vitrual-tour/",
+  "/Steering_Configurator": "/Steering_Configurator/",
+  "/Metatour": "/Metatour/",
+};
+const LEGACY_ORIGIN = (process.env.LEGACY_URL || "https://legacy.elipsestudio.com").replace(/\/$/, "");
+
 server.use((req, res, next) => {
+  const tourTarget = LEGACY_TOURS[req.path.replace(/\/+$/, "")];
+  if (tourTarget) {
+    return res.redirect(301, LEGACY_ORIGIN + tourTarget);
+  }
+
   if (GONE_PATH.test(req.path)) {
     res.set({ "X-Robots-Tag": "noindex", "Cache-Control": "no-store" });
     return res.status(410).type("text/plain").send("410 Gone");
