@@ -14,6 +14,10 @@ if (process.env.ANALYZE === "true") {
 // Resolve the compat shim absolute path once
 const routerCompatPath = path.resolve(__dirname, "src/lib/router-compat.js");
 
+// Case studies that duplicate a /project/<slug> page: 301 them to the project URL.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const caseStudyToProject: Record<string, string> = require("./src/constants/caseStudyRedirects.json");
+
 const serviceRedirects = [
   ["/services/web-configurators", "/services/3d-product-configurators"],
   ["/services/web-configurator-development", "/services/3d-product-configurators"],
@@ -143,11 +147,11 @@ const permanent301Redirects: Array<[string, string]> = [
   ["/Hyperstar-360-tour", "https://legacy.elipsestudio.com/Hyperstar-360-tour/"],
   [
     "/ChristmasMarket_360_Virtual_Tour",
-    "https://legacy.elipsestudio.com/ChristmasMarket_360_Virtual_Tour/index.htm",
+    "https://legacy.elipsestudio.com/ChristmasMarket_360_Virtual_Tour/",
   ],
   [
     "/ChristmasMarket_360_Virtual_Tour/index.htm",
-    "https://legacy.elipsestudio.com/ChristmasMarket_360_Virtual_Tour/index.htm",
+    "https://legacy.elipsestudio.com/ChristmasMarket_360_Virtual_Tour/",
   ],
   ["/office-tour", "https://legacy.elipsestudio.com/office-tour/"],
   ["/apartment-tour", "https://legacy.elipsestudio.com/apartment-tour/"],
@@ -241,6 +245,10 @@ const nextConfig: NextConfig = {
         { source: `${source}/`, destination, statusCode: 301 },
       ]),
       ...wildcardRedirects,
+      ...Object.entries(caseStudyToProject).flatMap(([slug, target]) => [
+        { source: `/case-study/${slug}`, destination: `/project/${target}`, statusCode: 301 },
+        { source: `/case-study/${slug}/`, destination: `/project/${target}`, statusCode: 301 },
+      ]),
       ...redirects.map(([source, destination]) => ({
         source,
         destination,

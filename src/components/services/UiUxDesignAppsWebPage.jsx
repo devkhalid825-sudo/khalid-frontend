@@ -379,12 +379,12 @@ const UiUxDesignAppsWebPage = () => {
             </svg>
             <span>Data-Driven Product Design</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-bold tracking-tight leading-[1.2] text-white">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-bold tracking-tight leading-[1.2] text-white">
             From Research Backed Wireframes to<br />
             <span className="bg-gradient-to-r from-white via-[#8ca8ff] to-[#4169E1] bg-clip-text text-transparent whitespace-nowrap inline-block">
               Conversion-Focused UI/UX
             </span>
-          </h2>
+          </h1>
           <p className="text-sm sm:text-base md:text-lg mt-3 leading-relaxed font-light text-zinc-300 max-w-2xl mx-auto">
             Experience how Elipse Studio turns user research, information architecture, and pixel-perfect interface design into web apps and mobile apps users love.
           </p>

@@ -34,7 +34,7 @@ export default function Page() {
           <Link href="/portfolio" className="px-6 py-3 rounded-full bg-white text-black text-sm font-medium hover:bg-white/90 transition-colors">
             Explore our portfolio
           </Link>
-          <Link href="/case-studies" className="px-6 py-3 rounded-full border border-white/20 text-sm hover:bg-white/10 transition-colors">
+          <Link href="/portfolio" className="px-6 py-3 rounded-full border border-white/20 text-sm hover:bg-white/10 transition-colors">
             Read case studies
           </Link>
         </div>

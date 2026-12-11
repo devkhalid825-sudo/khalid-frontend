@@ -21,7 +21,6 @@ export async function GET() {
     { path: '/industries/education-training', changefreq: 'monthly', priority: '0.8' },
     { path: '/industries/hospitality', changefreq: 'monthly', priority: '0.8' },
     { path: '/industries/retail', changefreq: 'monthly', priority: '0.8' },
-    { path: '/case-studies', changefreq: 'weekly', priority: '0.8' },
     { path: '/blog', changefreq: 'weekly', priority: '0.8' },
     { path: '/contact', changefreq: 'monthly', priority: '0.8' },
   ];

@@ -1,6 +1,7 @@
 'use client';
 
 import { getMainCategories } from '../constants/projectCategories';
+import { caseStudyPath } from '@/constants/caseStudyRedirects';
 import React, { useEffect, useState } from "react";
 import { notFound } from 'next/navigation';
 import CaseStudyLayout from "./projects/CaseStudyLayout";
@@ -73,7 +74,7 @@ const DynamicProjectView = ({ data, type = 'project' }) => {
           const next = list[(currentIdx + 1) % list.length];
           setNextProject({
             title: stripHtml(next.title),
-            path: next.path || (isCaseStudy ? `/case-study/${next.slug}` : `/project/${next.slug}`),
+            path: next.path || (isCaseStudy ? caseStudyPath(next.slug) : `/project/${next.slug}`),
             image: next.image || next.heroImage || next.largeBanner,
           });
         }

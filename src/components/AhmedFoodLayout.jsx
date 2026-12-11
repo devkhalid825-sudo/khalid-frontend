@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import { cleanCmsHtml } from '@/utils/cmsHtml';
 import { useRouter } from 'next/navigation';
 import { FaThLarge, FaPaperPlane, FiX } from '@/components/ui/Icons';
 import Link from 'next/link';
@@ -438,7 +439,7 @@ const AhmedFoodLayout = ({
 
   const cleanContent = React.useMemo(() => {
     if (!content || typeof content !== 'string') return '';
-    return content
+    return cleanCmsHtml(content)
       .replaceAll('max-w-3xl', 'w-full')
       .replaceAll('max-w-4xl', 'w-full')
       .replaceAll('max-w-2xl', 'w-full')

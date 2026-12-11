@@ -403,12 +403,12 @@ const ProductVisualizationPage = () => {
             </svg>
             <span>Uncompromising Visual Fidelity</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-bold tracking-tight leading-[1.2] text-white">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-bold tracking-tight leading-[1.2] text-white">
             From Raw CAD Blueprints to<br />
             <span className="bg-gradient-to-r from-white via-[#8ca8ff] to-[#4169E1] bg-clip-text text-transparent whitespace-nowrap inline-block">
               Cinematic Commercial Visuals
             </span>
-          </h2>
+          </h1>
           <p className="text-sm sm:text-base md:text-lg mt-3 leading-relaxed font-light text-zinc-300 max-w-2xl mx-auto">
             Experience our micro-surface material calibration, physically accurate studio lighting rigs, and fluid simulations engineered to turn consumer products into irresistible hero visuals.
           </p>

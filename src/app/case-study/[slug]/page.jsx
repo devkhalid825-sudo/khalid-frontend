@@ -64,7 +64,7 @@ function caseStudySchemas(slug, data) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: 'Case Studies', item: `${SITE_URL}/case-studies` },
+      { '@type': 'ListItem', position: 2, name: 'Portfolio', item: `${SITE_URL}/portfolio` },
       { '@type': 'ListItem', position: 3, name: cleanTitle, item: `${SITE_URL}/case-study/${slug}` },
     ],
   };

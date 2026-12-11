@@ -129,6 +129,11 @@ const Hero = () => {
 
   return (
     <>
+      {/* The page's single <h1> (shared by the mobile and desktop hero below). */}
+      <h1 className="sr-only">
+        Elipse Studio &mdash; 3D Visualization, AR/VR &amp; Web Configurator Agency
+      </h1>
+
       {/* ========================================================================= */}
       {/* 1. MOBILE HERO (Header at Top, Video Below Header)                        */}
       {/* ========================================================================= */}
@@ -167,9 +172,6 @@ const Hero = () => {
           )}
         </div>
 
-        <h1 className="sr-only">
-          Elipse Studio &mdash; 3D Visualization, AR/VR &amp; Web Configurator Agency
-        </h1>
       </section>
 
       {/* ========================================================================= */}
@@ -311,9 +313,6 @@ const Hero = () => {
           </div>
         </div>
 
-        <h1 className="sr-only">
-          Elipse Studio &mdash; 3D Visualization, AR/VR &amp; Web Configurator Agency
-        </h1>
       </section>
     </>
   );

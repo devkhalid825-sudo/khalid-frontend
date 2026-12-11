@@ -1,4 +1,5 @@
 import { apiCall, SITE_URL } from '@/utils/api';
+import { isCaseStudyRedirected } from '@/constants/caseStudyRedirects';
 
 export const dynamic = 'force-dynamic';
 
@@ -7,7 +8,8 @@ export async function GET() {
   const caseStudies = Array.isArray(data) ? data : [];
 
   const urls = caseStudies
-    .filter((cs) => cs.slug)
+    // Case studies that 301 to /project/<slug> are listed in projects_sitemap.xml instead.
+    .filter((cs) => cs.slug && !isCaseStudyRedirected(cs.slug))
     .map((cs) => {
       const lastmod = (cs.updatedAt || cs.createdAt || '').split('T')[0] || new Date().toISOString().split('T')[0];
       return `  <url>
