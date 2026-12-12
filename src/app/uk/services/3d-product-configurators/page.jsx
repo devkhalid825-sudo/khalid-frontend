@@ -10,7 +10,7 @@ const meta = {
   description: 'Real-time WebGL 3D product configurators for UK ecommerce brands on Shopify, WooCommerce, and Magento. CAD-accurate PBR renders, no app download, GBP + VAT integration — from Elipse Studio.',
   keywords: '3d product configurator uk, web configurator uk, shopify 3d configurator, real-time product configurator uk, interactive 3d configurator london, woocommerce 3d configurator',
   ogImage: getServiceOgImage('3d-product-configurators'),
-  schemaType: 'Product',
+  schemaType: 'Service',
 };
 
 const faqs = [

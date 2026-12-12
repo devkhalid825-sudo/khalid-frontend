@@ -53,7 +53,8 @@ server.use(compression());
 
 // Legacy WordPress spam URLs: answer 410 Gone here, before the route cache,
 // Next.js and the legacy fallback. Only numeric /products/{id} is matched.
-const GONE_PATH = /^[/](?:ctg|sf|mbr|ja)(?:[/]|$)|^[/]products[/][0-9]+[/]?$/;
+// Keep in sync with GONE_PATH in src/proxy.js (E-04).
+const GONE_PATH = /^[/](?:ctg|sf|mbr|ja)(?:[/]|$)|^[/]products[/][0-9]+[/]?$|^[/](?:wp-[^/]+[.]php|xmlrpc[.]php)[/]?$|^[/]wp-(?:admin|content|includes|json)(?:[/]|$)/i;
 
 // Volvo: one 301 straight to the live project page, with or without a slash.
 const VOLVO_PATH = /^[/]volvo-configurator[/]?$/;

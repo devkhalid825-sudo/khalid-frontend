@@ -1,6 +1,22 @@
 import LegalPage from '@/components/legal/LegalPage';
-import { buildMetadata } from '@/lib/seo';
+import { MultiJsonLd } from '@/components/seo/JsonLd';
+import { buildMetadata, buildBreadcrumbSchema } from '@/lib/seo';
 import { SITE_URL } from '@/utils/api';
+
+const PAGE_URL = `${SITE_URL}/terms-and-conditions`;
+const pageSchema = {
+  '@type': 'WebPage',
+  '@id': `${PAGE_URL}#webpage`,
+  url: PAGE_URL,
+  name: 'Terms of Service & Commercial Conditions | Elipse Studio',
+  description:
+    "Read the commercial terms, intellectual property agreements, and usage conditions governing Elipse Studio's website and visualization services.",
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+};
+const breadcrumb = buildBreadcrumbSchema([
+  { name: 'Home', url: '/' },
+  { name: 'Terms of Service', url: '/terms-and-conditions' },
+]);
 
 export function generateMetadata() {
   return buildMetadata({
@@ -63,7 +79,9 @@ const sections = [
 
 export default function Page() {
   return (
-    <LegalPage
+    <>
+      <MultiJsonLd schemas={[pageSchema, breadcrumb]} />
+      <LegalPage
       currentPath="/terms-and-conditions"
       title="Terms of Service"
       intro="These terms govern your use of elipsestudio.com, our interactive demos and published content. Client projects are covered separately by signed MSAs and SOWs."
@@ -75,5 +93,6 @@ export default function Page() {
       lastUpdated="November 2, 2026"
       sections={sections}
     />
+    </>
   );
 }

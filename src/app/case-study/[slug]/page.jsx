@@ -46,16 +46,19 @@ function caseStudySchemas(slug, data) {
     } catch {}
   }
 
+  const url = `${SITE_URL}/case-study/${slug}`;
   const defaultSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'CreativeWork',
+    '@id': `${url}#project`,
+    name: cleanTitle,
     headline: cleanTitle,
     description,
+    url,
     ...(caseStudyImg ? { image: caseStudyImg } : {}),
     ...(targetKeywords ? { keywords: targetKeywords } : {}),
-    publisher: {
-      '@type': 'Organization',
-      name: 'Elipse Studio',
+    creator: {
+      '@id': `${SITE_URL}/#organization`,
     },
   };
 
@@ -83,8 +86,19 @@ function caseStudySchemas(slug, data) {
     }
   }
 
+  const hasPrimaryWork = (node) => {
+    if (!node || typeof node !== 'object') return false;
+    if (Array.isArray(node)) return node.some(hasPrimaryWork);
+    if (Array.isArray(node['@graph'])) return node['@graph'].some(hasPrimaryWork);
+    const types = [].concat(node['@type'] || []);
+    return types.includes('CreativeWork') || types.includes('Article');
+  };
+
   if (customParsed) {
     schemas.push(customParsed);
+    if (!hasPrimaryWork(customParsed)) {
+      schemas.push(defaultSchema);
+    }
   } else {
     schemas.push(defaultSchema);
   }

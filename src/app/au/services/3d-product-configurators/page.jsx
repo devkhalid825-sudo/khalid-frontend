@@ -10,7 +10,7 @@ const meta = {
   description: 'Custom 3D product configurators for Australian e-commerce brands — Shopify & WooCommerce native. Real-time WebGL. No app download. AUD + GST checkout. Free estimate.',
   keywords: '3d product configurator australia, web configurator australia, shopify 3d configurator, real-time product configurator australia, interactive 3d configurator sydney, woocommerce 3d configurator',
   ogImage: getServiceOgImage('3d-product-configurators'),
-  schemaType: 'Product',
+  schemaType: 'Service',
 };
 
 const faqs = [

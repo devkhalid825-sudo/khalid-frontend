@@ -235,6 +235,12 @@ const nextConfig: NextConfig = {
         source: "/_next/static/media/:file(.*[.](?:woff|woff2|ttf))",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
+      {
+        // /media/<id> proxies raw backend images/videos without a file extension.
+        // Prevent crawlers from indexing /media/<id> URLs as standalone pages (E-05).
+        source: "/media/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      },
     ];
   },
 
@@ -278,10 +284,6 @@ const nextConfig: NextConfig = {
       {
         source: `/uploads/:path*`,
         destination: `${resolvedBackendUrl}/uploads/:path*`,
-      },
-      {
-        source: `/media/:path*`,
-        destination: `${resolvedBackendUrl}/media/:path*`,
       },
     ];
   },

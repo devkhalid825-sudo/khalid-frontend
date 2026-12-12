@@ -5,6 +5,7 @@ import { STUDIO_PHOTO_FAQ } from '@/data/studioPhotographyFaq';
 import { buildMetadata, buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema, buildVideoObjectSchema } from '@/lib/seo';
 import BlogArticle from '@/components/BlogArticle';
 import { MultiJsonLd } from '@/components/seo/JsonLd';
+import { extractEmbeddedJsonLd } from '@/utils/cmsHtml';
 
 import dynamic from 'next/dynamic';
 
@@ -1115,10 +1116,11 @@ function staticArticleSchemas(slugStr, meta) {
   const authorSchema = {
     '@context': 'https://schema.org',
     '@type': 'Person',
+    '@id': `${SITE_URL}/#author-bilal-lania`,
     name: 'Bilal Lania',
     jobTitle: 'Founder & Creative Director',
-    worksFor: { '@type': 'Organization', name: 'Elipse Studio', url: SITE_URL },
-    url: SITE_URL,
+    worksFor: { '@id': `${SITE_URL}/#organization` },
+    url: `${SITE_URL}/about`,
     description: 'Founder and Creative Director of Elipse Studio specializing in 3D interactive configurators, Unreal Engine 5 pixel streaming, WebGL, and enterprise spatial computing.',
   };
 
@@ -1541,6 +1543,10 @@ function staticArticleSchemas(slugStr, meta) {
     ];
   }
 
+  if (extraSchemas.includes(authorSchema)) {
+    schema.author = { '@id': authorSchema['@id'] };
+  }
+
   return [schema, breadcrumb, ...extraSchemas].filter(Boolean);
 }
 
@@ -1583,7 +1589,8 @@ function apiArticleSchemas(slugStr, data) {
     { name: 'Blog', url: '/blog' },
     { name: blogTitle, url: `/blog/${slugStr}` },
   ]);
-  return { blogTitle, description, image, schemas: [schema, breadcrumb] };
+  const embeddedSchemas = extractEmbeddedJsonLd(data.content);
+  return { blogTitle, description, image, schemas: [schema, breadcrumb, ...embeddedSchemas] };
 }
 
 // Shorter, keyword-led <title>s (Nov 2026 SEO audit). Keyed by the canonical
@@ -1659,7 +1666,7 @@ export default async function Page({ params }) {
     const meta = staticArticleMetadata[slugStr] || staticArticleMetadata[apiSlug];
     return (
       <div className="hardcoded-article">
-        {meta && <MultiJsonLd schemas={staticArticleSchemas(slugStr, meta)} />}
+        {meta && <MultiJsonLd schemas={staticArticleSchemas(slugStr, meta)} articleType="BlogPosting" />}
         <StaticArticle hideThemeToggle={true} />
       </div>
     );
@@ -1670,7 +1677,7 @@ export default async function Page({ params }) {
   const { schemas } = apiArticleSchemas(slugStr, data);
   return (
     <>
-      <MultiJsonLd schemas={schemas} />
+      <MultiJsonLd schemas={schemas} articleType="BlogPosting" />
       <BlogArticle slug={apiSlug} canonicalSlug={slugStr} initialData={data} showMidArticleCta={true} />
     </>
   );

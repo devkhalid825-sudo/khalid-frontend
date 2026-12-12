@@ -17,15 +17,7 @@ function industrySchemas(slug, industry, description) {
     '@type': 'Service',
     name: industry.hero?.h1 || `${industry.title} Solutions`,
     provider: {
-      '@type': 'Organization',
-      name: 'Elipse Studio',
-      url: SITE_URL,
-      logo: `${SITE_URL}/assets/actuallogo.webp`,
-      foundingDate: '2021',
-      sameAs: [
-        'https://www.linkedin.com/company/elipse-studio',
-        'https://www.instagram.com/elipsestudio',
-      ],
+      '@id': `${SITE_URL}/#organization`,
     },
     areaServed: [
       { '@type': 'Country', name: 'United Arab Emirates' },

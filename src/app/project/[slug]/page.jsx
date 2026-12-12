@@ -36,8 +36,7 @@ function staticProjectSchemas(slug, staticProject) {
     url: `${SITE_URL}/project/${slug}`,
     ...(staticImg ? { image: staticImg } : {}),
     creator: {
-      '@type': 'Organization',
-      name: 'Elipse Studio',
+      '@id': `${SITE_URL}/#organization`,
     },
   };
   const breadcrumb = {
@@ -97,8 +96,7 @@ function apiProjectSchemas(slug, data) {
     ...(projectImage ? { image: projectImage } : {}),
     ...(targetKeywords ? { keywords: targetKeywords } : {}),
     creator: {
-      '@type': 'Organization',
-      name: 'Elipse Studio',
+      '@id': `${SITE_URL}/#organization`,
     },
   };
 
@@ -135,8 +133,21 @@ function apiProjectSchemas(slug, data) {
     }
   }
 
+  const hasCreativeWork = (node) => {
+    if (!node || typeof node !== 'object') return false;
+    if (Array.isArray(node)) return node.some(hasCreativeWork);
+    if (Array.isArray(node['@graph'])) return node['@graph'].some(hasCreativeWork);
+    const types = [].concat(node['@type'] || []);
+    return types.includes('CreativeWork');
+  };
+
   if (customParsed) {
     schemas.push(customParsed);
+    // If CMS customSchema only provides FAQPage (e.g. bean-trailer-3d-builder),
+    // still include the CreativeWork node so the graph stays complete.
+    if (!hasCreativeWork(customParsed)) {
+      schemas.push(defaultSchema);
+    }
   } else {
     schemas.push(defaultSchema);
   }

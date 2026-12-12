@@ -1,9 +1,21 @@
 // Clean-up for HTML written in the CMS editor before it is rendered inside a page.
-// The page already provides its own <h1> and its own Article / BreadcrumbList
-// structured data, so copies pasted into the body would duplicate them.
+// The page already provides its own <h1> and its own single JSON-LD @graph, so copies
+// pasted into the CMS body would duplicate them or emit multiple JSON-LD script blocks.
 
-// Types the page template already emits itself.
-const PAGE_LEVEL_TYPES = new Set(['Article', 'BlogPosting', 'NewsArticle', 'BreadcrumbList', 'WebPage']);
+// Page-level types the route template already generates cleanly.
+const PAGE_LEVEL_TYPES = new Set([
+  'Article',
+  'BlogPosting',
+  'NewsArticle',
+  'BreadcrumbList',
+  'WebPage',
+  'WebSite',
+  'Organization',
+  'LocalBusiness',
+  'ProfessionalService',
+]);
+
+const JSON_LD_SCRIPT_RE = /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
 
 const typesOf = (node) => (node && typeof node === 'object' ? [].concat(node['@type'] || []) : []);
 const isPageLevel = (node) => typesOf(node).some((t) => PAGE_LEVEL_TYPES.has(t));
@@ -14,37 +26,43 @@ export function demoteH1(html) {
   return html.replace(/<h1(?=[\s>])/gi, '<h2').replace(/<\/h1>/gi, '</h2>');
 }
 
-// Drops page-level nodes (Article, BreadcrumbList...) from JSON-LD blocks embedded
-// in the body, keeping anything else (e.g. a FAQPage). Unparseable blocks are left alone.
+// Extracts non-page-level structured data nodes (e.g. FAQPage, VideoObject) from CMS HTML
+// so the server route can merge them into the page's single JSON-LD @graph.
+export function extractEmbeddedJsonLd(html) {
+  if (!html || typeof html !== 'string') return [];
+  const extracted = [];
+  const collect = (node) => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) {
+      node.forEach(collect);
+      return;
+    }
+    if (Array.isArray(node['@graph'])) {
+      node['@graph'].forEach(collect);
+      return;
+    }
+    if (!isPageLevel(node) && typesOf(node).length > 0) {
+      extracted.push(node);
+    }
+  };
+
+  for (const match of html.matchAll(JSON_LD_SCRIPT_RE)) {
+    try {
+      const parsed = JSON.parse(match[1].trim());
+      collect(parsed);
+    } catch {
+      // Ignore malformed JSON-LD pasted in CMS body
+    }
+  }
+  return extracted;
+}
+
+// Removes all embedded JSON-LD script blocks from rendered CMS HTML so the page never
+// outputs duplicate or stray <script type="application/ld+json"> tags in the body.
+// Valid FAQ/extra nodes are extracted server-side via extractEmbeddedJsonLd() instead.
 export function stripEmbeddedPageSchema(html) {
   if (!html || typeof html !== 'string') return html;
-  return html.replace(
-    /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
-    (match, body) => {
-      let data;
-      try {
-        data = JSON.parse(body.trim());
-      } catch {
-        return match;
-      }
-      let kept;
-      if (Array.isArray(data)) {
-        kept = data.filter((n) => !isPageLevel(n));
-        if (kept.length === data.length) return match;
-        if (kept.length === 0) return '';
-      } else if (data && Array.isArray(data['@graph'])) {
-        const graph = data['@graph'].filter((n) => !isPageLevel(n));
-        if (graph.length === data['@graph'].length) return match;
-        if (graph.length === 0) return '';
-        kept = { ...data, '@graph': graph };
-      } else if (isPageLevel(data)) {
-        return '';
-      } else {
-        return match;
-      }
-      return `<script type="application/ld+json">${JSON.stringify(kept).replace(/</g, '\\u003c')}</script>`;
-    }
-  );
+  return html.replace(JSON_LD_SCRIPT_RE, '');
 }
 
 export const cleanCmsHtml = (html) => demoteH1(stripEmbeddedPageSchema(html));

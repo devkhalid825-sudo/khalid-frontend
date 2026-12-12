@@ -2,18 +2,26 @@ import { SITE_URL } from '@/utils/api';
 
 const SITE_NAME = 'Elipse Studio';
 
+// Canonical site-wide entities included once in every page's single JSON-LD @graph.
+// Kept to Organization (#organization) + WebSite (#website) so they never collide with
+// page-specific Service, WebPage, BreadcrumbList, BlogPosting, CreativeWork, or FAQPage nodes.
 export const SITE_SCHEMA = [
   {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+    '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
     name: SITE_NAME,
     url: SITE_URL,
-    logo: `${SITE_URL}/assets/actuallogo.webp`,
+    logo: {
+      '@type': 'ImageObject',
+      '@id': `${SITE_URL}/#logo`,
+      url: `${SITE_URL}/assets/actuallogo.webp`,
+    },
     image: `${SITE_URL}/assets/actuallogo.webp`,
     description:
       'Creatively led technology studio specializing in 3D rendering, walkthrough animation, interactive configurators, and immersive AR/VR experiences for property developers and brands worldwide.',
     foundingDate: '2021',
+    email: 'info@elipsestudio.com',
+    telephone: '+1-630-297-0428',
     address: {
       '@type': 'PostalAddress',
       streetAddress: '1812 McCormick Ln',
@@ -30,53 +38,19 @@ export const SITE_SCHEMA = [
       { '@type': 'Country', name: 'Canada' },
       { '@type': 'Country', name: 'Australia' },
     ],
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'customer service',
-      email: 'info@elipsestudio.com',
-      availableLanguage: ['English', 'Arabic', 'Urdu'],
-    },
-    sameAs: [
-      'https://www.linkedin.com/company/elipse-studioo',
-      'https://www.instagram.com/elipse_studio/',
-      'https://www.facebook.com/elipsestudio',
-      'https://www.youtube.com/@officialelipsestudio',
-      'https://www.tiktok.com/@elipse_studio?lang=en',
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer service',
+        email: 'info@elipsestudio.com',
+        availableLanguage: ['English', 'Arabic', 'Urdu'],
+      },
+      {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        url: `${SITE_URL}/contact`,
+      },
     ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    '@id': `${SITE_URL}/#service`,
-    name: 'Architectural Visualization & 3D Rendering Services',
-    provider: { '@id': `${SITE_URL}/#organization` },
-    areaServed: ['UAE', 'Saudi Arabia', 'USA', 'UK', 'Canada', 'Australia'],
-    serviceType: [
-      '3D Rendering',
-      'Architectural Walkthrough',
-      'Interactive Configurator',
-      'VR AR Experience',
-      'Product Animation',
-    ],
-    description:
-      'Premium 3D visualization, walkthrough animation, interactive web configurators, and immersive AR/VR experiences for property developers and global brands.',
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': `${SITE_URL}/#website`,
-    name: SITE_NAME,
-    url: `${SITE_URL}/`,
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    '@id': `${SITE_URL}/#professional-service`,
-    name: SITE_NAME,
-    url: SITE_URL,
-    description:
-      'Global immersive agency — WebGL 3D configurators, industrial 3D animation, architectural visualization, and Unreal Engine 5 development.',
-    areaServed: ['US', 'GB', 'AE', 'SA', 'AU'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Immersive Technology Services',
@@ -93,8 +67,8 @@ export const SITE_SCHEMA = [
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Industrial 3D Animation',
-            url: `${SITE_URL}/blog/industrial-animation`,
+            name: '3D Animation & CGI Production',
+            url: `${SITE_URL}/services/3d-animation`,
           },
         },
         {
@@ -109,8 +83,8 @@ export const SITE_SCHEMA = [
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Unreal Engine 5 Development',
-            url: `${SITE_URL}/services/unreal-engine-development`,
+            name: '3D Product Visualization',
+            url: `${SITE_URL}/services/3d-product-visualization`,
           },
         },
         {
@@ -131,20 +105,35 @@ export const SITE_SCHEMA = [
         },
       ],
     },
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'Sales',
-      url: `${SITE_URL}/contact`,
-    },
+    sameAs: [
+      'https://www.linkedin.com/company/elipse-studioo',
+      'https://www.instagram.com/elipse_studio/',
+      'https://www.facebook.com/elipsestudio',
+      'https://www.youtube.com/@officialelipsestudio',
+      'https://www.tiktok.com/@elipse_studio?lang=en',
+    ],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    name: SITE_NAME,
+    url: `${SITE_URL}/`,
+    publisher: { '@id': `${SITE_URL}/#organization` },
   },
 ];
-// Note: WebPage and BreadcrumbList are page-specific (they describe a single
-// URL), so they are NOT included here — a copy of the homepage's WebPage/
-// Breadcrumb rendered on every page would tell Google every page IS the
-// homepage. Each page renders its own via buildMetadata's schema/breadcrumb
-// and <MultiJsonLd> in its page component.
+
+function toIsoDate(value) {
+  if (!value) return undefined;
+  const str = String(value).trim();
+  if (!str) return undefined;
+  if (/^\d{4}-\d{2}-\d{2}(T.*)?$/.test(str)) return str;
+  const parsed = new Date(str);
+  if (Number.isNaN(parsed.getTime())) return undefined;
+  return parsed.toISOString().slice(0, 10);
+}
 
 export function buildBreadcrumbSchema(items) {
+  if (!Array.isArray(items) || items.length === 0) return null;
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -157,26 +146,33 @@ export function buildBreadcrumbSchema(items) {
   };
 }
 
-export function buildArticleSchema({ title, description, image, publishedAt, updatedAt, slug }) {
+export function buildArticleSchema({ title, description, image, publishedAt, updatedAt, slug, author }) {
+  const pubDate = toIsoDate(publishedAt) || '2026-01-01';
+  const modDate = toIsoDate(updatedAt) || pubDate;
+  const url = `${SITE_URL}/blog/${slug}`;
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
+    '@id': `${url}#article`,
     headline: title,
     description: description,
+    url,
     image: image ? (image.startsWith('http') ? image : `${SITE_URL}${image}`) : `${SITE_URL}/assets/actuallogo.webp`,
-    datePublished: publishedAt || new Date().toISOString(),
-    dateModified: updatedAt || publishedAt || new Date().toISOString(),
+    datePublished: pubDate,
+    dateModified: modDate,
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `${SITE_URL}/blog/${slug}`,
+      '@id': url,
     },
-    author: {
+    author: author || {
       '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
       url: SITE_URL,
     },
     publisher: {
       '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
       logo: {
         '@type': 'ImageObject',
@@ -188,17 +184,26 @@ export function buildArticleSchema({ title, description, image, publishedAt, upd
 
 export function buildFaqSchema(faqItems) {
   if (!faqItems || !Array.isArray(faqItems) || faqItems.length === 0) return null;
+  const entities = faqItems
+    .map((item) => {
+      const name = String(item?.q || item?.question || '').trim();
+      const text = String(item?.a || item?.answer || '').trim();
+      if (!name || !text) return null;
+      return {
+        '@type': 'Question',
+        name,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text,
+        },
+      };
+    })
+    .filter(Boolean);
+  if (entities.length === 0) return null;
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqItems.map((item) => ({
-      '@type': 'Question',
-      name: item.q || item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.a || item.answer,
-      },
-    })),
+    mainEntity: entities,
   };
 }
 
@@ -210,10 +215,11 @@ export function buildVideoObjectSchema({ name, description, thumbnailUrl, upload
     name: name || 'Elipse Studio Video',
     description: description || name || '3D visualization and immersive solutions by Elipse Studio',
     thumbnailUrl: thumbnailUrl || 'https://img.youtube.com/vi/aXGkn51OToA/maxresdefault.jpg',
-    uploadDate: uploadDate || '2024-01-01',
+    uploadDate: toIsoDate(uploadDate) || '2024-01-01',
     embedUrl: embedUrl,
     publisher: {
       '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
       name: SITE_NAME,
       logo: {
         '@type': 'ImageObject',

@@ -2,7 +2,6 @@ import localFont from 'next/font/local';
 import Script from 'next/script';
 import './globals.css';
 import { SITE_URL } from '@/utils/api';
-import { SITE_SCHEMA } from '@/seo/schemas';
 import SiteShell from '@/components/SiteShell';
 
 // Self-hosted: next/font/google fails the Turbopack build whenever Google
@@ -196,10 +195,6 @@ export default function RootLayout({ children }) {
               })();
             `,
           }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_SCHEMA) }}
         />
       </head>
       <body className="antialiased bg-black text-white transition-colors duration-300" suppressHydrationWarning>

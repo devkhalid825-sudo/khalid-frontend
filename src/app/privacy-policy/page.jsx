@@ -1,6 +1,22 @@
 import LegalPage from '@/components/legal/LegalPage';
-import { buildMetadata } from '@/lib/seo';
+import { MultiJsonLd } from '@/components/seo/JsonLd';
+import { buildMetadata, buildBreadcrumbSchema } from '@/lib/seo';
 import { SITE_URL } from '@/utils/api';
+
+const PAGE_URL = `${SITE_URL}/privacy-policy`;
+const pageSchema = {
+  '@type': 'WebPage',
+  '@id': `${PAGE_URL}#webpage`,
+  url: PAGE_URL,
+  name: 'Privacy Policy & Data Protection | Elipse Studio',
+  description:
+    'Learn how Elipse Studio collects, protects, and manages client data, CAD assets, and website information in accordance with international privacy laws.',
+  isPartOf: { '@id': `${SITE_URL}/#website` },
+};
+const breadcrumb = buildBreadcrumbSchema([
+  { name: 'Home', url: '/' },
+  { name: 'Privacy Policy', url: '/privacy-policy' },
+]);
 
 export function generateMetadata() {
   return buildMetadata({
@@ -149,7 +165,9 @@ const sections = [
 
 export default function Page() {
   return (
-    <LegalPage
+    <>
+      <MultiJsonLd schemas={[pageSchema, breadcrumb]} />
+      <LegalPage
       currentPath="/privacy-policy"
       title="Privacy Policy"
       highlights={[
@@ -165,5 +183,6 @@ export default function Page() {
       }
       sections={sections}
     />
+    </>
   );
 }
