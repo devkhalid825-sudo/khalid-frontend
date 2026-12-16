@@ -235,7 +235,8 @@ const AboutPage = () => {
                 transition={{ duration: 0.6, delay: 0.5 }}
                 className="mt-8 text-white/60 text-sm md:text-lg font-light max-w-2xl leading-relaxed"
               >
-                Most dev shops do not understand real-time graphics, and most 3D agencies do not understand e-commerce
+                Elipse Studio (sometimes spelled Ellipse Studio) is a creative technology studio for real-time 3D, AR/VR
+                and CGI. Most dev shops do not understand real-time graphics, and most 3D agencies do not understand e-commerce
                 pipelines or enterprise sales cycles. We built Elipse Studio to bridge game-engine engineering with
                 commercial design, giving global brands 100% ownership of fast, interactive 3D tools that sell products
                 and properties before they exist.

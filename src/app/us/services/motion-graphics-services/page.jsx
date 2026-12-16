@@ -45,7 +45,7 @@ export function generateMetadata() {
     canonical: `${SITE_URL}/us/services/motion-graphics-services`,
     keywords: meta.keywords,
     ogImage: meta.ogImage,
-    ...getRegionalSeoOptions('us'),
+    ...getRegionalSeoOptions('us', 'motion-graphics'),
   });
 }
 

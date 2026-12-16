@@ -150,7 +150,7 @@ const Automotive3dConfiguratorArticle = () => {
               <div className="text-left space-y-4 md:pr-4 px-4 sm:px-0 max-w-md mx-auto md:mx-0 order-2 md:order-1">
                 <FaRegLightbulb className="text-[#2563EB] text-2xl" />
                 <p className="text-neutral-600 text-sm sm:text-base leading-relaxed">
-                  Volvo, BMW, KIA. How our dual-engine framework — browser WebGL for accessories and Unreal Engine 5 Pixel Streaming for full vehicle builds — lifts leads by 40% and invoice value by 28%.
+                  BMW, KIA. How our dual-engine framework — browser WebGL for accessories and Unreal Engine 5 Pixel Streaming for full vehicle builds — lifts leads by 40% and invoice value by 28%.
                 </p>
                 <div className="flex flex-row gap-2 sm:gap-2.5 w-full">
                   <button
@@ -415,7 +415,7 @@ const Automotive3dConfiguratorArticle = () => {
                 </p>
               </div>
               <div className="md:order-2">
-                <Frame src={volvoHero} cap="Volvo S90 photorealistic real-time build experience" alt="Volvo S90 Configurator" />
+                <Frame src={volvoHero} cap="Volvo S90 real-time configurator: internal UE5 benchmark" alt="Volvo S90 Configurator" />
               </div>
             </article>
           </div>

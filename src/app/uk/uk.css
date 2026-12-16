@@ -513,6 +513,7 @@
 .uk-zone .uk-wa-float { position: fixed; bottom: 26px; right: 26px; z-index: 60; width: 54px; height: 54px; border-radius: 50%; background: var(--whatsapp); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0, 0, 0, .4); transition: transform 0.2s ease; }
 .uk-zone .uk-wa-float:hover { transform: scale(1.05); }
 .uk-zone .uk-wa-float svg { width: 26px; height: 26px; fill: #fff; }
+.uk-zone .uk-wa-float { width: auto; gap: 8px; padding: 0 20px 0 16px; border-radius: 999px; color: #fff; font-size: 14px; font-weight: 600; white-space: nowrap; }
 
 /* =========================================================
    FOOTER (faithful port of footer.html / index.html inline)
@@ -780,6 +781,6 @@
   .uk-zone .uk-contact-form { padding: 20px 16px; border-radius: 18px; }
   .uk-zone .uk-contact-submit { flex-direction: column; align-items: stretch; }
   .uk-zone .uk-form-status { text-align: center; }
-  .uk-zone .uk-wa-float { width: 46px; height: 46px; bottom: 16px; right: 16px; }
+  .uk-zone .uk-wa-float { height: 46px; bottom: 16px; right: 16px; padding: 0 16px 0 12px; font-size: 12px; }
   .uk-zone .uk-wa-float svg { width: 22px; height: 22px; }
 }

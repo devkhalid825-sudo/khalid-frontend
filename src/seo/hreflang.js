@@ -15,7 +15,7 @@ export const REGION_OG_LOCALES = {
  * Regional-only pages without a true cross-region match are intentionally omitted
  * rather than pointed to non-equivalent URLs.
  */
-const CLUSTER_ROUTES = {
+export const CLUSTER_ROUTES = {
   'services-hub': {
     'x-default': '/services',
     'en-US': '/us/services',
@@ -51,6 +51,9 @@ const CLUSTER_ROUTES = {
     'en-US': '/us/services/virtual-reality-development',
     'en-GB': '/uk/services/virtual-reality-development',
     'en-AU': '/au/services/virtual-reality-development',
+  },
+  'motion-graphics': {
+    'en-US': '/us/services/motion-graphics-services',
   },
   'ar-development': {
     'x-default': '/services/ar-development',

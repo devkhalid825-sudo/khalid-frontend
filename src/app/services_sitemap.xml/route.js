@@ -12,7 +12,6 @@ export async function GET() {
     '/3d-product-visualization',
     '/cinematic-3d-product-commercial-visuals',
     '/3d-product-configurators',
-    '/interactive-3d-web-product-configurators',
     '/interactive-web-experiences',
     '/vr-development',
     '/ar-development',

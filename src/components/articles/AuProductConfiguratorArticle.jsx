@@ -407,7 +407,7 @@ const AuProductConfiguratorArticle = () => {
               <div className="md:order-2">
                 <Frame
                   src={volvoHero}
-                  cap="Volvo S90 photorealistic real-time build experience — high-ticket configuration at 60 FPS"
+                  cap="Volvo S90 real-time configurator: internal UE5 benchmark"
                   alt="Volvo S90 3D Configurator"
                 />
               </div>

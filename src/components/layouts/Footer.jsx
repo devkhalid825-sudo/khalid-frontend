@@ -7,6 +7,8 @@ import { apiCall, getImgSrc } from '@/utils/api';
 
 import logo from '@/assets/images/Elipse2.webp';
 
+import LocaleSwitcher from '@/components/LocaleSwitcher';
+import { usePathname } from 'next/navigation';
 import { trackEmailSignup } from '@/components/analytics/tracking';
 const FooterColumn = ({ title, sectionKey, as: Tag = 'div', ariaLabel, isOpen, onToggle, alwaysOpen = false, children }) => {
   if (alwaysOpen) {
@@ -55,6 +57,7 @@ const FooterColumn = ({ title, sectionKey, as: Tag = 'div', ariaLabel, isOpen, o
 };
 
 const Footer = () => {
+  const hidePkNumbers = /^\/(uk|au)(\/|$)/.test(usePathname() || '');
   const [footerEmail, setFooterEmail] = useState('');
   const [status, setStatus] = useState('');
   const [openSections, setOpenSections] = useState({});
@@ -311,22 +314,28 @@ const Footer = () => {
                     </span>
                     <p className="footer-office-text leading-relaxed">House no A-08, near Wasim Bagh,</p>
                     <p className="footer-office-text leading-relaxed">Block 13D-3, Gulshan-e-Iqbal, 75300</p>
-                    <div className="pt-0.5 flex flex-col space-y-1">
-                      <a
-                        data-track-id="footer-phone-pk-1"
-                        href="tel:+923471245257"
-                        className="hover:text-white transition-colors footer-office-link"
-                      >
-                        +92 347 1245257
+                    {hidePkNumbers ? (
+                      <a data-track-id="footer-whatsapp-pk" href="https://wa.me/923471245257" target="_blank" rel="noopener noreferrer" className="inline-block pt-0.5 hover:text-white transition-colors footer-office-link">
+                        Message us
                       </a>
-                      <a
-                        data-track-id="footer-phone-pk-2"
-                        href="tel:+923323141556"
-                        className="hover:text-white transition-colors footer-office-link"
-                      >
-                        +92 332 3141556
-                      </a>
-                    </div>
+                    ) : (
+                      <div className="pt-0.5 flex flex-col space-y-1">
+                        <a
+                          data-track-id="footer-phone-pk-1"
+                          href="tel:+923471245257"
+                          className="hover:text-white transition-colors footer-office-link"
+                        >
+                          +92 347 1245257
+                        </a>
+                        <a
+                          data-track-id="footer-phone-pk-2"
+                          href="tel:+923323141556"
+                          className="hover:text-white transition-colors footer-office-link"
+                        >
+                          +92 332 3141556
+                        </a>
+                      </div>
+                    )}
                   </div>
 
                   {/* Email */}
@@ -389,6 +398,8 @@ const Footer = () => {
             </button>
           </div>
         </div>
+
+        <LocaleSwitcher className="mt-8 text-white/60" />
 
         <div className="border-t border-white/10 mt-8 mb-8 w-full footer-divider"></div>
 

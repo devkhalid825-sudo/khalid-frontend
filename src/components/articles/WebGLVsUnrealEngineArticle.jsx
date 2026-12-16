@@ -473,7 +473,7 @@ const WebGLVsUnrealEngineArticle = () => {
                 <div className="md:order-2">
                   <Frame
                     src={volvoHero}
-                    cap="Unreal Engine 5 Configurator — Volvo S90"
+                    cap="Volvo S90: internal UE5 benchmark"
                     alt="Unreal Engine 5 automotive 3D configurator with photorealistic lighting and dynamic reflections"
                     actionLink="https://www.behance.net/gallery/249430145/Volvo-Cars-Configurator"
                     actionText="View on Behance"

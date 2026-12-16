@@ -303,7 +303,7 @@ const Enterprise3dConfiguratorArticle = () => {
                 A customer changes a finish, rotates the product, and selects a component. Behind that simple interaction sits a strategic choice: render directly in the browser via WebGL/WebGPU, or stream frames from a remote cloud GPU cluster?
               </p>
               <p className="text-xs sm:text-sm md:text-base text-zinc-600 leading-relaxed font-sans">
-                At Elipse Studio, our production work spans both paradigms: browser-native builds below 2 MB (BMW Steering Wheel & Cap Configurator) and Unreal Engine 5 cloud-streamed showrooms (Volvo S90). Here is the decision matrix for engineering leaders in 2026.
+                At Elipse Studio, our production work spans both paradigms: browser-native builds below 2 MB (BMW Steering Wheel & Cap Configurator) and Unreal Engine 5 cloud-streamed showrooms (an internal Volvo S90 UE5 benchmark). Here is the decision matrix for engineering leaders in 2026.
               </p>
             </div>
           </div>
@@ -1082,7 +1082,7 @@ const Enterprise3dConfiguratorArticle = () => {
                 Elipse Studio
               </div>
               <p className="text-[11px] sm:text-xs text-zinc-500 max-w-md mx-auto leading-relaxed font-sans">
-                Elipse Studio develops browser-native WebGL / Three.js 3D configurators, PlayCanvas applications, and Unreal Engine 5 cloud-streamed spatial experiences for global brands including Volvo, BMW, and Jetour.
+                Elipse Studio develops browser-native WebGL / Three.js 3D configurators, PlayCanvas applications, and Unreal Engine 5 cloud-streamed spatial experiences for global brands including BMW and Jetour.
               </p>
             </div>
 

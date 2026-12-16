@@ -270,7 +270,7 @@ const staticPosts = [
     {
         id: 'static-unreal-engine-pixel-streaming-vs-standalone-build-2026',
         title: 'Unreal Engine 5 Cloud Pixel Streaming vs Standalone Offline Builds: Choosing the Right Delivery Model for Trade Shows & Enterprise Sales',
-        excerpt: 'Why venue Wi-Fi breaks pixel streaming, when .exe and Mac builds win, cloud GPU vs hardware break-even, and the one-codebase hybrid model — with French Bee, Bean Trailer and Volvo S90 deployments.',
+        excerpt: 'Why venue Wi-Fi breaks pixel streaming, when .exe and Mac builds win, cloud GPU vs hardware break-even, and the one-codebase hybrid model — with French Bee and Bean Trailer deployments and an internal Volvo S90 UE5 benchmark.',
         image: bean4,
         date: 'NOVEMBER 18, 2026',
         category: 'Unreal Engine 5 Deployment',
@@ -405,7 +405,7 @@ const staticPosts = [
     {
         id: 'static-automotive-3d-configurator-2026',
         title: 'Automotive 3D Configurators: How Next-Gen Car Visualizers Drive Dealership Foot Traffic and Online Reservations (2026 Benchmark)',
-        excerpt: 'Volvo, BMW, KIA. See how our dual-engine automotive configurator framework — browser WebGL for accessories and Unreal Engine 5 Pixel Streaming for full vehicle builds — increases lead generation by 40% and average invoice value by 28%.',
+        excerpt: 'BMW, KIA. See how our dual-engine automotive configurator framework — browser WebGL for accessories and Unreal Engine 5 Pixel Streaming for full vehicle builds — increases lead generation by 40% and average invoice value by 28%.',
         image: volveImg,
         date: 'OCTOBER 12, 2026',
         category: 'Automotive 3D',

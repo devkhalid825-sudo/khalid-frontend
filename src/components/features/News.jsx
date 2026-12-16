@@ -160,7 +160,7 @@ const News = ({ initialBlogs = null }) => {
         image: cadWebgl2027Card,
         date: 'DECEMBER 16, 2026',
         category: 'WebGL Engineering',
-        readTime: '10 min read',
+        readTime: '7 min read',
         url: '/blog/cad-to-webgl-optimization-2027',
     },
     {

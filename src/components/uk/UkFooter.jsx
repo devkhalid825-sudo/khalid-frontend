@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import LocaleSwitcher from '@/components/LocaleSwitcher';
 import { FaMapMarkerAlt } from '@/components/ui/Icons';
 
 const IgIcon = () => (
@@ -69,6 +70,8 @@ const UkFooter = () => {
             <a href="https://www.youtube.com/@officialelipsestudio" aria-label="YouTube" target="_blank" rel="noopener"><YtIcon /></a>
           </div>
         </div>
+
+        <LocaleSwitcher className="py-4" />
 
         <div className="footer-bottom">
           <p className="copyright">© {new Date().getFullYear()} Elipse Studio. All rights reserved.</p>

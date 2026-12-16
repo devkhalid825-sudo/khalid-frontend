@@ -9,7 +9,6 @@ import dynamic from 'next/dynamic';
 
 const servicePages = {
   '3d-product-configurators': dynamic(() => import('@/components/services/ProductConfiguratorsPage')),
-  'interactive-3d-web-product-configurators': dynamic(() => import('@/components/services/ProductConfiguratorsPage')),
   'architectural-visualization': dynamic(() => import('@/components/services/ArchitecturalVisualizationPage')),
   'real-time-archviz-spatial-vr-ar': dynamic(() => import('@/components/services/ArchitecturalVisualizationPage')),
   '3d-product-visualization': dynamic(() => import('@/components/services/ProductVisualizationPage')),
@@ -88,13 +87,6 @@ const serviceMeta = {
     ogImage: SERVICE_OG_IMAGES['3d-product-configurators'],
     // A service page, not a product for sale: Product without offers/reviews
     // is flagged as invalid in Search Console.
-    schemaType: 'Service',
-  },
-  'interactive-3d-web-product-configurators': {
-    title: 'Interactive 3D Web & Product Configurators',
-    description: 'Real-time WebGL, PlayCanvas, Three.js, and Unreal Engine interactive tools for automotive, luxury goods, and high-ticket eCommerce brands.',
-    keywords: 'interactive 3d configurator, 3d product configurator, webgl configurator, playcanvas 3d',
-    ogImage: SERVICE_OG_IMAGES['3d-product-configurators'],
     schemaType: 'Service',
   },
   'interactive-web-experiences': {

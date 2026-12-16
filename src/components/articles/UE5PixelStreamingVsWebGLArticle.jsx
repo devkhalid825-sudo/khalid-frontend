@@ -200,7 +200,7 @@ const UE5PixelStreamingVsWebGLArticle = () => {
               <div className="order-2 md:order-1 block text-left space-y-3 sm:space-y-4 md:pr-4 px-4 sm:px-0 max-w-md mx-auto md:mx-0 mt-4 md:mt-0">
                 <FaRegLightbulb className="text-[#2563EB] text-2xl" />
                 <p className="text-neutral-600 text-xs sm:text-sm md:text-base leading-relaxed font-sans">
-                  Every serious enterprise 3D project in 2026 reaches this architectural fork: client-side WebGL or cloud GPU pixel streaming via Unreal Engine 5. A structured decision framework built on our real Volvo, Jetour, and Kia production data.
+                  Every serious enterprise 3D project in 2026 reaches this architectural fork: client-side WebGL or cloud GPU pixel streaming via Unreal Engine 5. A structured decision framework built on our Jetour and Kia production data and an internal Volvo S90 UE5 benchmark.
                 </p>
                 <button
                   onClick={handleScrollToJournal}

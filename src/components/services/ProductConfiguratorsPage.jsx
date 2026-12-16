@@ -57,7 +57,7 @@ const CONFIGURATOR_BUILDS = [
     tags: ['Automotive', 'Car'],
   },
   {
-    title: 'Volvo Vehicle 3D Walkthrough',
+    title: 'Volvo S90 Internal UE5 Benchmark',
     category: 'Vehicle Configurator',
     desc: 'Interactive 3D exterior and interior vehicle customizer with photoreal material switching, camera presets, and real-time lighting.',
     image: volvoImg,
@@ -620,7 +620,7 @@ const ProductConfiguratorsPage = () => {
             <span>Uncompromising Interactive Performance</span>
           </div>
           <h1 className="text-[clamp(1.5rem,4.2vw,3.25rem)] font-bold tracking-tight leading-[1.18] text-white max-w-5xl mx-auto">
-            <span className="block">Custom 3D Product Configurators</span>
+            <span className="block">Custom 3D Product Configurators</span>{' '}
             <span className="block bg-gradient-to-r from-white via-[#8ca8ff] to-[#4169E1] bg-clip-text text-transparent">
               for ECommerce &amp; Web
             </span>

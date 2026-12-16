@@ -10,6 +10,7 @@ import Footer from './layouts/Footer';
 import { useTheme } from '@/components/providers/ThemeProvider';
 import { BACKEND_ORIGIN, toCdnUrl } from '../utils/api';
 import { getMediaKind, getYoutubeEmbedUrl, getYoutubeId, isYoutubeShort, stripVideoHash } from '../utils/projectMedia';
+import LoopingVideo from './LoopingVideo';
 import MidArticleCta from '@/components/blog/MidArticleCta';
 
 import { fixCalendlyUrl, CALENDLY_DEFAULT_URL } from '@/components/analytics/tracking';
@@ -56,12 +57,9 @@ const PublicMediaItem = ({
 
   if (kind === 'video') {
     return (
-      <video
+      <LoopingVideo
         src={resolved}
-        controls
-        playsInline
         preload="metadata"
-        onClick={(e) => e.stopPropagation()}
         onLoadedMetadata={onVideoLoadedMetadata}
         className={videoClassName}
       />
@@ -1600,16 +1598,12 @@ const AhmedFoodLayout = ({
                                   }`}
                               />
                             )}
-                            <video
+                            <LoopingVideo
                               ref={heroVideoRef}
                               key={currentVideoUrl}
                               src={stripVideoHash(currentVideoUrl)}
                               poster={heroPosterUrl}
-                              controls
                               autoPlay
-                              loop
-                              muted
-                              playsInline
                               preload="auto"
                               onLoadedMetadata={(e) => {
                                 const v = e.currentTarget;

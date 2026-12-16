@@ -8,8 +8,9 @@ import { CAD_WEBGL_2027_FAQ } from '../../data/cadToWebgl2027Faq';
 
 import _heroImg from '../../assets/About-page/golf-2.webp';
 import _pipelineImg from '../../assets/About-page/bean-5.webp';
-import _compressImg from '../../assets/ElipseImages/projects/Streeing-1.webp';
-import _streamImg from '../../assets/About-page/golf-3.webp';
+import _compressImg from '../../assets/About-page/shark.webp';
+import _rawCadImg from '../../assets/About-page/newkia.webp';
+import _streamImg from '../../assets/About-page/marine.webp';
 import _ue5Img from '../../assets/About-page/volvo-s90-ue5-paint.webp';
 
 const heroImg = getImgSrc(_heroImg);
@@ -24,13 +25,6 @@ const failRows = [
   { h: 'Every internal part: engine, wiring, brackets', n: 'Only what a buyer can see or open', w: 'Hundreds of MB spent on geometry nobody sees' },
   { h: 'Per-face colors and annotations', n: 'PBR materials with shared textures', w: 'Hundreds of materials and long shader compile stalls' },
   { h: 'Double precision coordinates', n: 'Quantized coordinates', w: 'Larger files and slower uploads' },
-];
-
-const retopoRows = [
-  { k: 'Best for', a: 'Hidden, secondary, and small repeated parts', m: 'Visible shells, curved panels, logos, wheels' },
-  { k: 'Speed', a: 'Minutes per assembly', m: 'Hours per hero part' },
-  { k: 'Main risk', a: 'Collapsed edges, broken holes, noisy shading', m: 'Cost if used on parts that do not need it' },
-  { k: 'Our rule', a: 'Default for everything that is not a hero part', m: 'Only where a buyer will look closely' },
 ];
 
 const stageRows = [
@@ -92,7 +86,7 @@ loader.setKTX2Loader(ktx2);`;
 
 const Code = ({ children }) => (
   <pre className="w-full overflow-x-auto bg-[#0B0D14] text-zinc-100 text-[11px] sm:text-sm leading-relaxed p-4 sm:p-5 my-4">
-    <code className="font-mono">{children}</code>
+    <code className="font-mono" style={{ color: '#E2E8F0', background: 'transparent' }}>{children}</code>
   </pre>
 );
 
@@ -120,7 +114,7 @@ const CadToWebglOptimization2027Article = () => (
     titleRest="How We Shrink 500MB Industrial Files for Fast Browser Configurators"
     subtitle="Tessellation, retopology, compression, streaming and performance budgets"
     byline="By Bilal Lania · Elipse Studio · December 16, 2026"
-    meta="Reading time: 10 minutes · Category: WebGL Engineering, 3D Configurators"
+    meta="Reading time: 7 minutes · Category: WebGL Engineering, 3D Configurators"
     heroImg={heroImg}
     heroAlt="Browser-based 3D golf cart configurator with exterior paint options, built by Elipse Studio"
     marquee={['CAD TO WEBGL', '✦', 'RETOPOLOGY AND BAKING', '✦', 'DRACO VS MESHOPT', '✦', 'KTX2 TEXTURES', '✦', 'LOD STREAMING', '✦']}
@@ -128,10 +122,9 @@ const CadToWebglOptimization2027Article = () => (
     tldr="A raw 500MB STEP assembly cannot run in a browser. It is exact NURBS geometry in thousands of separate bodies, and a phone needs a few hundred thousand triangles and a few hundred draw calls at most."
     tldrExtra={
       <UL items={[
-        'Our pipeline: heal and tessellate the CAD, remove hidden internals, decimate secondary parts, retopologize hero parts by hand, bake normal and ambient occlusion maps, then compress.',
-        'For most configurators we default to Meshopt for geometry and KTX2 for textures, and we test Draco when download size is the only constraint.',
-        'We stream in tiers so the hero shell appears first and options load on demand.',
-        'If a fully optimized model still needs well over 2 million visible triangles, or the brand needs ray-traced fidelity, we move the project to Unreal Engine 5 Pixel Streaming.',
+        'Heal and tessellate the CAD, remove hidden parts, simplify, bake detail into maps, then compress.',
+        'We default to Meshopt and KTX2, and stream the hero shell first.',
+        'Beyond about 2 million visible triangles, or for ray tracing, we move to UE5 Pixel Streaming.',
       ]} />
     }
     snapshotLabel="At a Glance · Mobile Starting Budgets"
@@ -146,27 +139,22 @@ const CadToWebglOptimization2027Article = () => (
     ctaBody2="We tell you what is realistic, which path fits (WebGL or UE5 Pixel Streaming), and what the budget and timeline look like."
     footerLine="elipsestudio.com · CAD to WebGL Optimization & 3D Product Configurators"
   >
-    <Section>
-      <div className="max-w-4xl">
-        <P className="mb-3">
-          Every few weeks a manufacturer sends us the same thing: a SolidWorks or STEP assembly of 300 to 600 MB with a note that says, &quot;Can this go on our website?&quot; The honest answer is yes, but not as it arrived. The file that engineers use to build a machine and the file a buyer needs to configure it share a name and almost nothing else.
-        </P>
-        <P>
-          This guide shows how we close that gap at Elipse Studio. We cover why raw CAD fails, the retopology and bake pipeline we use, how we choose between Draco, Meshopt and KTX2, how we stream in levels, and the budgets and QA checks we hold every project to.
-        </P>
-      </div>
-    </Section>
-
     {/* 01 */}
     <Section>
-      <EntryHead n="01" pill="Raw CAD" title="Why Raw CAD Fails on the Web">
-        <P className="mb-3 max-w-4xl">
-          CAD systems store parts as boundary representations built from NURBS surfaces. A NURBS patch is a mathematical description of a curved surface, so it is exact at any zoom. GPUs do not draw NURBS. They draw triangles, so every surface has to be tessellated: converted into a mesh whose triangle count depends on a tolerance setting.
+      <Split
+        n="01"
+        pill="Raw CAD"
+        title="Why Raw CAD Fails on the Web"
+        intro={<>Manufacturers often send us a 300 to 600 MB SolidWorks or STEP assembly and ask, &quot;Can this go on our website?&quot; Yes, but not as it arrived. Here is how we get it there.</>}
+        frame={<Frame src={getImgSrc(_rawCadImg)} cap="The goal: a product a buyer can open and configure in the browser" alt="Kia Sportage interactive 3D configurator running in a web browser" />}
+      >
+        <P className="mb-4">
+          CAD files store exact NURBS surfaces, but GPUs draw triangles. Engineering exports use tight tolerances, so one assembly can turn into millions of triangles that a product page never needs.
         </P>
-        <P className="max-w-4xl">
-          Engineering exports use tight tolerances, because the goal was accuracy. Tight tolerance on a threaded fastener, a cast housing, or a hose fitting produces triangle counts that make sense for manufacturing and none for a product page.
+        <P>
+          Draw calls matter too: 8,000 bodies can mean 8,000 draw calls per frame, which a mid-range phone cannot absorb. A slow first load loses buyers before they change a single option.
         </P>
-      </EntryHead>
+      </Split>
       <DataTable
         title="CAD file vs browser"
         cols={[
@@ -176,14 +164,6 @@ const CadToWebglOptimization2027Article = () => (
         ]}
         rows={failRows}
       />
-      <H4 className="mt-8">Draw call explosion</H4>
-      <P className="mb-6 max-w-4xl">
-        A draw call is a request from the CPU to the GPU to render one mesh with one material. An assembly with 8,000 bodies can produce 8,000 draw calls per frame. Desktop GPUs absorb some of that, but a mid-range phone spends its entire frame budget on overhead before it shades a single pixel.
-      </P>
-      <H4>Why this hits conversion</H4>
-      <P className="max-w-4xl">
-        A configurator is a sales tool. When the first interactive frame takes too long, buyers on mobile leave before they have changed a single option. We have never seen a heavy first load help a configurator, and we treat load time as a conversion metric, not a technical detail.
-      </P>
     </Section>
 
     {/* 02 */}
@@ -192,38 +172,27 @@ const CadToWebglOptimization2027Article = () => (
         n="02"
         pill="Pipeline"
         title="Our Retopology and Bake Pipeline"
-        intro="This is the sequence we follow on industrial assemblies. The order matters, because the earliest steps remove the most weight for the least visual cost."
+        intro="The order matters: the earliest steps remove the most weight for the least visual cost."
         frame={<Frame src={pipelineImg} cap="The visible shell is what the buyer judges: a trailer configurator in the browser" alt="3D camper trailer model in a browser configurator" />}
       >
         <UL items={[
-          'Import and heal. We import STEP, IGES or native SolidWorks files into a CAD-aware tool, repair gaps and flipped faces, and group parts by role: hero, secondary, hidden.',
-          'Remove what nobody sees. Internal components, interior fasteners, and fully enclosed bodies go. This often removes more than half the geometry before any quality loss.',
-          'Tessellate by part class. We use different tolerances for hero surfaces, secondary parts, and small hardware, instead of one global setting.',
-          'Decimate automatically where it is safe. Fasteners, brackets, and rear or underside parts go through automated decimation with edge protection.',
-          'Retopologize hero parts by hand. Visible shells, curved panels, and branded surfaces get clean quad-based topology that keeps the silhouette and holds shading.',
-          'Bake the detail. We project the high-poly detail onto the low-poly model as normal maps, and add ambient occlusion and curvature maps for depth.',
-          'Check against the CAD reference. We overlay the optimized model on the source at key views to confirm dimensions and silhouettes.',
+          'Import and heal the STEP, IGES or SolidWorks files.',
+          'Remove internal and fully enclosed parts, often more than half the geometry.',
+          'Tessellate with a different tolerance for each part class.',
+          'Decimate fasteners, brackets and underside parts automatically.',
+          'Retopologize visible hero parts by hand.',
+          'Bake normal and ambient occlusion maps.',
+          'Check silhouettes and dimensions against the CAD.',
         ]} />
       </Split>
 
-      <H4>Automated decimation or manual retopology?</H4>
-      <DataTable
-        title="Decimation vs retopology"
-        cols={[
-          { key: 'k', label: 'Factor', span: 2 },
-          { key: 'a', label: 'Automated decimation', span: 5 },
-          { key: 'm', label: 'Manual hero retopology', span: 5 },
-        ]}
-        rows={retopoRows}
-      />
-
       <Delivers label="The Rule That Keeps Mechanical Parts Crisp">
-        A normal map can fake surface detail, but it cannot fake a silhouette. So we spend triangles on outlines, holes, and edges that define the shape, and we bake everything else into textures. Smoothing groups are split at hard edges so bevels do not turn into soft blobs.
+        A normal map can fake surface detail, but it cannot fake a silhouette. So we spend triangles on outlines, holes, and edges that define the shape, and we bake everything else into textures.
       </Delivers>
 
       <H4 className="mt-8">A representative example</H4>
       <P className="max-w-4xl">
-        The figures below show how the weight drops stage by stage on a typical heavy equipment assembly. They are illustrative, because every assembly is different.
+        Illustrative figures for a heavy equipment assembly; every project differs.
       </P>
       <DataTable
         title="Weight by stage (illustrative)"
@@ -242,9 +211,13 @@ const CadToWebglOptimization2027Article = () => (
         n="03"
         pill="Compression"
         title="Compression Standards: Draco vs Meshopt and KTX2"
-        intro="Compression changes three costs, and they are not the same. Download payload decides how long the buyer waits on the network. GPU upload decides how long the model takes to appear after it downloads. CPU decode decides how hard the phone works to unpack the data, which affects battery and frame rate."
-        frame={<Frame src={compressImg} cap="A steering wheel configurator: stock and custom options previewed side by side" alt="3D steering wheel configurator comparing a stock and a custom wheel" />}
-      />
+        intro="Compression affects three things: download time, GPU upload time, and how hard the phone works to decode the data."
+        frame={<Frame src={compressImg} cap="A BYD Shark 6 configurator: colour, accessory and price options in a side panel" alt="BYD Shark 6 3D vehicle configurator with colour and accessory options" />}
+      >
+        <P>
+          Our default for a typical manufacturing configurator is Meshopt for geometry, ETC1S for color maps, and UASTC for normal maps. We switch to Draco when a single large static model has to travel over slow connections, and we always run the comparison on real files before we decide.
+        </P>
+      </Split>
 
       <H4>Geometry: Draco vs Meshopt</H4>
       <DataTable
@@ -259,7 +232,7 @@ const CadToWebglOptimization2027Article = () => (
 
       <H4 className="mt-8">Textures: KTX2 with Basis Universal</H4>
       <P className="max-w-4xl">
-        PNG and JPEG are small to download but expand into full uncompressed pixels in GPU memory. KTX2 with Basis Universal stays compressed on the GPU after a quick transcode to the format the device supports, such as BC7, ASTC, or ETC2. That typically cuts texture memory by about 4 to 8 times, which is what keeps mobile browsers from running out of memory.
+        PNG and JPEG are small to download but expand into full uncompressed pixels in GPU memory. KTX2 with Basis Universal stays compressed on the GPU after a quick transcode to the format the device supports, such as BC7, ASTC, or ETC2. That typically cuts texture memory by about 4 to 8 times.
       </P>
       <DataTable
         title="KTX2 modes"
@@ -272,16 +245,12 @@ const CadToWebglOptimization2027Article = () => (
       />
 
       <P className="mt-6 max-w-4xl">
-        Here is the kind of command sequence we run with glTF Transform, followed by the loader setup in Three.js. Your stack may differ, so use this as a starting point and test on your own assets.
+        A starting point with glTF Transform and Three.js; test it on your own assets.
       </P>
       <Code>{gltfCommands}</Code>
       <Code>{loaderCode}</Code>
-      <P className="mb-6 max-w-4xl">
-        Our default for a typical manufacturing configurator is Meshopt for geometry, ETC1S for color maps, and UASTC for normal maps. We switch to Draco when a single large static model has to travel over slow connections, and we always run the comparison on real files before we decide.
-      </P>
 
       <H4>Official documentation</H4>
-      <P className="mb-3 max-w-4xl">If your engineers want to verify the details, these are the primary sources:</P>
       <UL items={DOCS.map((d) => <Ext key={d.href} href={d.href}>{d.label}</Ext>)} />
     </Section>
 
@@ -291,9 +260,19 @@ const CadToWebglOptimization2027Article = () => (
         n="04"
         pill="Streaming"
         title="LOD Streaming and Material Instancing"
-        intro="Compression makes files smaller. Streaming changes what the buyer waits for. The goal is simple: the first thing a buyer sees should be the product, and everything else can arrive while they look at it."
-        frame={<Frame src={streamImg} cap="Model and option choices in a golf cart configurator, the kind of content that can load on demand" alt="3D golf cart configurator with a model selection panel" />}
-      />
+        intro="The buyer should see the product first. Everything else can arrive while they look at it."
+        frame={<Frame src={streamImg} cap="The entry screen of a boat configurator: show the product first, load the 3D options on demand" alt="Pursuit 288 boat on the water with a View Configurator button" />}
+      >
+        <P className="mb-4">
+          A poster image carries LCP, because a WebGL canvas generally does not count. We swap it out after the first real frame.
+        </P>
+        <UL items={[
+          'Two or three LOD steps for hero parts, switched by screen size.',
+          'GPU instancing for repeated parts such as bolts, wheels and vents.',
+          'One PBR material per finish, with shared textures.',
+          'Content-hashed files with long cache headers and Brotli.',
+        ]} />
+      </Split>
       <DataTable
         title="Streaming tiers"
         cols={[
@@ -303,28 +282,13 @@ const CadToWebglOptimization2027Article = () => (
         ]}
         rows={tierRows}
       />
-      <P className="mb-6 max-w-4xl">
-        A WebGL canvas generally does not count as the largest contentful paint element, so the poster image carries LCP while the canvas boots behind it. We swap the poster out only after the first real frame renders, so the page never shows an empty box.
-      </P>
-      <H4>Level of detail</H4>
-      <P className="mb-6 max-w-4xl">
-        We build two or three LOD steps for hero parts and switch them by screen size, not by raw distance, so a large part far away and a small part nearby are treated sensibly. We add hysteresis to the switch so parts do not flicker at the boundary.
-      </P>
-      <H4>Material and mesh instancing</H4>
-      <UL items={[
-        'Repeated parts such as bolts, wheels, and vents use GPU instancing, so one mesh draws many times in a single call.',
-        'Each finish is one PBR material. Color variants change material parameters or use glTF material variants, instead of duplicating meshes.',
-        'Textures are shared and packed where possible, which cuts both memory and draw calls.',
-        'We compile shaders for likely options while the browser is idle, so the first option click does not stall.',
-        'Files use content-hashed names with long cache headers and Brotli transport, so repeat visits cost almost nothing.',
-      ]} />
     </Section>
 
     {/* 05 */}
     <Section>
       <EntryHead n="05" pill="Budgets & QA" title="Benchmarks, QA Checklist, and When to Switch to UE5">
         <P className="max-w-4xl">
-          These are starting points, not guarantees. We tune them per product, per audience, and per device mix, and we measure on real mid-range phones, not only on desktop.
+          Starting points, not guarantees. We measure on real mid-range phones.
         </P>
       </EntryHead>
       <H4>Starting budgets we hold projects to</H4>
@@ -337,47 +301,38 @@ const CadToWebglOptimization2027Article = () => (
         ]}
         rows={budgetRows}
       />
-      <H4 className="mt-8">QA checklist before launch</H4>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 items-start mt-8">
+        <div>
+      <H4>QA checklist before launch</H4>
       <UL items={[
-        'Compare optimized silhouettes against the CAD reference at six key camera angles.',
-        'Test on at least one older mid-range Android phone and one recent iPhone, on throttled 4G.',
-        'Check every variant for missing parts, z-fighting, and shading seams at hard edges.',
-        'Confirm draw calls and triangle counts in the renderer stats for every option combination.',
-        'Run Lighthouse on the page and confirm the poster is the LCP element.',
-        'Check memory after switching through all options ten times, to catch leaks.',
-        'Verify cache headers and Brotli on all model and texture files.',
+        'Compare silhouettes with the CAD at key camera angles.',
+        'Test a mid-range Android and a recent iPhone on throttled 4G.',
+        'Check every variant for missing parts, z-fighting and shading seams.',
+        'Check draw calls, memory leaks, LCP and cache headers.',
       ]} />
 
       <H4 className="mt-8">When we recommend switching to UE5 Pixel Streaming</H4>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 items-start">
-        <div>
           <P className="mb-3">
-            WebGL is the right answer for most configurators, and it costs less to run. We recommend moving to Unreal Engine 5 Pixel Streaming when one or more of these is true after full optimization:
+            WebGL suits most configurators and costs less to run. We move to UE5 Pixel Streaming when, after full optimization:
           </P>
           <UL items={[
-            'The experience still needs well over 2 million visible triangles to look right.',
-            'The brand requires real-time ray-traced reflections, Nanite-class detail, or complex lighting that WebGL cannot match.',
-            'The product needs physics or simulation that is too heavy for a browser.',
-            'The audience uses devices that cannot hold the mobile budget at the fidelity the brand demands.',
+            'The model still needs well over 2 million visible triangles.',
+            'The brand needs real-time ray tracing or Nanite-class detail.',
+            'Physics or simulation is too heavy for a browser.',
+            'Target devices cannot hold the mobile budget.',
           ]} />
           <P className="mt-3">
-            The trade-off is real. Streaming renders on a cloud GPU, so you pay for hosting per concurrent session and accept some network latency. We model those costs against your expected traffic before we recommend it, and we show you both options side by side.
+            The trade-off is cloud GPU cost per concurrent session and some network latency.
           </P>
         </div>
-        <Frame src={ue5Img} cap="A Volvo S90 Unreal Engine 5 configurator, an example of the fidelity Pixel Streaming serves" alt="Volvo S90 configurator rendered in Unreal Engine 5 with wheel options" />
+        <Frame src={ue5Img} cap="Volvo S90 internal UE5 benchmark, an example of the fidelity Pixel Streaming serves" alt="Volvo S90 configurator rendered in Unreal Engine 5 with wheel options" />
       </div>
     </Section>
 
-    {/* 06 */}
     <Section>
-      <EntryHead n="06" pill="Next Step" title="Next Step: A CAD Feasibility Audit">
-        <P className="mb-3 max-w-4xl">
-          If you have a heavy assembly and want to know what it takes to run in a browser, the fastest route is a CAD feasibility audit. You send us a representative STEP, IGES, or SolidWorks assembly. We tell you what is realistic, which path fits (WebGL or UE5 Pixel Streaming), and what the budget and timeline look like.
-        </P>
-        <P className="max-w-4xl">
-          Explore our <Int href="/us/services/3d-product-configurators">3D product configurator service and request a CAD feasibility audit</Int>. For the broader conversion overview, read our <Int href="/blog/cad-to-webgl-enterprise-3d-optimization-pipeline-2026">2026 guide to CAD to WebGL conversion for enterprise brands</Int>.
-        </P>
-      </EntryHead>
+      <P className="max-w-4xl">
+        Explore our <Int href="/us/services/3d-product-configurators">3D product configurator service and request a CAD feasibility audit</Int>. For the broader view, read our <Int href="/blog/cad-to-webgl-enterprise-3d-optimization-pipeline-2026">2026 guide to CAD to WebGL conversion</Int>.
+      </P>
     </Section>
 
     <FaqBlock items={CAD_WEBGL_2027_FAQ} />

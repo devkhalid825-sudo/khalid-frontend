@@ -334,7 +334,7 @@ const staticArticleMetadata = {
   },
   'unreal-engine-pixel-streaming-vs-standalone-build': {
     title: 'Unreal Engine Pixel Streaming vs Standalone Build: Trade Show & Enterprise Delivery Guide (2026)',
-    description: 'Cloud pixel streaming or standalone .exe / Mac builds for UE5? Venue Wi-Fi limits, air-gapped and training use cases, cloud GPU vs hardware break-even, and the one-codebase hybrid model — with French Bee, Bean Trailer and Volvo S90.',
+    description: 'Cloud pixel streaming or standalone .exe / Mac builds for UE5? Venue Wi-Fi limits, air-gapped and training use cases, cloud GPU vs hardware break-even, and the one-codebase hybrid model — with French Bee, Bean Trailer and an internal Volvo S90 UE5 benchmark.',
     keywords: [
       'unreal engine pixel streaming vs standalone build',
       'trade show 3d configurator offline',
@@ -696,7 +696,7 @@ const staticArticleMetadata = {
   },
   'automotive-3d-configurator-dealership-conversion-2026': {
     title: 'Automotive 3D Configurators: How Real-Time Car Visualizers Drive Dealership Foot Traffic and Online Reservations (2026 Benchmark) | Elipse Studio',
-    description: 'Volvo, BMW, KIA. See how our dual-engine automotive configurator framework — browser WebGL for accessories and Unreal Engine 5 Pixel Streaming for full vehicle builds — increases lead generation by 40% and average invoice value by 28%.',
+    description: 'BMW, KIA. See how our dual-engine automotive configurator framework — browser WebGL for accessories and Unreal Engine 5 Pixel Streaming for full vehicle builds — increases lead generation by 40% and average invoice value by 28%.',
     keywords: [
       'automotive 3d configurator',
       'real-time car configurator web',
@@ -813,7 +813,7 @@ const staticArticleMetadata = {
   },
   'unreal-engine-5-pixel-streaming-vs-webgl-2026': {
     title: 'Unreal Engine 5 Pixel Streaming vs WebGL: The Enterprise Decision Framework for Interactive 3D (2026) | Elipse Studio',
-    description: 'Every enterprise 3D project in 2026 reaches this architectural fork: client-side WebGL or UE5 cloud pixel streaming? AWS GPU costs, WebRTC latency budgets, and conversion benchmarks from BMW and Volvo.',
+    description: 'Every enterprise 3D project in 2026 reaches this architectural fork: client-side WebGL or UE5 cloud pixel streaming? AWS GPU costs, WebRTC latency budgets, and conversion benchmarks from BMW and an internal Volvo S90 UE5 benchmark.',
     keywords: [
       'Unreal Engine 5 Pixel Streaming vs WebGL',
       'WebGL vs Unreal Engine 2026',

@@ -442,7 +442,7 @@ const CadToWebglArticle = () => {
               <div className="md:order-2">
                 <Frame
                   src={volvoHero}
-                  cap="Volvo S90 vehicle configurator — sub-2MB production asset running at 60 FPS"
+                  cap="Volvo S90 vehicle configurator: internal UE5 benchmark"
                   alt="Industrial vehicle WebGL configurator"
                   actionLink="https://legacy.elipsestudio.com/Zeus-Configurator/"
                   actionText="Launch Configurator"

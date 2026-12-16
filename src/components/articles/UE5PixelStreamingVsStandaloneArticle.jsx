@@ -179,7 +179,7 @@ const matrixRows = [
   { scenario: 'International trade show, shared Wi-Fi', model: 'Standalone .exe', reason: 'Network unreliable; quality non-negotiable', precedent: 'Standard for all booth deployments' },
   { scenario: 'Air-gapped defense / SCIF facility', model: 'Standalone .exe only', reason: 'Internet access prohibited by policy', precedent: 'French Bee (network-restricted sites)' },
   { scenario: 'Aviation / aerospace training', model: 'Standalone (VR or desktop)', reason: 'Deterministic input latency', precedent: 'French Bee A350 cabin crew training' },
-  { scenario: 'Global product launch, remote access', model: 'Cloud pixel streaming', reason: 'Geographic reach; no hardware logistics', precedent: 'Volvo S90 multi-market deployment' },
+  { scenario: 'Global product launch, remote access', model: 'Cloud pixel streaming', reason: 'Geographic reach; no hardware logistics', precedent: 'Volvo S90 internal UE5 benchmark' },
   { scenario: 'E-commerce configurator on product page', model: 'Cloud pixel streaming', reason: 'Zero-install; conversion funnel', precedent: 'Bean Trailer configurator' },
   { scenario: 'Automotive dealer network (400+ sites)', model: 'Cloud pixel streaming', reason: 'Central update; no per-site hardware', precedent: 'Configurator-as-a-service model' },
   { scenario: 'Field sales, client facility demos', model: 'Standalone (sales laptop)', reason: 'No dependency on client network', precedent: 'Standard field sales build' },
@@ -501,7 +501,7 @@ const UE5PixelStreamingVsStandaloneArticle = () => {
                   </p>
                   <div className="space-y-2.5 text-xs sm:text-sm">
                     <Check title="Bean Trailer">A premium off-road trailer sold across North America. A multi-gigabyte download would have killed the e-commerce funnel; streaming let buyers enter the configurator within 3 seconds, on any device, then escalate to a guided demo on the same infrastructure.</Check>
-                    <Check title="Volvo S90">Sales teams in multiple regions needed one centrally hosted environment during a launch window. Standalone rollout would have taken weeks; streaming was live across all regions within hours of provisioning.</Check>
+                    <Check title="Volvo S90 (internal UE5 benchmark)">Our own test of one centrally hosted environment that opens in any browser, with no local install to roll out.</Check>
                   </div>
                 </div>
                 <Frame
