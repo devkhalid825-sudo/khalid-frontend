@@ -472,6 +472,9 @@ const CadToWebglArticle = () => {
             <p className="text-zinc-700 font-serif leading-relaxed">
               Book a free 15-minute technical scoping call. Share one product file under NDA and we will assess optimization complexity, confirm mobile performance feasibility, and give you timeline and cost estimates for your specific asset pipeline.
             </p>
+            <p className="text-zinc-700 font-serif leading-relaxed">
+              Want the engineering detail? Read our <Link href="/blog/cad-to-webgl-optimization-2027" className="text-[#2563EB] underline font-medium hover:text-blue-800">2027 technical guide to CAD to WebGL optimization</Link>.
+            </p>
           </div>
           <div className="max-w-2xl mx-auto text-center mt-8">
             <div className="font-serif italic text-2xl text-[#2563EB]">

@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { apiCall, SITE_URL } from '@/utils/api';
 import { PRICING_GUIDE_FAQ } from '@/data/pricingGuideFaq';
 import { STUDIO_PHOTO_FAQ } from '@/data/studioPhotographyFaq';
+import { CAD_WEBGL_2027_FAQ } from '@/data/cadToWebgl2027Faq';
 import { buildMetadata, buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema, buildVideoObjectSchema } from '@/lib/seo';
 import BlogArticle from '@/components/BlogArticle';
 import { MultiJsonLd } from '@/components/seo/JsonLd';
@@ -10,6 +11,7 @@ import { extractEmbeddedJsonLd } from '@/utils/cmsHtml';
 import dynamic from 'next/dynamic';
 
 const staticArticles = {
+  'cad-to-webgl-optimization-2027': dynamic(() => import('@/components/articles/CadToWebglOptimization2027Article')),
   '3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027': dynamic(() => import('@/components/articles/TradeShowKioskOfflineVsCloudArticle')),
   '3d-configurator-lead-generation-progressive-scoping-funnels-2027': dynamic(() => import('@/components/articles/ConfiguratorLeadGenFunnelsArticle')),
   'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027': dynamic(() => import('@/components/articles/GaussianSplattingSiteTwinsArticle')),
@@ -84,6 +86,13 @@ const staticArticles = {
 };
 
 const staticArticleMetadata = {
+  'cad-to-webgl-optimization-2027': {
+    title: 'CAD to WebGL Optimization in 2027 | Elipse Studio',
+    description: 'How we turn 500MB STEP assemblies into fast WebGL configurators: tessellation, retopology, Draco vs Meshopt, KTX2, LOD streaming, and budgets.',
+    keywords: ['CAD to WebGL optimization', 'glTF compression for 3D configurators', 'reduce 3D model file size for web', 'Draco compression vs Meshopt', 'industrial 3D product configurator performance', 'Elipse Studio', 'Bilal Lania'],
+    canonical: `${SITE_URL}/blog/cad-to-webgl-optimization-2027`,
+    ogImage: `${SITE_URL}/assets/blog/cad-to-webgl-golf-cart-configurator.webp`,
+  },
   'interactive-3d-product-visuals-vs-traditional-studio-photography-2027': {
     title: "Interactive 3D Product Visuals vs Studio Photography: 2027 Cost & ROI Guide | Elipse Studio",
     description: 'Studio photography vs interactive 3D product visuals for ecommerce: per-image costs, variant multiplication, WebGL viewer pricing, conversion and return data, and a framework for choosing by catalog size.',
@@ -939,6 +948,7 @@ function staticArticleSchemas(slugStr, meta) {
   const isNewOctober = isInteractive3d || isUkArchViz || isArProduct || isCadToWebgl || isAutomotiveConfigurator || isAuProductConfigurator;
 
   const getPublishedDate = () => {
+    if (slugStr === 'cad-to-webgl-optimization-2027') return '2026-12-16';
     if (slugStr === 'interactive-3d-product-visuals-vs-traditional-studio-photography-2027') return '2026-12-10';
     if (slugStr === '3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027') return '2026-12-09';
     if (slugStr === '3d-configurator-lead-generation-progressive-scoping-funnels-2027') return '2026-12-07';
@@ -1378,6 +1388,8 @@ function staticArticleSchemas(slugStr, meta) {
 
   if (slugStr === '3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027') extraSchemas = [buildFaqSchema(PRICING_GUIDE_FAQ), authorSchema];
   if (slugStr === 'interactive-3d-product-visuals-vs-traditional-studio-photography-2027') extraSchemas = [buildFaqSchema(STUDIO_PHOTO_FAQ), authorSchema];
+
+  if (slugStr === 'cad-to-webgl-optimization-2027') extraSchemas = [buildFaqSchema(CAD_WEBGL_2027_FAQ), authorSchema];
 
   if (slugStr === 'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027') {
     // Must match the FAQ text rendered in GaussianSplattingSiteTwinsArticle.jsx.

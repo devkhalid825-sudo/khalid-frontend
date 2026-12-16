@@ -45,6 +45,7 @@ import autoRestomodCardRaw from '../../assets/About-page/newkia.webp';
 import gsplatCardRaw from '../../assets/ElipseImages/personal/Digital twins.webp';
 import pricingGuideCardRaw from '../../assets/About-page/volvo-s90-ue5-hero.webp';
 import studioPhotoCardRaw from '../../assets/About-page/towel.webp';
+import cadWebgl2027CardRaw from '../../assets/About-page/golf-2.webp';
 import tradeShowCardRaw from '../../assets/About-page/aerospace-booth-hero.webp';
 import leadGenCardRaw from '../../assets/About-page/volvo-s90-ue5-hero.webp';
 
@@ -83,6 +84,7 @@ const gsplatCard = getImgSrc(gsplatCardRaw);
 const leadGenCard = getImgSrc(leadGenCardRaw);
 const pricingGuideCard = getImgSrc(pricingGuideCardRaw);
 const studioPhotoCard = getImgSrc(studioPhotoCardRaw);
+const cadWebgl2027Card = getImgSrc(cadWebgl2027CardRaw);
 const tradeShowCard = getImgSrc(tradeShowCardRaw);
 const matterportCard = getImgSrc(matterportCardRaw);
 const timBarth = getImgSrc(timBarthRaw);
@@ -152,6 +154,15 @@ const News = ({ initialBlogs = null }) => {
   }, []);
 
   const staticPosts = [
+    {
+        id: 'static-cad-to-webgl-optimization-2027',
+        title: 'CAD to WebGL Optimization in 2027: How We Shrink 500MB Industrial Files for Fast Browser Configurators',
+        image: cadWebgl2027Card,
+        date: 'DECEMBER 16, 2026',
+        category: 'WebGL Engineering',
+        readTime: '10 min read',
+        url: '/blog/cad-to-webgl-optimization-2027',
+    },
     {
         id: 'static-interactive-3d-product-visuals-vs-traditional-studio-photography-2027',
         title: "Interactive 3D Product Visuals vs Traditional Studio Shoots: Cost, Variant Scale and WebGL ROI (2027 Buyer's Guide)",
