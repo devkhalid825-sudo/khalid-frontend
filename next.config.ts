@@ -33,6 +33,7 @@ const serviceRedirects = [
   ["/services/architectural-visualization-uae", "/services/architectural-visualization"],
   ["/services/vfx-studio-cgi-effects", "/services/vfx-virtual-production"],
   ["/services/animation-studio-services", "/services/3d-animation"],
+  ["/services/product-animation", "/services/3d-product-visualization"],
 ];
 
 const redirects = [

@@ -16,7 +16,6 @@ export async function GET() {
     '/vr-development',
     '/ar-development',
     '/3d-animation',
-    '/product-animation',
     '/vfx-virtual-production',
     '/virtual-showrooms-digital-twins',
     '/custom-software-development',

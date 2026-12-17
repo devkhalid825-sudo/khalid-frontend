@@ -12,7 +12,7 @@ const schema = {
   '@type': 'CollectionPage',
   name: 'Elipse Studio Portfolio',
   description:
-    'Explore our portfolio of 3D visualization, VR, AR, and interactive configurator projects across industries.',
+    '3D configurators, real-time architectural walkthroughs and CGI campaigns by Elipse Studio. See projects for automotive, property and product brands.',
   url: `${SITE_URL}/portfolio`,
   isPartOf: {
     '@type': 'WebSite',
@@ -33,9 +33,9 @@ const breadcrumb = {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: 'Portfolio — Interactive 3D, ArchViz & CGI | Elipse Studio',
+    title: 'Interactive 3D, ArchViz & CGI Portfolio | Elipse Studio',
     description:
-      'Elipse Studio projects: UE5 automotive configurators, real-time architectural VR walkthroughs, and 4K CGI campaigns.',
+      '3D configurators, real-time architectural walkthroughs and CGI campaigns by Elipse Studio. See projects for automotive, property and product brands.',
     canonical: `${SITE_URL}/portfolio`,
   });
 }

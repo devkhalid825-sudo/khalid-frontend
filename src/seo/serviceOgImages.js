@@ -22,7 +22,6 @@ export const SERVICE_OG_IMAGES = {
   'vr-development': `${site}/assets/tim-barth/Day/01.0000.webp`,
   'ar-development': `${site}/assets/Ar/01 (1).webp`,
   '3d-animation': `${site}/assets/Ahmed-food/jelly/01.webp`,
-  'product-animation': `${site}/assets/ElipseImages/projects/BOAT-CONFIG-OPT.webp`,
   'vfx-virtual-production': `${site}/assets/YPC/V1_15_C0674045.webp`,
   'virtual-showrooms-digital-twins': `${site}/assets/emerled/Living.webp`,
   'custom-software-development': `${site}/assets/costom-software/costom-software.webp`,

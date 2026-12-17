@@ -10,7 +10,6 @@ export const SITE_SCHEMA = [
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
     name: SITE_NAME,
-    alternateName: 'Ellipse Studio',
     url: SITE_URL,
     logo: {
       '@type': 'ImageObject',

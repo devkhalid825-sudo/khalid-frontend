@@ -17,7 +17,6 @@ const servicePages = {
   'vr-development': dynamic(() => import('@/components/services/VrDevelopmentPage')),
   'ar-development': dynamic(() => import('@/components/services/ArDevelopmentPage')),
   '3d-animation': dynamic(() => import('@/components/services/AnimationPage')),
-  'product-animation': dynamic(() => import('@/components/services/ProductAnimationPage')),
   'vfx-virtual-production': dynamic(() => import('@/components/services/VfxVirtualProductionPage')),
   'virtual-showrooms-digital-twins': dynamic(() => import('@/components/services/VirtualShowroomsDigitalTwinsPage')),
   'custom-software-development': dynamic(() => import('@/components/services/CustomSoftwareDevelopmentPage')),
@@ -48,8 +47,8 @@ const serviceMeta = {
   },
   '3d-product-visualization': {
     title: '3D Product Visualization',
-    // Keeps "3D Product Visualization" in the title: /services/3d-animation and
-    // /services/product-animation already target "3D product animation".
+    // Keeps "3D Product Visualization" in the title: /services/3d-animation
+    // already targets "3D product animation".
     seoTitle: '3D Product Visualization & Commercial CGI Studio',
     serviceType: 'CGI & 3D Product Visualization',
     description: 'High-end 3D product rendering, commercial CGI, and anamorphic billboard content for CPG and FMCG brands. Cut production turnaround by 70%. Get a quote.',
@@ -121,15 +120,6 @@ const serviceMeta = {
     title: '3D Animation & Product CGI Studio',
     description: 'Elipse Studio is a commercial 3D animation studio — product CGI, industrial machinery, architectural fly-throughs, and VFX for global brands.',
     keywords: '3d animation, motion graphics, 3d animation services, explainer videos, architectural walkthrough, product animation',
-    ogImage: SERVICE_OG_IMAGES['3d-animation'],
-    schemaType: 'Service',
-  },
-  'product-animation': {
-    title: '3D Product Animation Services',
-    seoTitle: '3D Product Animation Services for Brands',
-    serviceType: '3D Product Animation',
-    description: 'CAD-accurate 3D product animation services for launches, e-commerce, and marketing. Hero films, 360° spins, and exploded views. Start a project.',
-    keywords: '3d product animation, product animation services, product video animation, exploded view animation, 360 product animation, e-commerce product video',
     ogImage: SERVICE_OG_IMAGES['3d-animation'],
     schemaType: 'Service',
   },

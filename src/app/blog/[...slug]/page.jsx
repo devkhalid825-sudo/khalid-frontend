@@ -829,7 +829,7 @@ const staticArticleMetadata = {
   },
   'webgl-vs-unreal-engine-3d-configurator': {
     title: 'WebGL vs Unreal Engine 3D Configurator: Full Comparison',
-    description: 'Compare WebGL and Unreal Engine 3D configurators across graphics fidelity, pixel streaming costs, load speed, and e-commerce checkout integration.',
+    description: 'WebGL or Unreal Engine for your 3D configurator? Compare visual quality, hosting cost, load speed and checkout integration before you build.',
     keywords: [
       'WebGL 3D configurator',
       'Unreal Engine 3D configurator',

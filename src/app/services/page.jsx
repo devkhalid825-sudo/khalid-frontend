@@ -10,7 +10,7 @@ const schema = {
       '@type': 'CollectionPage',
       name: 'Elipse Studio Services',
       description:
-        'From web and mobile to VR, AR, and animation — we build immersive digital experiences that engage audiences and drive results.',
+        '3D product configurators, product animation, walkthroughs and commercial CGI from Elipse Studio, built for manufacturers and brands worldwide.',
       url: `${SITE_URL}/services`,
       mainEntity: {
         '@type': 'ItemList',
@@ -23,15 +23,14 @@ const schema = {
           { '@type': 'ListItem', position: 5, name: 'VR Development', url: `${SITE_URL}/services/vr-development` },
           { '@type': 'ListItem', position: 6, name: 'AR Development', url: `${SITE_URL}/services/ar-development` },
           { '@type': 'ListItem', position: 7, name: '3D Animation', url: `${SITE_URL}/services/3d-animation` },
-          { '@type': 'ListItem', position: 8, name: '3D Product Animation', url: `${SITE_URL}/services/product-animation` },
-          { '@type': 'ListItem', position: 9, name: 'VFX & Virtual Production', url: `${SITE_URL}/services/vfx-virtual-production` },
-          { '@type': 'ListItem', position: 10, name: 'Virtual Showrooms & Digital Twins', url: `${SITE_URL}/services/virtual-showrooms-digital-twins` },
-          { '@type': 'ListItem', position: 11, name: 'Custom Software Development', url: `${SITE_URL}/services/custom-software-development` },
-          { '@type': 'ListItem', position: 12, name: 'Website Development', url: `${SITE_URL}/services/website-development` },
-          { '@type': 'ListItem', position: 13, name: 'Mobile App Development', url: `${SITE_URL}/services/mobile-app-development` },
-          { '@type': 'ListItem', position: 14, name: 'Creative Services', url: `${SITE_URL}/services/creative-services` },
-          { '@type': 'ListItem', position: 15, name: 'Enterprise Solutions', url: `${SITE_URL}/services/enterprise-solutions` },
-          { '@type': 'ListItem', position: 16, name: 'Marketing', url: `${SITE_URL}/services/marketing` },
+          { '@type': 'ListItem', position: 8, name: 'VFX & Virtual Production', url: `${SITE_URL}/services/vfx-virtual-production` },
+          { '@type': 'ListItem', position: 9, name: 'Virtual Showrooms & Digital Twins', url: `${SITE_URL}/services/virtual-showrooms-digital-twins` },
+          { '@type': 'ListItem', position: 10, name: 'Custom Software Development', url: `${SITE_URL}/services/custom-software-development` },
+          { '@type': 'ListItem', position: 11, name: 'Website Development', url: `${SITE_URL}/services/website-development` },
+          { '@type': 'ListItem', position: 12, name: 'Mobile App Development', url: `${SITE_URL}/services/mobile-app-development` },
+          { '@type': 'ListItem', position: 13, name: 'Creative Services', url: `${SITE_URL}/services/creative-services` },
+          { '@type': 'ListItem', position: 14, name: 'Enterprise Solutions', url: `${SITE_URL}/services/enterprise-solutions` },
+          { '@type': 'ListItem', position: 15, name: 'Marketing', url: `${SITE_URL}/services/marketing` },
         ],
       },
 };
@@ -47,9 +46,9 @@ const breadcrumb = {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: 'Services & Solutions',
+    title: '3D Configurator, Animation & CGI Services',
     description:
-      'Explore 3D rendering, walkthrough animation, interactive configurators, and AR/VR development services from Elipse Studio worldwide.',
+      '3D product configurators, product animation, walkthroughs and commercial CGI from Elipse Studio, built for manufacturers and brands worldwide.',
     canonical: `${SITE_URL}/services`,
     ogImage: HUB_OG_IMAGES.services,
     ...getRegionalSeoOptions('global', 'services-hub'),

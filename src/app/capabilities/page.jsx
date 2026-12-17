@@ -11,9 +11,9 @@ const schema = {
   '@type': 'WebPage',
   '@id': `${SITE_URL}/capabilities#webpage`,
   url: `${SITE_URL}/capabilities`,
-  name: '3D Engineering, CAD-to-WebGL & Real-Time Tech Capabilities | Elipse Studio',
+  name: '3D Engineering & CAD-to-WebGL Capabilities | Elipse Studio',
   description:
-    'Technical capabilities and engineering pipelines at Elipse Studio covering CAD optimization, WebGL, PlayCanvas, Unreal Engine 5 Pixel Streaming, VR, Shopify Plus/HubSpot integrations, and CGI production.',
+    'CAD optimization, WebGL, Unreal Engine 5 Pixel Streaming, Shopify Plus and HubSpot CPQ integrations, and commercial CGI from Elipse Studio.',
   isPartOf: { '@id': `${SITE_URL}/#website` },
   about: { '@id': `${SITE_URL}/#organization` },
   breadcrumb: { '@id': `${SITE_URL}/capabilities#breadcrumb` },
@@ -24,7 +24,7 @@ const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   '@id': `${SITE_URL}/capabilities#service`,
-  name: '3D Engineering, CAD-to-WebGL & Real-Time Tech Capabilities',
+  name: '3D Engineering & CAD-to-WebGL Capabilities',
   serviceType: [
     'Interactive 3D Configurators',
     'Real-Time ArchViz & Interactive Virtual Tours',
@@ -41,7 +41,7 @@ const serviceSchema = {
   },
   url: `${SITE_URL}/capabilities`,
   description:
-    'Technical capabilities and engineering pipelines at Elipse Studio covering CAD optimization, WebGL, PlayCanvas, Unreal Engine 5 Pixel Streaming, VR, Shopify Plus/HubSpot integrations, and CGI production.',
+    'CAD optimization, WebGL, Unreal Engine 5 Pixel Streaming, Shopify Plus and HubSpot CPQ integrations, and commercial CGI from Elipse Studio.',
   areaServed: [
     { '@type': 'Country', name: 'United Arab Emirates' },
     { '@type': 'Country', name: 'Saudi Arabia' },
@@ -94,12 +94,12 @@ const breadcrumb = {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: '3D Engineering, CAD-to-WebGL & Real-Time Tech Capabilities | Elipse Studio',
+    title: '3D Engineering & CAD-to-WebGL Capabilities | Elipse Studio',
     description:
-      "Explore Elipse Studio's real-time 3D engineering capabilities: CAD optimization, WebGL and Unreal Engine 5 Pixel Streaming, Shopify Plus and HubSpot CPQ integrations, VR, and commercial CGI.",
+      'CAD optimization, WebGL, Unreal Engine 5 Pixel Streaming, Shopify Plus and HubSpot CPQ integrations, and commercial CGI from Elipse Studio.',
     canonical: `${SITE_URL}/capabilities`,
     ogImage: HUB_OG_IMAGES.capabilities,
-    ogImageAlt: 'Elipse Studio — 3D Engineering, CAD-to-WebGL & Real-Time Tech Capabilities',
+    ogImageAlt: 'Elipse Studio — 3D Engineering & CAD-to-WebGL Capabilities',
   });
 }
 
