@@ -45,11 +45,11 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Elipse Studio | 3D Visualization & AR/VR Studio',
+    default: 'Elipse Studio | Interactive Digital Experiences',
     template: `%s | Elipse Studio`,
   },
   description:
-    'Elipse Studio delivers premium 3D rendering, walkthrough animation, interactive configurators, and AR/VR experiences for global developers and brands.',
+    'Elipse Studio delivers premium 3D rendering, animation, interactive configurators, and interactive digital experiences for global developers and brands.',
   robots: {
     index: true,
     follow: true,
@@ -66,9 +66,9 @@ export const metadata = {
     locale: 'en_US',
     url: SITE_URL,
     siteName: 'Elipse Studio',
-    title: 'Elipse Studio | 3D Visualization & AR/VR Studio',
+    title: 'Elipse Studio | Interactive Digital Experiences',
     description:
-      'Elipse Studio delivers premium 3D rendering, walkthrough animation, interactive configurators, and AR/VR experiences for global developers and brands.',
+      'Elipse Studio delivers premium 3D rendering, animation, interactive configurators, and interactive digital experiences for global developers and brands.',
     images: [
       {
         url: `${SITE_URL}/assets/actuallogo.webp`,
@@ -82,9 +82,9 @@ export const metadata = {
     card: 'summary_large_image',
     site: '@ElipseStudio',
     creator: '@ElipseStudio',
-    title: 'Elipse Studio | 3D Visualization & AR/VR Studio',
+    title: 'Elipse Studio | Interactive Digital Experiences',
     description:
-      'Elipse Studio delivers premium 3D rendering, walkthrough animation, interactive configurators, and AR/VR experiences for global developers and brands.',
+      'Elipse Studio delivers premium 3D rendering, animation, interactive configurators, and interactive digital experiences for global developers and brands.',
     images: [`${SITE_URL}/assets/actuallogo.webp`],
   },
   icons: {

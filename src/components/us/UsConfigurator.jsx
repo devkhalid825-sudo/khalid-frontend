@@ -94,8 +94,8 @@ const UsConfigurator = ({
                   <path strokeLinecap="round" strokeLinejoin="round" d="M18 3h-3M15 3h6v6M12 12l6-6M14 8l4-4M6 21h10M9 18v3m6-3v3" />
                 </svg>
               </div>
-              <h4 className="text-base font-medium text-white mb-1">{title}</h4>
-              <p className="text-xs text-zinc-400 max-w-xs">Click to launch the real-time 3D model in your browser</p>
+              <h4 className="keep-light-text text-base font-medium text-white mb-1">{title}</h4>
+              <p className="keep-muted-text text-xs text-zinc-400 max-w-xs">Click to launch the real-time 3D model in your browser</p>
               <span className="mt-4 inline-flex items-center gap-2 bg-[#3558D4] text-white text-sm font-medium px-5 py-2.5 rounded-full transition-transform group-hover:scale-105">
                 View Live Demo
               </span>

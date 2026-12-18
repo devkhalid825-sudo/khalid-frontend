@@ -131,7 +131,7 @@ const Hero = () => {
     <>
       {/* The page's single <h1> (shared by the mobile and desktop hero below). */}
       <h1 className="sr-only">
-        Elipse Studio &mdash; 3D Visualization, AR/VR &amp; Web Configurator Agency
+        Elipse Studio &mdash; Interactive Digital Experiences, 3D Animation, Visualization &amp; Web Configurators Agency
       </h1>
 
       {/* ========================================================================= */}

@@ -18,7 +18,7 @@ export const SITE_SCHEMA = [
     },
     image: `${SITE_URL}/assets/actuallogo.webp`,
     description:
-      'Creatively led technology studio specializing in 3D rendering, walkthrough animation, interactive configurators, and immersive AR/VR experiences for property developers and brands worldwide.',
+      'Creatively led technology studio specializing in 3D rendering, walkthrough animation, interactive configurators, and interactive digital experiences for property developers and brands worldwide.',
     foundingDate: '2021',
     email: 'info@elipsestudio.com',
     telephone: '+1-630-297-0428',

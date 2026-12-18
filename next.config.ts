@@ -33,7 +33,6 @@ const serviceRedirects = [
   ["/services/architectural-visualization-uae", "/services/architectural-visualization"],
   ["/services/vfx-studio-cgi-effects", "/services/vfx-virtual-production"],
   ["/services/animation-studio-services", "/services/3d-animation"],
-  ["/services/product-animation", "/services/3d-product-visualization"],
 ];
 
 const redirects = [
@@ -129,6 +128,7 @@ const wildcardRedirects = [
 // Explicit HTTP 301 permanent redirects for legacy / missing service & blog URLs.
 const permanent301Redirects: Array<[string, string]> = [
   ["/services/unreal-engine-development", "/services/3d-product-configurators"],
+  ["/services/product-animation", "/services/3d-product-visualization"],
   [
     "/blog/automotive-configurator-how-interactive-3d-car-experiences-improve-the-buying-journey",
     "/blog/automotive-configurator-interactive-3d-car-buying-journey",

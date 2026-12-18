@@ -19,6 +19,14 @@ const UsThemeProvider = ({ children }) => {
     const zone = document.querySelector('.us-zone');
     if (zone) zone.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
+    // Keep the site-wide theme classes (html.light / html.dark) in step with the US toggle.
+    // Otherwise global "html.light" rules keep darkening white text inside a dark US page.
+    const isLight = theme === 'light';
+    [document.documentElement, document.body].forEach((el) => {
+      el?.classList.toggle('light', isLight);
+      el?.classList.toggle('dark', !isLight);
+    });
+    document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
   useEffect(() => {

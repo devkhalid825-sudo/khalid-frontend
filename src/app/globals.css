@@ -3266,3 +3266,7 @@ html.light header.header-scrolled:not(.header-menu-open) .site-theme-toggle:hove
 
 /* US, UK and AU service pages have their own WhatsApp button: do not stack two. */
 body:has(.us-wa-float, .uk-wa-float, .au-wa-float) .global-wa-float { display: none; }
+
+/* Always-dark cards (e.g. the live configurator launch card) keep light text in day mode. */
+html.light .keep-light-text { color: #ffffff !important; }
+html.light .keep-muted-text { color: #a1a1aa !important; }

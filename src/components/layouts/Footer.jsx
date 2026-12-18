@@ -7,7 +7,6 @@ import { apiCall, getImgSrc } from '@/utils/api';
 
 import logo from '@/assets/images/Elipse2.webp';
 
-import LocaleSwitcher from '@/components/LocaleSwitcher';
 import { usePathname } from 'next/navigation';
 import { trackEmailSignup } from '@/components/analytics/tracking';
 const FooterColumn = ({ title, sectionKey, as: Tag = 'div', ariaLabel, isOpen, onToggle, alwaysOpen = false, children }) => {
@@ -399,7 +398,6 @@ const Footer = () => {
           </div>
         </div>
 
-        <LocaleSwitcher className="mt-8 text-white/60" />
 
         <div className="border-t border-white/10 mt-8 mb-8 w-full footer-divider"></div>
 

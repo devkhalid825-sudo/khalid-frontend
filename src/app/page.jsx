@@ -16,9 +16,9 @@ const homepageFaqSchema = buildFaqSchema(HOMEPAGE_FAQS);
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: '3D Configurators & AR/VR Studio | Elipse Studio',
+  name: 'Interactive Digital Experiences | Elipse Studio',
   description:
-    'Elipse Studio builds custom WebGL 3D product configurators, Unreal Engine AR/VR experiences, and cinematic CGI for global brands. Book a free consultation.',
+    'Elipse Studio creates interactive digital experiences: 3D animation, visualization and WebGL configurators for global brands. Book a free consultation.',
   url: SITE_URL,
   publisher: {
     '@type': 'Organization',
@@ -38,16 +38,16 @@ const breadcrumb = {
   itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` }],
 };
 
-const HOME_TITLE = '3D Configurators & AR/VR Studio | Elipse Studio';
+const HOME_TITLE = 'Interactive Digital Experiences | Elipse Studio';
 
 export function generateMetadata() {
   const base = buildMetadata({
-    title: '3D Configurators & AR/VR Studio',
+    title: 'Interactive Digital Experiences',
     description:
-      'Elipse Studio builds custom WebGL 3D product configurators, Unreal Engine AR/VR experiences, and cinematic CGI for global brands. Book a free consultation.',
+      'Elipse Studio creates interactive digital experiences: 3D animation, visualization and WebGL configurators for global brands. Book a free consultation.',
     canonical: `${SITE_URL}/`,
     ogImage: `${SITE_URL}/assets/actuallogo.webp`,
-    ogImageAlt: 'Elipse Studio — 3D Configurators & AR/VR Studio',
+    ogImageAlt: 'Elipse Studio — Interactive Digital Experiences',
   });
   return {
     ...base,
