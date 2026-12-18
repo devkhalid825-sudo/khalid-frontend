@@ -14,6 +14,7 @@ export const HUB_OG_IMAGES = {
  */
 export const SERVICE_OG_IMAGES = {
   'architectural-visualization': `${site}/media/309`,
+  'stadium-seat-view-visualization': `https://api.elipsestudio.com/media/631`,
   'real-time-archviz-spatial-vr-ar': `${site}/media/309`,
   '3d-product-visualization': `${site}/assets/ElipseImages/projects/G-2.webp`,
   'cinematic-3d-product-commercial-visuals': `${site}/assets/ElipseImages/projects/G-2.webp`,

@@ -10,6 +10,7 @@ import dynamic from 'next/dynamic';
 const servicePages = {
   '3d-product-configurators': dynamic(() => import('@/components/services/ProductConfiguratorsPage')),
   'architectural-visualization': dynamic(() => import('@/components/services/ArchitecturalVisualizationPage')),
+  'stadium-seat-view-visualization': dynamic(() => import('@/components/services/StadiumVisualizationPage')),
   'real-time-archviz-spatial-vr-ar': dynamic(() => import('@/components/services/ArchitecturalVisualizationPage')),
   '3d-product-visualization': dynamic(() => import('@/components/services/ProductVisualizationPage')),
   'cinematic-3d-product-commercial-visuals': dynamic(() => import('@/components/services/ProductVisualizationPage')),
@@ -29,6 +30,15 @@ const servicePages = {
 };
 
 const serviceMeta = {
+  'stadium-seat-view-visualization': {
+    title: 'Stadium Seat-View Visualization',
+    seoTitle: 'Stadium 360° Seat-View Renders & 3D Models',
+    serviceType: 'Stadium 3D Visualization',
+    description: '3D stadium environments and section-by-section 360° seat-view renders, built in Maya and Unreal Engine, so ticket buyers see the view before they buy.',
+    keywords: 'stadium visualization, 360 seat view, stadium 3d model, ticket seat preview, stadium 360 renders, arena visualization',
+    ogImage: SERVICE_OG_IMAGES['stadium-seat-view-visualization'],
+    schemaType: 'Service',
+  },
   'architectural-visualization': {
     title: 'Architectural Visualization',
     seoTitle: 'Architectural Visualization & VR Walkthroughs',

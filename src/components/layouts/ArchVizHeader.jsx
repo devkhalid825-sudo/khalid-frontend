@@ -16,7 +16,7 @@ const LOCATIONS = [
   { name: 'United States', href: '/us/services' },
 ];
 
-const ARCHVIZ_NAV_LINKS = [
+const ARCHVIZ_NAV_LINKS_BASE = [
   { id: 'services', label: 'Services' },
   { id: 'archviz-gallery', label: 'Real Estate Portfolio' },
   { id: 'why-us', label: 'Why Us' },
@@ -25,7 +25,8 @@ const ARCHVIZ_NAV_LINKS = [
   { id: 'testimonials', label: 'Testimonials' },
 ];
 
-const ArchVizHeader = () => {
+const ArchVizHeader = ({ portfolioLabel = 'Real Estate Portfolio' }) => {
+  const ARCHVIZ_NAV_LINKS = ARCHVIZ_NAV_LINKS_BASE.map((l) => (l.id === 'archviz-gallery' ? { ...l, label: portfolioLabel } : l));
   const router = useRouter();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);

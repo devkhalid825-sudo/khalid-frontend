@@ -8,6 +8,7 @@ export async function GET() {
   const globalServices = [
     '',
     '/architectural-visualization',
+    '/stadium-seat-view-visualization',
     '/real-time-archviz-spatial-vr-ar',
     '/3d-product-visualization',
     '/cinematic-3d-product-commercial-visuals',

@@ -1,4 +1,7 @@
- export const SERVICE_FAQS = {
+ import { STADIUM_FAQS } from './stadiumFaqs';
+
+export const SERVICE_FAQS = {
+  'stadium-seat-view-visualization': STADIUM_FAQS,
     'architectural-visualization': [
     {
       q: 'What is real-time Architectural Visualization?',
