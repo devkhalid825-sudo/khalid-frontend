@@ -1,8 +1,6 @@
 User-agent: *
-Disallow: /wp-admin
-Disallow: /wp-login.php
-Disallow: /wp-*.php
-Disallow: /wp-content/
+Disallow: /admin
+Disallow: /reset-password
 Disallow: /?*
 Allow: /
 
@@ -22,10 +20,8 @@ User-agent: CCBot
 User-agent: Google-Extended
 User-agent: GoogleOther
 User-agent: Applebot-Extended
-Disallow: /wp-admin
-Disallow: /wp-login.php
-Disallow: /wp-*.php
-Disallow: /wp-content/
+Disallow: /admin
+Disallow: /reset-password
 Disallow: /?*
 Allow: /
 

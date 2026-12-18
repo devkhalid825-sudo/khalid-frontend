@@ -679,8 +679,8 @@ const staticArticleMetadata = {
     ogImage: `${SITE_URL}/assets/About-page/newkia.webp`,
   },
   'cad-to-webgl-enterprise-3d-optimization-pipeline-2026': {
-    title: 'CAD to WebGL: How Enterprise Brands Convert Heavy Engineering Files into Sub-2MB Interactive 3D Web Experiences (2026 Guide) | Elipse Studio',
-    description: 'Your SolidWorks assembly is 1.2GB with 14 million polygons. Your mobile buyer\'s browser has 150MB of VRAM. This is the exact 4-step pipeline we use to bridge that gap — polygon decimation, normal baking, PBR channel packing, and Draco/KTX2 compression — with real before/after benchmarks.',
+    title: 'CAD to WebGL Conversion: Sub-2MB 3D (2026) | Elipse Studio',
+    description: 'The 4-step pipeline we use to turn a 1.2GB SolidWorks assembly into sub-2MB interactive 3D: decimation, baking, PBR packing and Draco/KTX2.',
     keywords: [
       'cad to webgl',
       'solidworks to webgl configurator',
@@ -1617,7 +1617,7 @@ const SEO_TITLE_OVERRIDES = {
   // already targets that phrase, and two posts on one keyword compete.
   '3d-anamorphic-billboards-forced-perspective-production-pipeline-2026': '3D Anamorphic Billboards: Storyboarding & Forced-Perspective Guide 2026',
   'commercial-cgi-vs-traditional-product-photography': 'CGI vs Product Photography: Why CPG Brands Switch to 3D (2026 Data)',
-  'cad-to-webgl-enterprise-3d-optimization-pipeline-2026': 'CAD to WebGL Conversion: Sub-2MB Interactive 3D for Enterprise Brands (2026)',
+  'cad-to-webgl-enterprise-3d-optimization-pipeline-2026': 'CAD to WebGL Conversion: Sub-2MB 3D (2026)',
   'virtual-showrooms-vs-physical-retail-2026-roi-guide': 'Virtual Showrooms vs Physical Retail: 2026 ROI & Strategy Guide',
   'ai-powered-3d-product-visualization-workflow-ecommerce-2026': 'AI 3D Product Visualization Workflow for E-Commerce Brands 2026',
   'real-time-archviz-vr-luxury-real-estate-presales-2026': 'Real-Time ArchViz & Spatial VR: How Developers Presell Off-Plan Properties (2026)',

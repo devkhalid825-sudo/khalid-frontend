@@ -290,8 +290,8 @@ const CadToWebglArticle = () => {
                 src={kiaImg}
                 cap="Kia Sportage browser-based 3D configurator — sub-2MB WebGL asset"
                 alt="Real-time WebGL product configurator"
-                actionLink="https://legacy.elipsestudio.com/Kia/"
-                actionText="Launch KIA Configurator"
+                actionLink="/project/kia-configurator"
+                actionText="View Kia Configurator"
               />
             </div>
           </div>
@@ -326,8 +326,8 @@ const CadToWebglArticle = () => {
                   src={sharkImg}
                   cap="BYD Shark 6 chassis retopology — 60 FPS performance on mobile viewports"
                   alt="Polygon decimation and vehicle chassis retopology"
-                  actionLink="https://legacy.elipsestudio.com/Zeus-Configurator/"
-                  actionText="Launch Zeus Configurator"
+                  actionLink="/project/byd-shark-6-configurator"
+                  actionText="View BYD Shark 6 Configurator"
                 />
               </div>
             </article>
@@ -380,7 +380,7 @@ const CadToWebglArticle = () => {
                   src={marineImg}
                   cap="Pursuit 288 Yacht — single-pass ORM channel packing on marine finishes"
                   alt="PBR texture channel packing"
-                  actionLink="https://legacy.elipsestudio.com/Kia/"
+                  actionLink="/project/kia-configurator"
                   actionText="Launch Interactive Showcase"
                 />
               </div>
@@ -436,7 +436,7 @@ const CadToWebglArticle = () => {
                 </div>
 
                 <p className="text-zinc-700 font-sans leading-relaxed text-xs sm:text-sm">
-                  Turnaround: 11 working days. Deployed as an <Link href="/services/interactive-configurators" className="text-[#2563EB] underline font-medium hover:text-blue-800">interactive 3D product experience</Link> across global ecommerce and distributor portals.
+                  Turnaround: 11 working days. Deployed as an <Link href="/services/3d-product-configurators" className="text-[#2563EB] underline font-medium hover:text-blue-800">interactive 3D product experience</Link> across global ecommerce and distributor portals.
                 </p>
               </div>
               <div className="md:order-2">
@@ -444,7 +444,7 @@ const CadToWebglArticle = () => {
                   src={volvoHero}
                   cap="Volvo S90 vehicle configurator: internal UE5 benchmark"
                   alt="Industrial vehicle WebGL configurator"
-                  actionLink="https://legacy.elipsestudio.com/Zeus-Configurator/"
+                  actionLink="/project/byd-shark-6-configurator"
                   actionText="Launch Configurator"
                 />
               </div>
