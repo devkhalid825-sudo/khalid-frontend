@@ -87,7 +87,7 @@ const AuArchitecturalVisualisationPage = () => {
         { number: '$6.13', label: 'AUD equivalent CPC — highest commercial intent in the Australian 3D market dataset' },
         { number: '45%', label: 'Faster Australian council planning approval timelines with high-quality visualisation' },
         { number: '3×', label: 'Higher off-plan sales conversion using VR walkthroughs vs renders alone' },
-        { number: '9+', label: 'Years of arch vis production for Australian and international property developments' },
+        { number: '5+', label: 'Years of arch vis production for Australian and international property developments' },
       ],
     },
     showcase: [

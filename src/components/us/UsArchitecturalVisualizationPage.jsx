@@ -47,7 +47,7 @@ const UsArchitecturalVisualizationPage = () => {
     marquee: MARQUEE,
     stats: [
       { number: '250+', label: 'US & global developments visualized' },
-      { number: '9+', label: 'Years producing architectural CGI' },
+      { number: '5+', label: 'Years producing architectural CGI' },
       { number: '98%', label: 'Entitlement visual approval rate' },
       { number: '3', label: 'Global delivery hubs' },
     ],
@@ -87,7 +87,7 @@ const UsArchitecturalVisualizationPage = () => {
         { number: '98%', label: 'CGI verified views approved on first submission to US planning departments' },
         { number: '250+', label: 'US & international developments visualized for entitlement and sales' },
         { number: '2-4wks', label: 'Typical turnaround from brief to finished exterior render' },
-        { number: '9+', label: 'Years producing architectural CGI for US developers' },
+        { number: '5+', label: 'Years producing architectural CGI for US developers' },
       ],
     },
     showcase: [

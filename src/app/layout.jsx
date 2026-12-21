@@ -45,11 +45,11 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Elipse Studio | Interactive Digital Experiences',
+    default: '3D Product Configurators, ArchViz & CGI | Elipse Studio',
     template: `%s | Elipse Studio`,
   },
   description:
-    'Elipse Studio delivers premium 3D rendering, animation, interactive configurators, and interactive digital experiences for global developers and brands.',
+    'Elipse Studio builds custom WebGL and Unreal Engine 5 3D configurators, real-time ArchViz, and cinematic CGI for global brands. Scope your project.',
   robots: {
     index: true,
     follow: true,
@@ -66,9 +66,9 @@ export const metadata = {
     locale: 'en_US',
     url: SITE_URL,
     siteName: 'Elipse Studio',
-    title: 'Elipse Studio | Interactive Digital Experiences',
+    title: '3D Product Configurators, ArchViz & CGI | Elipse Studio',
     description:
-      'Elipse Studio delivers premium 3D rendering, animation, interactive configurators, and interactive digital experiences for global developers and brands.',
+      'Elipse Studio builds custom WebGL and Unreal Engine 5 3D configurators, real-time ArchViz, and cinematic CGI for global brands. Scope your project.',
     images: [
       {
         url: `${SITE_URL}/assets/actuallogo.webp`,
@@ -82,9 +82,9 @@ export const metadata = {
     card: 'summary_large_image',
     site: '@ElipseStudio',
     creator: '@ElipseStudio',
-    title: 'Elipse Studio | Interactive Digital Experiences',
+    title: '3D Product Configurators, ArchViz & CGI | Elipse Studio',
     description:
-      'Elipse Studio delivers premium 3D rendering, animation, interactive configurators, and interactive digital experiences for global developers and brands.',
+      'Elipse Studio builds custom WebGL and Unreal Engine 5 3D configurators, real-time ArchViz, and cinematic CGI for global brands. Scope your project.',
     images: [`${SITE_URL}/assets/actuallogo.webp`],
   },
   icons: {

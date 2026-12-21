@@ -980,13 +980,15 @@ function staticArticleSchemas(slugStr, meta) {
     return '2026-02-12';
   };
   const articleDate = getPublishedDate();
+  // Refreshed posts keep their original datePublished and only bump dateModified.
+  const articleModified = slugStr === 'interactive-3d-product-visuals-vs-traditional-studio-photography-2027' ? '2026-12-21' : articleDate;
 
   const schema = buildArticleSchema({
     title: meta.title,
     description: meta.description,
     image: meta.ogImage || `${SITE_URL}/assets/leap-2026/leap-hero.jpg`,
     publishedAt: articleDate,
-    updatedAt: articleDate,
+    updatedAt: articleModified,
     slug: slugStr,
   });
 

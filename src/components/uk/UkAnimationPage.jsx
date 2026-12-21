@@ -34,7 +34,7 @@ const UkAnimationPage = () => {
       { number: '94%', label: 'Higher engagement for 3D animated product content vs static imagery on UK digital channels' },
       { number: '3×', label: 'More social shares for animated brand content vs static posts on UK platforms' },
       { number: '+40%', label: 'Average conversion uplift for UK ecommerce brands using 3D product animation' },
-      { number: '9+', label: 'Years producing 3D animation for brands worldwide including British manufacturers' },
+      { number: '5+', label: 'Years producing 3D animation for brands worldwide including British manufacturers' },
     ],
     gallery: ANIMATION_GALLERY,
     hero: {
@@ -92,7 +92,7 @@ const UkAnimationPage = () => {
     faq: {
       head: { eyebrow: 'FAQ', title: 'Questions about 3D animation services UK.' },
       items: [
-        { q: 'How long does 3D animation take?', a: 'Product animation typically 4–8 weeks; motion graphics 3–5 weeks; character animation 8–14 weeks. Milestones are shared before production begins.' },
+        { q: 'How long does 3D animation take?', a: 'Standard product animations typically take 2 to 4 weeks. Full commercial CGI projects and multi-scene campaigns typically take 4 to 8 weeks.' },
         { q: 'Do you work with UK agencies?', a: 'Yes — many UK marketing agencies use Elipse Studio as their white-label 3D animation production partner.' },
         { q: 'Is the animation CAD-accurate?', a: 'Yes. We build from your actual CAD files so what you see matches exactly what your factory produces.' },
         { q: 'What formats do you deliver?', a: '4K broadcast master, social square (1:1), YouTube (16:9), portrait (9:16), web-optimised, and print stills from one production.' },

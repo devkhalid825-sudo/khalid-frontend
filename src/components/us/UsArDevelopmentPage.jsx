@@ -32,7 +32,7 @@ const UsArDevelopmentPage = () => {
     stats: [
       { number: '0', label: 'App downloads required for WebAR experiences' },
       { number: '3×', label: 'Higher add-to-cart rate when shoppers try a product in AR first' },
-      { number: '9+', label: 'Years building real-time 3D for AR & VR' },
+      { number: '5+', label: 'Years building real-time 3D for AR & VR' },
       { number: 'CT', label: 'Illinois studio, US hours' },
     ],
     gallery: AR_GALLERY,

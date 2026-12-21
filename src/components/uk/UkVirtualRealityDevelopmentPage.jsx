@@ -31,7 +31,7 @@ const UkVirtualRealityDevelopmentPage = () => {
     marquee: MARQUEE,
     stats: [
       { number: '3', label: 'Headset targets from one build: Quest, PC VR, WebVR' },
-      { number: '9+', label: 'Years building real-time 3D & VR' },
+      { number: '5+', label: 'Years building real-time 3D & VR' },
       { number: '98%', label: 'Client satisfaction rate' },
       { number: 'GMT', label: 'London studio, UK hours' },
     ],
@@ -43,7 +43,7 @@ const UkVirtualRealityDevelopmentPage = () => {
       actions: true,
       stats: [
         { number: '3', label: 'Deployment targets: Quest, PC VR, WebVR' },
-        { number: '9+', label: 'Years building real-time 3D & VR' },
+        { number: '5+', label: 'Years building real-time 3D & VR' },
         { number: 'GMT', label: 'London studio, UK hours' },
       ],
     },

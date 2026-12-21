@@ -23,7 +23,7 @@ const UsFooter = () => {
               <img src="/us-assets/Elipse_Logo.webp" alt="Elipse Studio" className="us-logo" />
             </Link>
             <p className="footer-desc">
-              Illinois-based immersive studio — 3D configurators, AR/VR, architectural visualization, animation, and web for US brands since 2014.
+              Illinois-based immersive studio — 3D configurators, AR/VR, architectural visualization, animation, and web for US brands since 2021.
             </p>
           </div>
         </div>

@@ -165,7 +165,7 @@ export const SERVICE_FAQS = {
     },
     {
       q: 'What is the turnaround time for a 3D animation video?',
-      a: 'A 60-second high-fidelity 3D animation usually takes 3 to 6 weeks from initial storyboarding and 3D modeling through rendering and post-production.',
+      a: 'Standard product animations typically take 2 to 4 weeks. Full commercial CGI projects and multi-scene campaigns typically take 4 to 8 weeks.',
     },
     {
       q: 'Do you handle voiceover, sound design, and scriptwriting?',

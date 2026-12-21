@@ -37,7 +37,7 @@ const UkProductVisualisationPage = () => {
       { number: 'Unlimited', label: 'SKU & colour variants rendered from one 3D model' },
       { number: '0', label: 'Reshoots needed when a new colourway launches' },
       { number: '1-3 wks', label: 'Typical turnaround for a full render set' },
-      { number: '9+', label: 'Years producing 3D visualisation for global brands' },
+      { number: '5+', label: 'Years producing 3D visualisation for global brands' },
     ],
     gallery: VIZ_GALLERY,
     hero: {
@@ -84,7 +84,7 @@ const UkProductVisualisationPage = () => {
         { number: 'Unlimited', label: 'SKU & colour variants rendered from one 3D model' },
         { number: '0', label: 'Reshoots needed when a new colourway launches' },
         { number: '1-3wks', label: 'Typical turnaround for a full render set' },
-        { number: '9+', label: 'Years producing 3D visualisation for global brands' },
+        { number: '5+', label: 'Years producing 3D visualisation for global brands' },
       ],
     },
     showcase: [

@@ -23,7 +23,7 @@ const UkFooter = () => {
               <img src="/uk-assets/Elipse_Logo.webp" alt="Elipse Studio" className="uk-logo" />
             </Link>
             <p className="footer-desc">
-              London-based immersive studio — 3D configurators, AR/VR, architectural visualisation, animation, and web for UK brands since 2014.
+              London-based immersive studio — 3D configurators, AR/VR, architectural visualisation, animation, and web for UK brands since 2021.
             </p>
           </div>
         </div>

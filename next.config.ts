@@ -28,7 +28,6 @@ const serviceRedirects = [
   ["/services/walkthrough-animation", "/services/3d-animation"],
   ["/services/3d-rendering-dubai", "/services/3d-product-visualization"],
   ["/services/interactive-configurators", "/services/3d-product-configurators"],
-  ["/services/interactive-3d-web-product-configurators", "/services/3d-product-configurators"],
   ["/services/vr-ar-experiences", "/services/vr-development"],
   ["/services/architectural-visualization-uae", "/services/architectural-visualization"],
   ["/services/vfx-studio-cgi-effects", "/services/vfx-virtual-production"],
@@ -128,6 +127,7 @@ const wildcardRedirects = [
 // Explicit HTTP 301 permanent redirects for legacy / missing service & blog URLs.
 const permanent301Redirects: Array<[string, string]> = [
   ["/services/unreal-engine-development", "/services/3d-product-configurators"],
+  ["/services/interactive-3d-web-product-configurators", "/services/3d-product-configurators"],
   ["/services/product-animation", "/services/3d-product-visualization"],
   [
     "/blog/automotive-configurator-how-interactive-3d-car-experiences-improve-the-buying-journey",

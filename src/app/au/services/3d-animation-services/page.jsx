@@ -15,7 +15,7 @@ const meta = {
 
 const faqs = [
   { q: 'How much does 3D animation cost in Australia?', a: '3D animation services in Australia range from AUD $5,000–$18,000 for a 30-second product animation to AUD $20,000–$65,000 for a full brand film with CGI integration. Free AUD estimate within 24 hours.' },
-  { q: 'How long does a 3D animation project take in Australia?', a: 'A 30-second product animation delivers in 4–6 weeks. A 60-second brand film delivers in 8–12 weeks from brief sign-off.' },
+  { q: 'How long does a 3D animation project take in Australia?', a: 'Standard product animations typically take 2 to 4 weeks. Full commercial CGI projects and multi-scene campaigns typically take 4 to 8 weeks.' },
   { q: 'Can you produce 3D animation from our existing CAD files?', a: 'Yes — we build all animations from your actual CAD files for geometric accuracy to your product specification.' },
   { q: 'Do you produce 3D animation for Australian social media platforms?', a: 'Yes. Every project includes social media cuts as standard: 1:1 square, 9:16 portrait for Reels and TikTok, and 16:9 landscape for YouTube.' },
 ];

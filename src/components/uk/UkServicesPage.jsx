@@ -142,7 +142,7 @@ const UkServicesPage = () => {
     ),
     statsBand: [
       { number: '10+', label: 'Immersive service capabilities delivered from one UK team' },
-      { number: '9+', label: 'Years building 3D, AR/VR, and immersive experiences for global brands' },
+      { number: '5+', label: 'Years building 3D, AR/VR, and immersive experiences for global brands' },
       { number: '94%', label: 'Higher conversion for brands using interactive 3D vs static assets' },
       { number: <>4.9<FaStar className="inline -mt-1 mx-0.5" /></>, label: 'Average rating across 43 UK and international brand projects' },
     ],
@@ -180,7 +180,7 @@ const UkServicesPage = () => {
         { number: '94%', label: 'Higher conversion for UK brands using interactive 3D vs static product pages' },
         { number: '+40%', label: 'Average order value uplift from visible upgrade selection in 3D configurators' },
         { number: '−35%', label: 'Return rate reduction when buyers configure and visualise before purchase' },
-        { number: '9+', label: 'Years producing immersive experiences for brands worldwide including UK' },
+        { number: '5+', label: 'Years producing immersive experiences for brands worldwide including UK' },
       ],
     },
     industries: {

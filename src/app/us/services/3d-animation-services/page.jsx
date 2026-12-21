@@ -14,7 +14,7 @@ const meta = {
 };
 
 const faqs = [
-  { q: 'How long does 3D animation take?', a: 'Product animation typically 4–8 weeks; character animation 8–14 weeks. Milestones are shared before production begins.' },
+  { q: 'How long does 3D animation take?', a: 'Standard product animations typically take 2 to 4 weeks. Full commercial CGI projects and multi-scene campaigns typically take 4 to 8 weeks.' },
   { q: 'Do you work with US agencies?', a: 'Yes — many US marketing agencies use Elipse Studio as their white-label 3D animation production partner.' },
   { q: 'Is the animation CAD-accurate?', a: 'Yes. We build from your actual CAD files so what you see matches exactly what your factory produces.' },
   { q: 'What formats do you deliver?', a: '4K broadcast master, social square (1:1), YouTube (16:9), portrait (9:16), web-optimized, and print stills from one production.' },

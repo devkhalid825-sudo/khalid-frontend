@@ -37,7 +37,7 @@ const AuProductVisualisationPage = () => {
       { number: 'KD 19', label: 'Keyword difficulty with transactional intent — buyers in Australia actively looking to hire' },
       { number: '60%', label: 'Average reduction in product photography costs for Australian brands switching to 3D rendering' },
       { number: '+28%', label: 'Average conversion uplift on Australian e-commerce product pages using photoreal 3D renders' },
-      { number: '9+', label: 'Years producing 3D visualisation for global brands' },
+      { number: '5+', label: 'Years producing 3D visualisation for global brands' },
     ],
     gallery: VIZ_GALLERY,
     hero: {
@@ -84,7 +84,7 @@ const AuProductVisualisationPage = () => {
         { number: 'KD 19', label: 'Transactional intent — buyers in Australia actively looking to hire right now' },
         { number: '60%', label: 'Cost reduction vs traditional product photography for AU brands with multiple variants' },
         { number: '+28%', label: 'Conversion uplift on Australian e-commerce pages using photoreal 3D renders' },
-        { number: '9+', label: 'Years producing 3D visualisation for global brands' },
+        { number: '5+', label: 'Years producing 3D visualisation for global brands' },
       ],
     },
     showcase: [

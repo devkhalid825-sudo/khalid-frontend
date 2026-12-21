@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import ArticleShell from './ArticleShell';
 import { Ext, Frame, Delivers, H4, P, UL, EntryHead, DataTable, Split, Section, RelatedLinks, FaqBlock } from './articleKit';
 import { getImgSrc } from '../../utils/api';
@@ -90,11 +91,37 @@ const budgetRows = [
   { s: '150+ SKUs or B2B catalog', a: '3D-first with configurator', b: '$100K to $250K year 1, then 10 to 15% annual', o: 'Full variant scale, configurator ROI' },
 ];
 
+// Illustrative one-product model: photography = 800 + 450 x variants, 3D = 3,500 + 120 x variants.
+const perVariantRows = [
+  { v: '1', photo: '$1,250', three: '$3,620', win: 'Photography' },
+  { v: '3', photo: '$2,150', three: '$3,860', win: 'Photography' },
+  { v: '5', photo: '$3,050', three: '$4,100', win: 'Photography' },
+  { v: '9', photo: '$4,850', three: '$4,580', win: '3D' },
+  { v: '12', photo: '$6,200', three: '$4,940', win: '3D' },
+  { v: '25', photo: '$12,050', three: '$6,500', win: '3D' },
+  { v: '40', photo: '$18,800', three: '$8,300', win: '3D' },
+];
+
+const speedRows = [
+  { f: 'Turnaround for a new variant', a: 'Typically 2 to 4 weeks, with sample logistics and scheduling', b: 'Typically 1 to 3 business days once the master 3D asset is approved' },
+  { f: 'Before the product exists', a: 'Not possible without a prototype', b: 'Possible from CAD data or drawings' },
+  { f: 'Lighting consistency', a: 'Varies between shoots, studios, and photographers', b: 'Identical lighting setup across every image and season' },
+  { f: 'Exploded views and cutaways', a: 'Hard or impossible without disassembly', b: 'Built into the model' },
+];
+
+const assetOutputRows = [
+  { o: 'E-commerce stills', w: 'High resolution stills for product pages and marketplaces, up to 8K on request' },
+  { o: '360 spins', w: 'Interactive turntables built from the same scene and materials' },
+  { o: 'Launch film', w: 'Animated product videos, exploded views, and mechanism animation' },
+  { o: 'Interactive configurator', w: 'A real-time WebGL configurator where buyers change colors and options and see the result live' },
+];
+
 const RELATED = [
   { href: '/blog/why-product-photography-budget-3d-rendering-2026', label: 'Why Product Photography Budgets Are Moving to 3D Rendering' },
   { href: '/blog/3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027', label: '3D Configurator Pricing: WebGL vs Unreal Engine 5' },
   { href: '/services/3d-product-configurators', label: '3D Product Configurators' },
-  { href: '/services/product-visualization', label: '3D Product Visualization' },
+  { href: '/services/3d-product-visualization', label: '3D Product Visualization' },
+  { href: '/blog/cad-to-webgl-optimization-2027', label: 'CAD to WebGL Optimization in 2027' },
   { href: '/portfolio', label: 'Browse Our Portfolio' },
   { href: '/contact', label: 'Contact Elipse Studio' },
 ];
@@ -105,7 +132,7 @@ const Interactive3dVsStudioPhotographyArticle = () => (
     titleAccent="Interactive 3D Product Visuals vs Traditional Studio Shoots:"
     titleRest="Cost, Variant Scale and WebGL ROI"
     subtitle="The 2027 Buyer's Guide"
-    byline="By Bilal Lania · Elipse Studio · December 10, 2026"
+    byline="By Bilal Lania · Elipse Studio · December 10, 2026 · Updated December 21, 2026"
     meta="Reading time: 10 minutes · Category: 3D Ecommerce, WebGL, Product Photography"
     heroImg={heroImg}
     heroAlt="Interactive 3D towel showroom with color swatches, built by Elipse Studio"
@@ -366,6 +393,77 @@ const Interactive3dVsStudioPhotographyArticle = () => (
       <Delivers label="The 2027 Market Context">
         A growing share of shoppers in furniture, footwear, bags and consumer electronics now expect 360-degree product exploration. The question for 2027 is not whether 3D product visualization is viable, but at what catalog scale and variant complexity the investment pays back for your business.
       </Delivers>
+    </Section>
+
+    {/* 06 */}
+    <Section>
+      <EntryHead n="06" pill="Per-Product Math" title="Cost Per Variant: When One Product Crosses Over to 3D">
+        <P className="max-w-4xl mb-3">
+          The catalog scenarios above work at SKU level. This section looks at a single product, because the question most teams really ask is how many variants of one item it takes before another photoshoot stops making sense.
+        </P>
+        <P className="max-w-4xl mb-3">
+          The numbers below are assumptions to show the shape of the math, not a quote from Elipse Studio or any photographer. Replace them with your own. We assume photography costs $800 per shoot for samples and setup, plus $450 per variant for a set of six images. We assume 3D costs $3,500 once to build the model from CAD, plus $120 per variant for a set of six images.
+        </P>
+      </EntryHead>
+      <DataTable
+        title="Illustrative cost model: one product"
+        cols={[
+          { key: 'v', label: 'Variants of one product', span: 3 },
+          { key: 'photo', label: 'Photography', span: 3 },
+          { key: 'three', label: '3D visualization', span: 3 },
+          { key: 'win', label: 'Cheaper option', span: 3, strong: true },
+        ]}
+        rows={perVariantRows}
+      />
+      <P className="mb-4 max-w-4xl">
+        Under these assumptions, 3D becomes cheaper from 9 variants. By 40 variants the gap is $10,500. You can run the same formula on your own catalog:
+      </P>
+      <div className="border border-zinc-300 bg-white px-5 py-4 font-mono text-xs sm:text-sm text-zinc-700 leading-relaxed mb-4 overflow-x-auto">
+        <div>Photography = shoot fixed cost + cost per variant x variants</div>
+        <div>3D = model build cost + cost per variant x variants</div>
+        <div>Break even = (build cost - shoot fixed cost) / (photo per variant - 3D per variant)</div>
+      </div>
+      <P className="mb-2 max-w-4xl text-xs">
+        This model ignores two things that favor 3D: photography repeats its fixed cost every campaign while the 3D model is reused, and 3D removes the cost of sample shipping and delay. We leave them out so the comparison stays conservative. The 9-variant break-even is for one product; the SKU-level break-evens above are a different calculation.
+      </P>
+
+      <H4 className="mt-8">Speed and flexibility</H4>
+      <DataTable
+        title="Turnaround and flexibility"
+        cols={[
+          { key: 'f', label: 'Factor', span: 3 },
+          { key: 'a', label: 'Studio photography', span: 4 },
+          { key: 'b', label: '3D product visualization', span: 5, strong: true },
+        ]}
+        rows={speedRows}
+      />
+      <P className="mb-2 text-xs">Turnaround figures are typical ranges from our projects, not guarantees. They depend on how complex the product is and how fast you approve each round.</P>
+    </Section>
+
+    {/* 07 */}
+    <Section>
+      <EntryHead n="07" pill="Single Asset" title="One CAD-Accurate Model, Every Channel">
+        <P className="max-w-4xl mb-3">
+          The strongest reason to choose 3D is not one image. It is that one CAD-accurate model can feed every channel you sell through.
+        </P>
+      </EntryHead>
+      <DataTable
+        title="What one model produces"
+        cols={[
+          { key: 'o', label: 'Output', span: 4 },
+          { key: 'w', label: 'What you get from the same model', span: 8, strong: true },
+        ]}
+        rows={assetOutputRows}
+      />
+      <P className="mb-3 max-w-4xl">
+        We see this in our own work. The <Link href="/project/kia-configurator" className="underline text-[#3558D4]">Kia Sportage 3D configurator</Link> lets buyers switch between day and night environments, try custom rims and metallic paints, and inspect the cockpit. The <Link href="/project/bean-trailer-3d-builder" className="underline text-[#3558D4]">Bean Trailer 3D builder</Link> covers six trailer models with option logic that blocks incompatible components, and sends configuration, pricing, and contact data to the client&apos;s sales system. In both, the renders and the configurator come from the same assets.
+      </P>
+      <P className="mb-3 max-w-4xl">
+        Plan for the configurator at the start. A model built only for stills is often too heavy for the browser, while building it with a lean version in mind costs little extra and saves rework. We explain the optimization steps in our guide to <Link href="/blog/cad-to-webgl-optimization-2027" className="underline text-[#3558D4]">CAD to WebGL optimization in 2027</Link>, and what a configurator costs in our <Link href="/blog/3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027" className="underline text-[#3558D4]">3D configurator pricing guide</Link>.
+      </P>
+      <P className="max-w-4xl">
+        From the same model you can also move into <Link href="/services/3d-animation" className="underline text-[#3558D4]">3D product animation</Link> for launch films and into a <Link href="/services/3d-product-configurators" className="underline text-[#3558D4]">3D product configurator</Link> when you are ready, without remodeling. To see what your product looks like as a CAD-accurate render, send us your files through our <Link href="/services/3d-product-visualization" className="underline text-[#3558D4]">3D product visualization</Link> service page.
+      </P>
     </Section>
 
     {/* Conclusion */}

@@ -33,7 +33,7 @@ const UsMotionGraphicsPage = () => {
     stats: [
       { number: '3×', label: 'More social shares for motion graphics content vs static creative' },
       { number: '48hrs', label: 'Typical turnaround for a short-form social ad cut' },
-      { number: '9+', label: 'Years producing motion design for brands worldwide' },
+      { number: '5+', label: 'Years producing motion design for brands worldwide' },
       { number: 'CT', label: 'Illinois studio, US hours' },
     ],
     gallery: MOTION_GALLERY,
@@ -72,7 +72,7 @@ const UsMotionGraphicsPage = () => {
         { number: '3×', label: 'More social shares for motion graphics content vs static creative' },
         { number: '48hrs', label: 'Typical turnaround for a short-form social ad cut' },
         { number: '+35%', label: 'Average watch-through uplift for kinetic type vs plain text overlays' },
-        { number: '9+', label: 'Years producing motion design for brands worldwide' },
+        { number: '5+', label: 'Years producing motion design for brands worldwide' },
       ],
     },
     showcase: [

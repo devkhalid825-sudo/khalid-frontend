@@ -34,7 +34,7 @@ const AuAnimationPage = () => {
       { number: 'KD 7', label: 'Keyword difficulty — the easiest-ranking service keyword across all 14 markets in our dataset' },
       { number: '3×', label: 'More social shares for 3D animated brand content vs static imagery on Australian platforms' },
       { number: '+40%', label: 'Conversion uplift for Australian e-commerce brands using 3D product animation on product pages' },
-      { number: '9+', label: 'Years producing 3D animation for brands worldwide including Australian clients' },
+      { number: '5+', label: 'Years producing 3D animation for brands worldwide including Australian clients' },
     ],
     gallery: ANIMATION_GALLERY,
     hero: {
@@ -93,7 +93,7 @@ const AuAnimationPage = () => {
       head: { eyebrow: 'FAQ', title: 'Questions about 3D animation services Australia.' },
       items: [
         { q: 'How much do 3D animation services cost in Australia?', a: '3D animation in Australia costs AUD $5,000–$18,000 for a 30-second photoreal product animation depending on complexity. A full brand film with CGI integration spans AUD $20,000–$65,000. Architectural animation walkthroughs range from AUD $4,500–$15,000 for a 60-second flythrough.' },
-        { q: 'How long does a 3D animation project take?', a: 'A 30-second product animation delivers in 4–6 weeks from brief sign-off. A 60-second brand film with CGI integration delivers in 8–12 weeks. An architectural animation walkthrough delivers in 4–8 weeks depending on building complexity.' },
+        { q: 'How long does a 3D animation project take?', a: 'Standard product animations typically take 2 to 4 weeks. Full commercial CGI projects and multi-scene campaigns typically take 4 to 8 weeks.' },
         { q: 'Can you produce 3D animation from our existing CAD files?', a: 'Yes — and this is our preferred approach. Working from your actual CAD files (STEP, OBJ, SolidWorks, Rhino) means the animation is geometrically accurate to your Australian-manufactured or imported product.' },
         { q: 'Do you produce 3D animation for Australian social media platforms?', a: 'Yes. Every project includes social media cuts as standard: 1:1 square for Instagram and Facebook AU, 9:16 portrait for Instagram Reels and TikTok AU, and 16:9 landscape for YouTube AU.' },
       ],

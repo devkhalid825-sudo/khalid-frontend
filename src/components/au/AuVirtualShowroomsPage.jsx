@@ -32,7 +32,7 @@ const AuVirtualShowroomsPage = () => {
     marquee: MARQUEE,
     stats: [
       { number: '24/7', label: 'Showroom availability for Australian & global visitors' },
-      { number: '9+', label: 'Years building real-time 3D environments' },
+      { number: '5+', label: 'Years building real-time 3D environments' },
       { number: '98%', label: 'Client satisfaction rate' },
       { number: 'AEST', label: 'Sydney & Melbourne studio, Australian hours' },
     ],

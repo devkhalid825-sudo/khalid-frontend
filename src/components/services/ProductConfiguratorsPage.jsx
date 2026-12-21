@@ -37,6 +37,16 @@ const clothImg = getImgSrc(clothImgRaw);
 // Selected 3D Product Configurator Portfolio Builds
 const CONFIGURATOR_BUILDS = [
   {
+    title: 'Kia Sportage 3D Configurator',
+    category: 'Automotive WebGL',
+    desc: 'Interactive 3D crossover configurator featuring day/night environment toggles, custom rims, metallic paints, and cockpit inspection.',
+    image: kiaImg,
+    tech: 'browser-native WebGL (PlayCanvas)',
+    liveLink: 'https://legacy.elipsestudio.com/Kia/',
+    projectPath: '/project/kia-configurator',
+    tags: ['Automotive', 'Car'],
+  },
+  {
     title: 'Bean Trailer: 3D Builder',
     category: 'Overland Trailer 3D',
     desc: 'Interactive 3D overland trailer builder with modular galley kitchens, solar setups, exterior finishes, and real-time CRM synchronization.',
@@ -45,16 +55,6 @@ const CONFIGURATOR_BUILDS = [
     liveLink: 'https://beantrailer.com/3D-Builder/',
     projectPath: '/project/bean-trailer-3d-builder',
     tags: ['Car', 'Automotive'],
-  },
-  {
-    title: 'Kia Sportage 3D Configurator',
-    category: 'Automotive WebGL',
-    desc: 'Interactive 3D crossover configurator featuring day/night environment toggles, custom rims, metallic paints, and cockpit inspection.',
-    image: kiaImg,
-    tech: 'Unreal Engine · WebGL',
-    liveLink: 'https://legacy.elipsestudio.com/Kia/',
-    projectPath: '/project/kia-configurator',
-    tags: ['Automotive', 'Car'],
   },
   {
     title: 'Volvo S90 Internal UE5 Benchmark',
@@ -620,15 +620,18 @@ const ProductConfiguratorsPage = () => {
             <span>Uncompromising Interactive Performance</span>
           </div>
           <h1 className="text-[clamp(1.5rem,4.2vw,3.25rem)] font-bold tracking-tight leading-[1.18] text-white max-w-5xl mx-auto">
-            <span className="block">Custom 3D Product Configurators</span>{' '}
+            <span className="block">3D Product Configurator Development</span>{' '}
             <span className="block bg-gradient-to-r from-white via-[#8ca8ff] to-[#4169E1] bg-clip-text text-transparent">
-              for ECommerce &amp; Web
+              for Ecommerce and Manufacturers
             </span>
           </h1>
 
 
           <p className="text-sm sm:text-base md:text-lg mt-3 leading-relaxed font-light text-zinc-300 max-w-2xl mx-auto">
-            Interact with our live WebGL automotive configurator below. Experience instant color switching, smooth orbit controls, and physically accurate PBR lighting calibrated for global brands.
+            Elipse Studio builds custom 3D product configurators that let buyers change colors, materials, and options in real time, then send the finished configuration to checkout or to your sales team. We build in browser-native WebGL when speed and low running cost matter most, and in Unreal Engine 5 with Pixel Streaming when photoreal quality justifies cloud GPU hosting. The right route depends on your product, your catalog, and your commerce platform.
+          </p>
+          <p className="text-xs sm:text-sm mt-3 font-light text-zinc-400 max-w-2xl mx-auto">
+            Planning a build? See <Link href="/blog/3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027" className="underline underline-offset-4 text-[#8ca8ff] hover:text-white">what a configurator costs</Link> and how we handle <Link href="/blog/cad-to-webgl-optimization-2027" className="underline underline-offset-4 text-[#8ca8ff] hover:text-white">CAD to WebGL optimization</Link>.
           </p>
         </div>
 
@@ -722,6 +725,21 @@ const ProductConfiguratorsPage = () => {
           <p className="text-sm sm:text-base md:text-lg mt-2.5 sm:mt-3 leading-relaxed font-light text-zinc-300">
             Explore live builds and WebGL configurators engineered by Elipse Studio across automotive, consumer products, luxury marine, and enterprise apparel.
           </p>
+        </div>
+
+        {/* Proof block: the three flagship builds */}
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mt-8 sm:mt-10">
+          {[
+            { href: '/project/kia-configurator', title: 'Kia Sportage 3D Configurator', text: 'An interactive 3D crossover configurator with day and night environments, custom rims, metallic paints, and cockpit inspection. Runs live in the browser.' },
+            { href: '/project/bean-trailer-3d-builder', title: 'Bean Trailer 3D Builder', text: 'Built for Bean Trailer, an off-road trailer manufacturer in Salt Lake City, Utah. Six trailer models, option logic that blocks incompatible components, and configuration, pricing, and contact data sent to HubSpot to create sales deals. Manual quoting time was reduced to zero.' },
+            { href: '/project/volvo-configurator', title: 'Volvo S90 (internal capability benchmark)', text: 'Elipse Studio internal capability benchmark, not a client project. Unreal Engine 5.4 with Nanite and Lumen, Cloud Pixel Streaming. The page reports 34% more test drive inquiries versus static galleries and 60 FPS on a $300 Chromebook.' },
+          ].map((p) => (
+            <Link key={p.href} href={p.href} className="group p-5 sm:p-6 rounded-2xl bg-[#0E0E10] border border-white/10 hover:border-[#4169E1]/50 transition-colors duration-300 flex flex-col gap-2">
+              <h3 className="text-base sm:text-lg font-semibold text-white group-hover:text-[#4169E1] transition-colors">{p.title}</h3>
+              <p className="text-xs sm:text-sm text-zinc-400 font-light leading-relaxed">{p.text}</p>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#4169E1] mt-auto pt-2">View case study →</span>
+            </Link>
+          ))}
         </div>
 
         {/* Interactive Category Filter Tabs */}

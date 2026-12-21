@@ -59,7 +59,7 @@ const serviceMeta = {
     title: '3D Product Visualization',
     // Keeps "3D Product Visualization" in the title: /services/3d-animation
     // already targets "3D product animation".
-    seoTitle: '3D Product Visualization & Commercial CGI Studio',
+    seoTitle: '3D Product Visualization & Commercial CGI',
     serviceType: 'CGI & 3D Product Visualization',
     description: 'High-end 3D product rendering, commercial CGI, and anamorphic billboard content for CPG and FMCG brands. Cut production turnaround by 70%. Get a quote.',
     keywords: '3d product visualization, 3d product rendering, product visualization services, e-commerce 3d rendering, photorealistic product rendering',
@@ -89,9 +89,9 @@ const serviceMeta = {
   },
   '3d-product-configurators': {
     title: '3D Product Configurators',
-    seoTitle: 'Custom 3D Product Configurator Development',
+    seoTitle: '3D Product Configurator Development',
     serviceType: '3D Product Configurator Development',
-    description: 'Real-time WebGL 3D configurators for Shopify, enterprise CPQ, and e-commerce. PBR rendering, AR output, cart integration. Get a free technical scoping call.',
+    description: 'Custom 3D product configurators for ecommerce and manufacturers. WebGL and Unreal Engine builds with Shopify and CRM integration. Get a free estimate.',
     keywords: 'custom 3d product configurator development, webgl 3d product configurator, shopify 3d configurator development, 3d configurator shopify plus, interactive product configurator, real-time product customizer',
     ogImage: SERVICE_OG_IMAGES['3d-product-configurators'],
     // A service page, not a product for sale: Product without offers/reviews
@@ -128,7 +128,8 @@ const serviceMeta = {
   },
   '3d-animation': {
     title: '3D Animation & Product CGI Studio',
-    description: 'Elipse Studio is a commercial 3D animation studio — product CGI, industrial machinery, architectural fly-throughs, and VFX for global brands.',
+    seoTitle: '3D Product Animation Services',
+    description: 'Photoreal 3D product animation from CAD: hero videos, 360 spins, exploded views, and mechanism animation. Render proofs in 48 to 72 hours.',
     keywords: '3d animation, motion graphics, 3d animation services, explainer videos, architectural walkthrough, product animation',
     ogImage: SERVICE_OG_IMAGES['3d-animation'],
     schemaType: 'Service',

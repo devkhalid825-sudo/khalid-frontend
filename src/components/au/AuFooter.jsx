@@ -23,7 +23,7 @@ const AuFooter = () => {
               <img src="/au-assets/Elipse_Logo.webp" alt="Elipse Studio" className="au-logo" />
             </Link>
             <p className="footer-desc">
-              Australian immersive studio — 3D configurators, AR/VR, architectural visualisation, animation, and web for Australian brands since 2014.
+              Australian immersive studio — 3D configurators, AR/VR, architectural visualisation, animation, and web for Australian brands since 2021.
             </p>
           </div>
         </div>

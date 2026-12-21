@@ -142,7 +142,7 @@ const AuServicesPage = () => {
     ),
     statsBand: [
       { number: 'KD 7', label: '3D Animation Services Australia — the easiest-ranking service keyword across all 14 markets in our dataset' },
-      { number: '9+', label: 'Years building 3D, AR/VR, and immersive experiences for global brands, serving Australian clients since 2014' },
+      { number: '5+', label: 'Years building 3D, AR/VR, and immersive experiences for global brands, serving Australian clients since 2021' },
       { number: '94%', label: 'Higher conversion for brands using interactive 3D vs static assets' },
       { number: <>4.9<FaStar className="inline -mt-1 mx-0.5" /></>, label: 'Average rating across 43 Australian and international brand projects' },
     ],
@@ -180,7 +180,7 @@ const AuServicesPage = () => {
         { number: 'KD 7', label: '3D Animation Services Australia — easiest keyword in 14-market dataset, fast ranking' },
         { number: '$6.13', label: 'AUD CPC for architectural visualisation services Australia — high-intent buyers' },
         { number: '94%', label: 'Higher conversion using interactive 3D vs static on Australian brand deployments' },
-        { number: '9+', label: 'Years producing immersive experiences for brands worldwide, serving AU clients since 2014' },
+        { number: '5+', label: 'Years producing immersive experiences for brands worldwide, serving AU clients since 2021' },
       ],
     },
     industries: {

@@ -31,7 +31,7 @@ const AuVfxVirtualProductionPage = () => {
     marquee: MARQUEE,
     stats: [
       { number: 'Broadcast', label: 'Grade delivery for Australian TV & streaming' },
-      { number: '9+', label: 'Years producing CGI & real-time environments' },
+      { number: '5+', label: 'Years producing CGI & real-time environments' },
       { number: 'AEST', label: 'Sydney studio, Australian hours' },
       { number: '3', label: 'Global delivery hubs' },
     ],

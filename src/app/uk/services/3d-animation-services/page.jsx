@@ -15,7 +15,7 @@ const meta = {
 
 const faqs = [
   { q: 'What 3D animation services does Elipse Studio offer in the UK?', a: 'Elipse Studio produces architectural walkthroughs, product animation, character animation, motion graphics, explainer videos, cinematic marketing animation, real-time animation, and broadcast and social edits for UK brands, agencies, and enterprises.' },
-  { q: 'How long does 3D animation production take?', a: 'Motion graphics: 3-5 weeks. Product animation: 4-8 weeks. Character animation and walkthroughs: 8-14 weeks. Cinematic marketing: 12-20+ weeks.' },
+  { q: 'How long does 3D animation production take?', a: 'Standard product animations typically take 2 to 4 weeks. Full commercial CGI projects and multi-scene campaigns typically take 4 to 8 weeks.' },
   { q: 'Can Elipse Studio work with UK marketing agencies?', a: 'Yes. We frequently partner with UK marketing agencies as their production execution partner for animation and motion graphics.' },
   { q: 'What software does Elipse Studio use for animation?', a: 'Unreal Engine 5, Cinema 4D, Autodesk Maya, Adobe After Effects, V-Ray, Corona, and DaVinci Resolve.' },
 ];

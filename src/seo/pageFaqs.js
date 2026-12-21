@@ -27,7 +27,7 @@ export const ABOUT_FAQS = [
   },
   {
     q: 'Do clients own the source code and 3D assets built by Elipse Studio?',
-    a: 'Yes. Unlike SaaS configurator platforms that charge ongoing monthly licensing fees, Elipse Studio delivers custom WebGL, PlayCanvas, and Unreal Engine builds with full client IP ownership.',
+    a: 'Final deliverables are transferred as set out in your contract. Source code handover is available as an optional contract add-on. Unlike SaaS configurator platforms that charge ongoing monthly licensing fees, Elipse Studio delivers custom WebGL, PlayCanvas, and Unreal Engine builds.',
   },
   {
     q: 'What CAD and 3D file formats can Elipse Studio ingest?',

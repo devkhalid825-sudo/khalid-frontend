@@ -31,7 +31,7 @@ const UsVfxVirtualProductionPage = () => {
     marquee: MARQUEE,
     stats: [
       { number: 'Broadcast', label: 'Grade delivery for TV & streaming' },
-      { number: '9+', label: 'Years producing CGI & real-time environments' },
+      { number: '5+', label: 'Years producing CGI & real-time environments' },
       { number: 'CT', label: 'Illinois studio, US hours' },
       { number: '3', label: 'Global delivery hubs' },
     ],

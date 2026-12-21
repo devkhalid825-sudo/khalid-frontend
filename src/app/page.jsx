@@ -16,9 +16,9 @@ const homepageFaqSchema = buildFaqSchema(HOMEPAGE_FAQS);
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'Interactive Digital Experiences | Elipse Studio',
+  name: '3D Product Configurators, ArchViz & CGI | Elipse Studio',
   description:
-    'Elipse Studio creates interactive digital experiences: 3D animation, visualization and WebGL configurators for global brands. Book a free consultation.',
+    'Elipse Studio builds custom WebGL and Unreal Engine 5 3D configurators, real-time ArchViz, and cinematic CGI for global brands. Scope your project.',
   url: SITE_URL,
   publisher: {
     '@type': 'Organization',
@@ -38,16 +38,16 @@ const breadcrumb = {
   itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` }],
 };
 
-const HOME_TITLE = 'Interactive Digital Experiences | Elipse Studio';
+const HOME_TITLE = '3D Product Configurators, ArchViz & CGI | Elipse Studio';
 
 export function generateMetadata() {
   const base = buildMetadata({
-    title: 'Interactive Digital Experiences',
+    title: '3D Product Configurators, ArchViz & CGI',
     description:
-      'Elipse Studio creates interactive digital experiences: 3D animation, visualization and WebGL configurators for global brands. Book a free consultation.',
+      'Elipse Studio builds custom WebGL and Unreal Engine 5 3D configurators, real-time ArchViz, and cinematic CGI for global brands. Scope your project.',
     canonical: `${SITE_URL}/`,
     ogImage: `${SITE_URL}/assets/actuallogo.webp`,
-    ogImageAlt: 'Elipse Studio — Interactive Digital Experiences',
+    ogImageAlt: 'Elipse Studio — 3D Product Configurators, ArchViz & CGI',
   });
   return {
     ...base,

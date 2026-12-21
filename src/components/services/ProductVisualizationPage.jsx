@@ -404,7 +404,7 @@ const ProductVisualizationPage = () => {
             <span>Uncompromising Visual Fidelity</span>
           </div>
           <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-bold tracking-tight leading-[1.2] text-white">
-            From Raw CAD Blueprints to<br />
+            From Raw CAD Blueprints to{' '}<br />
             <span className="bg-gradient-to-r from-white via-[#8ca8ff] to-[#4169E1] bg-clip-text text-transparent whitespace-nowrap inline-block">
               Cinematic Commercial Visuals
             </span>

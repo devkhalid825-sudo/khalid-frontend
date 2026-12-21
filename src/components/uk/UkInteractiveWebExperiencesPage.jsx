@@ -35,7 +35,7 @@ const UkInteractiveWebExperiencesPage = () => {
     stats: [
       { number: '60fps', label: 'Real-time performance target for every build' },
       { number: '0', label: 'Downloads or app installs required' },
-      { number: '9+', label: 'Years building real-time 3D for the web' },
+      { number: '5+', label: 'Years building real-time 3D for the web' },
       { number: 'GMT', label: 'London studio, GMT hours' },
     ],
     gallery: WEB_GALLERY,
@@ -82,7 +82,7 @@ const UkInteractiveWebExperiencesPage = () => {
       outcomes: [
         { number: '60fps', label: 'Real-time performance target for every build' },
         { number: '0', label: 'Downloads or app installs required' },
-        { number: '9+', label: 'Years building real-time 3D for the web' },
+        { number: '5+', label: 'Years building real-time 3D for the web' },
         { number: 'GMT', label: 'London studio, GMT hours' },
       ],
     },

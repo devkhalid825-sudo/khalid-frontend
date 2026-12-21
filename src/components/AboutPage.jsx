@@ -145,7 +145,7 @@ const engagementModels = [
     number: '01',
     title: 'Fixed-Scope Builds',
     description:
-      'End-to-end 3D configurators, virtual property suites, or CGI campaigns delivered in 4 to 10 weeks with clear milestones and 100% client-owned code.',
+      'End-to-end 3D configurators, virtual property suites, or CGI campaigns delivered in 4 to 10 weeks with clear milestones. Final deliverables are transferred as set out in your contract.',
   },
   {
     number: '02',
@@ -238,7 +238,7 @@ const AboutPage = () => {
                 Elipse Studio is a creative technology studio for real-time 3D, AR/VR
                 and CGI. Most dev shops do not understand real-time graphics, and most 3D agencies do not understand e-commerce
                 pipelines or enterprise sales cycles. We built Elipse Studio to bridge game-engine engineering with
-                commercial design, giving global brands 100% ownership of fast, interactive 3D tools that sell products
+                commercial design, giving global brands fast, interactive 3D tools that sell products
                 and properties before they exist.
               </motion.p>
 

@@ -32,7 +32,7 @@ const UsVirtualShowroomsPage = () => {
     marquee: MARQUEE,
     stats: [
       { number: '24/7', label: 'Showroom availability for US & global visitors' },
-      { number: '9+', label: 'Years building real-time 3D environments' },
+      { number: '5+', label: 'Years building real-time 3D environments' },
       { number: '98%', label: 'Client satisfaction rate' },
       { number: 'CT', label: 'Illinois studio, US hours' },
     ],

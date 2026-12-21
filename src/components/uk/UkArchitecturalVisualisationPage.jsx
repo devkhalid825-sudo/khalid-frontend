@@ -47,7 +47,7 @@ const UkArchitecturalVisualisationPage = () => {
     marquee: MARQUEE,
     stats: [
       { number: '250+', label: 'UK & global developments visualised' },
-      { number: '9+', label: 'Years producing architectural CGI' },
+      { number: '5+', label: 'Years producing architectural CGI' },
       { number: '98%', label: 'Planning visual approval rate' },
       { number: '3', label: 'Global delivery hubs' },
     ],
@@ -87,7 +87,7 @@ const UkArchitecturalVisualisationPage = () => {
         { number: '98%', label: 'CGI verified views approved on first submission to UK planning authorities' },
         { number: '250+', label: 'UK & international developments visualised for planning and sales' },
         { number: '2-4wks', label: 'Typical turnaround from brief to finished exterior render' },
-        { number: '9+', label: 'Years producing architectural CGI for UK developers' },
+        { number: '5+', label: 'Years producing architectural CGI for UK developers' },
       ],
     },
     showcase: [
