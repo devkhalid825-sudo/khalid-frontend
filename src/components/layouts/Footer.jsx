@@ -102,7 +102,8 @@ const Footer = () => {
 
   return (
     <footer className="relative site-main-footer bg-[#223A9F] border-t border-white/10 text-white pt-12 md:pt-20 pb-28 md:pb-16 font-sans overflow-hidden transition-colors duration-300">
-      <style dangerouslySetInnerHTML={{ __html: `
+      <style dangerouslySetInnerHTML={{
+        __html: `
         /* Enforce identical clean sans-serif typography across ALL footer text (no serif bleed) */
         .site-main-footer,
         .site-main-footer p,

@@ -35,6 +35,11 @@ const capImg = getImgSrc(capImgRaw);
 const clothImg = getImgSrc(clothImgRaw);
 
 // Selected 3D Product Configurator Portfolio Builds
+const SHOW_COMPARISON_BLOCK = false;
+const SHOW_PROOF_BLOCK = false;
+const SHOW_KIA_VIEWER = false;
+const SHOW_PORTFOLIO_HEADING = false;
+
 const CONFIGURATOR_BUILDS = [
   {
     title: 'Kia Sportage 3D Configurator',
@@ -611,15 +616,15 @@ const ProductConfiguratorsPage = () => {
       {/* ======================================================== */}
       {/* 1. INTERACTIVE 3D CONFIGURATOR & WHY US COMPARISON GRID */}
       {/* ======================================================== */}
-      <section id="comparison" className="w-full px-4 sm:px-6 md:px-8 pt-[110px] sm:pt-[130px] pb-16 sm:pb-24 border-b border-white/10 bg-black">
-        <div className="max-w-4xl mx-auto text-center mb-10 sm:mb-14">
+      <section id="comparison" className="w-full px-4 sm:px-6 md:px-8 pt-[110px] sm:pt-[130px] pb-2 sm:pb-2 bg-black">
+        <div className="max-w-6xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase font-mono bg-[#3558D4]/10 border border-[#4169E1]/25 text-[#4169E1] mb-4">
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
             </svg>
             <span>Uncompromising Interactive Performance</span>
           </div>
-          <h1 className="text-[clamp(1.5rem,4.2vw,3.25rem)] font-bold tracking-tight leading-[1.18] text-white max-w-5xl mx-auto">
+          <h1 className="text-[clamp(1.4rem,3.6vw,3rem)] font-bold tracking-tight leading-[1.18] text-white max-w-6xl mx-auto text-balance">
             <span className="block">3D Product Configurator Development</span>{' '}
             <span className="block bg-gradient-to-r from-white via-[#8ca8ff] to-[#4169E1] bg-clip-text text-transparent">
               for Ecommerce and Manufacturers
@@ -630,14 +635,14 @@ const ProductConfiguratorsPage = () => {
           <p className="text-sm sm:text-base md:text-lg mt-3 leading-relaxed font-light text-zinc-300 max-w-2xl mx-auto">
             Elipse Studio builds custom 3D product configurators that let buyers change colors, materials, and options in real time, then send the finished configuration to checkout or to your sales team. We build in browser-native WebGL when speed and low running cost matter most, and in Unreal Engine 5 with Pixel Streaming when photoreal quality justifies cloud GPU hosting. The right route depends on your product, your catalog, and your commerce platform.
           </p>
-          <p className="text-xs sm:text-sm mt-3 font-light text-zinc-400 max-w-2xl mx-auto">
-            Planning a build? See <Link href="/blog/3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027" className="underline underline-offset-4 text-[#8ca8ff] hover:text-white">what a configurator costs</Link> and how we handle <Link href="/blog/cad-to-webgl-optimization-2027" className="underline underline-offset-4 text-[#8ca8ff] hover:text-white">CAD to WebGL optimization</Link>.
-          </p>
         </div>
 
-        {/* Live Interactive Configurator Embed (Where video was on ArchViz) */}
-        <CarConfiguratorViewer />
+        {/* Hidden for now (per request): live Kia configurator launch card. Set SHOW_KIA_VIEWER to true to bring it back. */}
+        {SHOW_KIA_VIEWER && <CarConfiguratorViewer />}
 
+        {/* Hidden for now (per request): AEO summary + photography-vs-WebGL comparison. Set SHOW_COMPARISON_BLOCK to true to bring it back. */}
+        {SHOW_COMPARISON_BLOCK && (
+        <>
         {/* AEO Definition Box (Positioned below main container) */}
         <div className="max-w-4xl mx-auto mt-8 sm:mt-12 p-5 sm:p-6 rounded-2xl bg-[#0E0E10] border border-[#4169E1]/30 text-left shadow-[0_4px_25px_rgba(65,105,225,0.08)]">
           <div className="flex items-center gap-2 mb-2.5">
@@ -705,16 +710,20 @@ const ProductConfiguratorsPage = () => {
             </ul>
           </div>
         </div>
+        </>
+        )}
       </section>
 
       {/* ======================================================== */}
       {/* 2. RECENT CONFIGURATOR BUILDS (MAIN SHOWCASE GALLERY)    */}
       {/* ======================================================== */}
       <section
-        className="w-full py-16 sm:py-24 border-b border-white/10 bg-black"
+        className="w-full pt-0 pb-16 sm:pb-24 border-b border-white/10 bg-black"
         id="configurator-gallery"
       >
         <div className="home-container">
+        {/* Hidden for now (per request): "Selected 3D Product Configurator Portfolio" heading + intro. Set SHOW_PORTFOLIO_HEADING to true to bring it back. */}
+        {SHOW_PORTFOLIO_HEADING && (
         <div className="mb-8 sm:mb-10 text-center max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase font-mono bg-[#3558D4]/10 border border-[#4169E1]/25 text-[#4169E1] mb-3">
             <span>Proven Track Record</span>
@@ -726,8 +735,9 @@ const ProductConfiguratorsPage = () => {
             Explore live builds and WebGL configurators engineered by Elipse Studio across automotive, consumer products, luxury marine, and enterprise apparel.
           </p>
         </div>
-
-        {/* Proof block: the three flagship builds */}
+        )}
+        {/* Hidden for now (per request): 3-card proof block (Kia, Bean Trailer, Volvo). Set SHOW_PROOF_BLOCK to true to bring it back. */}
+        {SHOW_PROOF_BLOCK && (
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mt-8 sm:mt-10">
           {[
             { href: '/project/kia-configurator', title: 'Kia Sportage 3D Configurator', text: 'An interactive 3D crossover configurator with day and night environments, custom rims, metallic paints, and cockpit inspection. Runs live in the browser.' },
@@ -741,9 +751,10 @@ const ProductConfiguratorsPage = () => {
             </Link>
           ))}
         </div>
+        )}
 
         {/* Interactive Category Filter Tabs */}
-        <div className="w-full max-w-5xl mx-auto flex justify-center mt-7 sm:mt-9">
+        <div className="w-full max-w-5xl mx-auto flex justify-center mt-2 sm:mt-3">
           <div className="service-filter-tabs max-w-full overflow-x-auto no-scrollbar flex flex-nowrap items-center gap-1 sm:gap-1.5 p-1.5 sm:p-2 rounded-full bg-[#0E0E10] border border-white/10 shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-xl">
             {CONFIGURATOR_TABS.map((tab) => {
               const isActive = activeTab === tab.id;
