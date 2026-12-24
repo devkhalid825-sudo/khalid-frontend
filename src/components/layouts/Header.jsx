@@ -95,10 +95,22 @@ const Header = ({ isBelowVideoMobile = false, darkHero = false, lightHero = fals
     setMounted(true);
     if (pathname === '/portfolio' || pathname === '/blog') {
       setHasDarkHero(!isLight);
-    } else if (!isBlogArticle && (darkHero || document.querySelector('.keep-dark-hero, .portfolio-hero-section, .case-studies-hero-section, .blogs-hero-section'))) {
-      setHasDarkHero(true);
     } else if (isBlogArticle || isPageLightHero) {
       setHasDarkHero(false);
+    } else if (darkHero) {
+      setHasDarkHero(true);
+    } else {
+      // Only a dark section at the very top of the page counts as a dark hero.
+      // (.keep-dark-hero is also used by mid-page blocks like ScopingBanner, which
+      // must not turn the header white over a light hero.) Always re-evaluate on
+      // navigation so a dark hero from the previous page does not carry over.
+      const heroEls = document.querySelectorAll('.keep-dark-hero, .portfolio-hero-section, .case-studies-hero-section, .blogs-hero-section');
+      const hasTopDarkHero = Array.from(heroEls).some((el) => {
+        if (el.classList.contains('scoping-banner')) return false;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        return top < 200;
+      });
+      setHasDarkHero(hasTopDarkHero);
     }
   }, [pathname, darkHero, isBlogArticle, isPageLightHero, isLight]);
 

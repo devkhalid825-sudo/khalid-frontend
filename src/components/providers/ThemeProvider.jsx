@@ -10,17 +10,12 @@ const ThemeContext = createContext({
 });
 
 export function ThemeProvider({ children }) {
-  // Read localStorage synchronously on first render so isLight is correct
-  // from the very first paint — no hydration flash
-  const [theme, setThemeState] = useState(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const saved = localStorage.getItem('theme');
-        if (saved === 'light' || saved === 'dark') return saved;
-      } catch {}
-    }
-    return 'dark';
-  });
+  // First render must match the server ('dark'). Reading localStorage here caused a
+  // hydration mismatch: React kept the server's dark-mode classes/styles on the header
+  // (white toggle + menu icon on a white page) until the theme was toggled.
+  // The <html> class is already set before paint by the inline script in layout.jsx,
+  // and the effect below switches React state to the saved theme right after mount.
+  const [theme, setThemeState] = useState('dark');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
