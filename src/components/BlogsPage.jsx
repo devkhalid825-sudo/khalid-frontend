@@ -9,6 +9,7 @@ import Contact from './features/Contact';
 import { m as motion } from 'framer-motion';
 import { FiSearch } from '@/components/ui/Icons';
 import { apiCall, getImgSrc, toCdnUrl } from '../utils/api';
+import { normalizeFoundingYear } from '@/utils/cmsHtml';
 import { useTheme } from '@/components/providers/ThemeProvider';
 
 
@@ -821,7 +822,7 @@ const BlogsPage = ({ initialBlogs }) => {
                         .map(b => ({
                             id: b.id,
                             title: b.title,
-                            excerpt: b.excerpt,
+                            excerpt: normalizeFoundingYear(b.excerpt),
                             image: b.image,
                             date: b.date,
                             category: b.category,

@@ -6,7 +6,7 @@ import { CAD_WEBGL_2027_FAQ } from '@/data/cadToWebgl2027Faq';
 import { buildMetadata, buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema, buildVideoObjectSchema } from '@/lib/seo';
 import BlogArticle from '@/components/BlogArticle';
 import { MultiJsonLd } from '@/components/seo/JsonLd';
-import { extractEmbeddedJsonLd } from '@/utils/cmsHtml';
+import { extractEmbeddedJsonLd, normalizeFoundingYear } from '@/utils/cmsHtml';
 
 import dynamic from 'next/dynamic';
 
@@ -1587,7 +1587,7 @@ function blogTitleFromData(data) {
 }
 
 function apiArticleSchemas(slugStr, data) {
-  const description = data.metaDescription || (data.excerpt || '').slice(0, 160);
+  const description = normalizeFoundingYear(data.metaDescription || (data.excerpt || '').slice(0, 160));
   const image = blogImageUrl(data.image);
   const blogTitle = blogTitleFromData(data);
   const schema = buildArticleSchema({

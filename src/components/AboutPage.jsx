@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect } from 'react';
 import { m as motion } from 'framer-motion';
 import Link from 'next/link';
 import { getImgSrc } from '../utils/api';
@@ -29,48 +29,11 @@ const statsData = [
   { label: '3D & Engineering Specialists', value: '30+' },
 ];
 
-// The server HTML carries the real number (crawlers and no-JS visitors used to
-// see "0+"). In the browser, a counter that is still below the fold is reset
-// to 0 and counts up when scrolled into view; one already on screen stays put.
+// Always render the final stat value directly so SSR HTML, crawlers, and
+// visitors never see "0+" or a reset-to-zero flash.
 const AnimatedCounter = ({ value, suffix }) => {
-  const num = parseInt(value);
-  const [count, setCount] = useState(num);
-  const [hasAnimated, setHasAnimated] = useState(false);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || hasAnimated) return;
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      setHasAnimated(true);
-      return;
-    }
-    setCount(0);
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setHasAnimated(true);
-        const duration = 2000;
-        const steps = 60;
-        const increment = num / steps;
-        let current = 0;
-        const timer = setInterval(() => {
-          current += increment;
-          if (current >= num) {
-            setCount(num);
-            clearInterval(timer);
-          } else {
-            setCount(Math.floor(current));
-          }
-        }, duration / steps);
-        observer.disconnect();
-      }
-    }, { threshold: 0.5 });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [num, hasAnimated]);
-
-  return <span ref={ref}>{count}{suffix || (value.includes('+') ? '+' : '')}</span>;
+  const num = parseInt(value, 10);
+  return <span>{num}{suffix || (value.includes('+') ? '+' : '')}</span>;
 };
 
 const footprintData = [

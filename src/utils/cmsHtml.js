@@ -20,6 +20,12 @@ const JSON_LD_SCRIPT_RE = /<script\b[^>]*type=["']application\/ld\+json["'][^>]*
 const typesOf = (node) => (node && typeof node === 'object' ? [].concat(node['@type'] || []) : []);
 const isPageLevel = (node) => typesOf(node).some((t) => PAGE_LEVEL_TYPES.has(t));
 
+// Elipse Studio was founded in 2021; legacy CMS posts occasionally contain "since 2014".
+export function normalizeFoundingYear(text) {
+  if (!text || typeof text !== 'string') return text;
+  return text.replace(/\b(since\s+)2014\b/gi, '$12021');
+}
+
 // A page has exactly one <h1> (the layout's title), so editor <h1> becomes <h2>.
 export function demoteH1(html) {
   if (!html || typeof html !== 'string') return html;
@@ -48,7 +54,7 @@ export function extractEmbeddedJsonLd(html) {
 
   for (const match of html.matchAll(JSON_LD_SCRIPT_RE)) {
     try {
-      const parsed = JSON.parse(match[1].trim());
+      const parsed = JSON.parse(normalizeFoundingYear(match[1].trim()));
       collect(parsed);
     } catch {
       // Ignore malformed JSON-LD pasted in CMS body
@@ -65,4 +71,4 @@ export function stripEmbeddedPageSchema(html) {
   return html.replace(JSON_LD_SCRIPT_RE, '');
 }
 
-export const cleanCmsHtml = (html) => demoteH1(stripEmbeddedPageSchema(html));
+export const cleanCmsHtml = (html) => normalizeFoundingYear(demoteH1(stripEmbeddedPageSchema(html)));

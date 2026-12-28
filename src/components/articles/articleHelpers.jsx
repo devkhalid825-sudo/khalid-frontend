@@ -79,26 +79,7 @@ export const ImagePlaceholder = ({ height = "h-[400px]", text = "Asset", classNa
 };
 
 export const StatCard = ({ number, label, suffix = "", delay = 0 }) => {
-  const target = parseInt(number);
-  // Real number in the server HTML (crawlers saw "0"); the count-up runs client-side.
-  const [count, setCount] = useState(target);
-
-  useEffect(() => {
-    // The first tick (16ms) drops the count back near 0 and it counts up from there.
-    let start = 0;
-    const duration = 2000;
-    const increment = target / (duration / 16);
-    const timer = setInterval(() => {
-      start += increment;
-      if (start >= target) {
-        setCount(target);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(start));
-      }
-    }, 16);
-    return () => clearInterval(timer);
-  }, [target]);
+  const target = parseInt(number, 10);
 
   return (
     <motion.div
@@ -109,7 +90,7 @@ export const StatCard = ({ number, label, suffix = "", delay = 0 }) => {
       className="p-8 rounded-[40px] bg-white border border-gray-100 shadow-sm text-center hover:border-[#4169E1]/30 transition-all duration-500 group"
     >
       <h3 className="text-base md:text-lg font-normal text-[#0D0D0D] mb-2 tracking-tighter">
-        {count}{suffix}
+        {target}{suffix}
       </h3>
       <p className="text-gray-500 text-sm uppercase tracking-widest font-semibold group-hover:text-[#4169E1] transition-colors duration-300">
         {label}

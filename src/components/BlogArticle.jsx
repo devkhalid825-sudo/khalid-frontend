@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { FiArrowLeft } from '@/components/ui/Icons';
 import { apiCall, getYoutubeEmbed, BACKEND_ORIGIN } from '../utils/api';
 import AhmedFoodLayout from './AhmedFoodLayout';
+import { normalizeFoundingYear } from '@/utils/cmsHtml';
 
 /**
  * Normalize a blog image URL coming from the backend.
@@ -101,8 +102,8 @@ const BlogArticle = ({ slug, canonicalSlug, initialData, showMidArticleCta }) =>
         meta={meta}
         heroVideo={blog.video ? getYoutubeEmbed(blog.video) : undefined}
         heroImage={resolveBlogImg(blog.image)}
-        overview={blog.excerpt || ''}
-        challenge={sections[0]?.content || ''}
+        overview={normalizeFoundingYear(blog.excerpt || '')}
+        challenge={normalizeFoundingYear(sections[0]?.content || '')}
         content={blog.content || ''}
         sections={sections}
         gallery={gallery}

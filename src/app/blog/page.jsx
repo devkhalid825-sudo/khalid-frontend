@@ -1,8 +1,8 @@
 import BlogsPage from '@/components/BlogsPage';
 import { MultiJsonLd } from '@/components/seo/JsonLd';
-import { apiCall } from '@/utils/api';
+import { apiCall, SITE_URL } from '@/utils/api';
 import { buildMetadata } from '@/lib/seo';
-import { SITE_URL } from '@/utils/api';
+import { normalizeFoundingYear } from '@/utils/cmsHtml';
 
 export const revalidate = 0; // No cache — always fetch fresh data from backend
 
@@ -49,7 +49,7 @@ export default async function Page() {
         .map((b) => ({
           id: b.id,
           title: b.title,
-          excerpt: b.excerpt,
+          excerpt: normalizeFoundingYear(b.excerpt),
           image: b.image,
           date: b.date,
           category: b.category,

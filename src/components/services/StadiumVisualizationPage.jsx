@@ -42,7 +42,7 @@ const STADIUM_PROJECTS = [
     desc: 'Section-by-section 360° stadium renders and 3D environment built for interactive seat selection.',
   },
   {
-    title: 'Amalie Arena',
+    title: 'Benchmark International Arena (formerly Amalie Arena)',
     image: 'https://api.elipsestudio.com/media/68',
     projectPath: '/project/amalie-arena',
     tag: 'Arena Visualization',
@@ -157,18 +157,6 @@ const StadiumVisualizationPage = () => {
 
         <div className="mt-10 sm:mt-14">
           <StadiumVideoPlayer />
-        </div>
-
-        <div className="max-w-4xl mx-auto mt-8 sm:mt-12 p-5 sm:p-6 rounded-2xl bg-[#0E0E10] border border-[#4169E1]/30 text-left shadow-[0_4px_25px_rgba(65,105,225,0.08)]">
-          <div className="flex items-center gap-2 mb-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#3558D4] animate-pulse" />
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#4169E1] font-semibold">
-              AEO Quick Summary · Stadium Visualization Definition
-            </span>
-          </div>
-          <p className="text-sm sm:text-base text-zinc-200 leading-relaxed font-light">
-            Stadium seat-view visualization is a set of 360-degree renders, one for each seating section, made from a full 3D model of the venue. On a ticketing website, the buyer selects a section and sees the matching view before purchasing.
-          </p>
         </div>
 
         <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 sm:mt-16">
