@@ -61,6 +61,7 @@ import autoRestomodCardRaw from '../assets/About-page/newkia.webp';
 import gsplatCardRaw from '../assets/ElipseImages/personal/Digital twins.webp';
 import pricingGuideCardRaw from '../assets/About-page/volvo-s90-ue5-hero.webp';
 import studioPhotoCardRaw from '../assets/About-page/towel.webp';
+import paybackCardRaw from '../assets/About-page/cap-23.webp';
 import cadWebgl2027CardRaw from '../assets/About-page/golf-2.webp';
 import tradeShowCardRaw from '../assets/About-page/aerospace-booth-hero.webp';
 import leadGenCardRaw from '../assets/About-page/volvo-s90-ue5-hero.webp';
@@ -115,6 +116,7 @@ const volvoUe5 = getImgSrc(volvoUe5Raw);
 const pricingGuideCard = getImgSrc(pricingGuideCardRaw);
 const studioPhotoCard = getImgSrc(studioPhotoCardRaw);
 const cadWebgl2027Card = getImgSrc(cadWebgl2027CardRaw);
+const paybackCard = getImgSrc(paybackCardRaw);
 const tradeShowCard = getImgSrc(tradeShowCardRaw);
 
 const staticImages = {
@@ -124,6 +126,15 @@ const staticImages = {
 };
 
 const staticPosts = [
+    {
+        id: 'static-3d-configurator-payback-period-calculator',
+        title: '3D Configurator Payback Period: How to Calculate It Before You Build',
+        excerpt: 'Work out your 3D configurator payback period before you build: three levers, a simple formula, and conservative, baseline and strong scenarios.',
+        image: paybackCard,
+        date: 'DECEMBER 28, 2026',
+        category: '3D Configurators',
+        url: '/blog/3d-configurator-payback-period-calculator',
+    },
     {
         id: 'static-cad-to-webgl-optimization-2027',
         title: 'CAD to WebGL Optimization in 2027: How We Shrink 500MB Industrial Files for Fast Browser Configurators',

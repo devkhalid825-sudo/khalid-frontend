@@ -109,15 +109,15 @@ export const DataTable = ({ title, cols, rows }) => (
   </div>
 );
 
-export const Split = ({ n, pill, title, intro, frame, children }) => (
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 mb-8 items-start">
+export const Split = ({ n, pill, title, intro, frame, children, align = 'items-start', frameClassName = 'md:pt-6' }) => (
+  <div className={`grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 mb-8 ${align}`}>
     <div>
       <EntryHead n={n} pill={pill} title={title}>
         <P>{intro}</P>
       </EntryHead>
       {children}
     </div>
-    <div className="md:pt-6">{frame}</div>
+    <div className={frameClassName}>{frame}</div>
   </div>
 );
 

@@ -10,7 +10,7 @@ import { Stat } from './articleKit';
 
 const CALENDLY_URL = 'https://calendly.com/bilal-lania-elipsestudio/15-mins-meeting';
 
-const ArticleShell = ({ trackId, titleAccent, titleRest, subtitle, byline, meta, heroImg, heroAlt, marquee, tldrLabel, tldr, tldrExtra, snapshotLabel, stats, children, ctaTitle, ctaBody, ctaBody2, footerLine }) => {
+const ArticleShell = ({ trackId, titleAccent, titleRest, subtitle, byline, meta, heroImg, heroAlt, heroImgClassName = 'object-center', marquee, tldrLabel, tldr, tldrExtra, snapshotLabel, stats, children, ctaTitle, ctaBody, ctaBody2, footerLine }) => {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -43,7 +43,7 @@ const ArticleShell = ({ trackId, titleAccent, titleRest, subtitle, byline, meta,
             <div className="w-full max-w-4xl lg:max-w-5xl mx-auto px-2 sm:px-4 mb-8 sm:mb-10 relative">
               <div className="absolute inset-0 max-w-3xl mx-auto bg-blue-100/60 rounded-full blur-3xl -z-10 pointer-events-none" />
               <div className="relative w-full aspect-video rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-white bg-black z-10">
-                <img src={heroImg} alt={heroAlt} className="w-full h-full object-cover" decoding="async" />
+                <img src={heroImg} alt={heroAlt} className={`w-full h-full object-cover ${heroImgClassName}`} decoding="async" />
               </div>
             </div>
 

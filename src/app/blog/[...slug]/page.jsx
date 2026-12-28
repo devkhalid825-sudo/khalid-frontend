@@ -3,6 +3,7 @@ import { apiCall, SITE_URL } from '@/utils/api';
 import { PRICING_GUIDE_FAQ } from '@/data/pricingGuideFaq';
 import { STUDIO_PHOTO_FAQ } from '@/data/studioPhotographyFaq';
 import { CAD_WEBGL_2027_FAQ } from '@/data/cadToWebgl2027Faq';
+import { PAYBACK_PERIOD_FAQ } from '@/data/paybackPeriodFaq';
 import { buildMetadata, buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema, buildVideoObjectSchema } from '@/lib/seo';
 import BlogArticle from '@/components/BlogArticle';
 import { MultiJsonLd } from '@/components/seo/JsonLd';
@@ -11,6 +12,7 @@ import { extractEmbeddedJsonLd, normalizeFoundingYear } from '@/utils/cmsHtml';
 import dynamic from 'next/dynamic';
 
 const staticArticles = {
+  '3d-configurator-payback-period-calculator': dynamic(() => import('@/components/articles/ConfiguratorPaybackPeriodArticle')),
   'cad-to-webgl-optimization-2027': dynamic(() => import('@/components/articles/CadToWebglOptimization2027Article')),
   '3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027': dynamic(() => import('@/components/articles/TradeShowKioskOfflineVsCloudArticle')),
   '3d-configurator-lead-generation-progressive-scoping-funnels-2027': dynamic(() => import('@/components/articles/ConfiguratorLeadGenFunnelsArticle')),
@@ -86,6 +88,13 @@ const staticArticles = {
 };
 
 const staticArticleMetadata = {
+  '3d-configurator-payback-period-calculator': {
+    title: '3D Configurator Payback Period: Formula and Cases',
+    description: 'Work out your 3D configurator payback period before you build: three levers, a simple formula, and conservative, baseline and strong scenarios.',
+    keywords: ['3D configurator payback period', '3D product configurator ROI', 'interactive 3D conversion rate lift', 'reduce ecommerce returns 3D configurator', 'B2B spatial commerce ROI'],
+    canonical: `${SITE_URL}/blog/3d-configurator-payback-period-calculator`,
+    ogImage: `${SITE_URL}/assets/blog/3d-configurator-payback-period.webp`,
+  },
   'cad-to-webgl-optimization-2027': {
     title: 'CAD to WebGL Optimization in 2027 | Elipse Studio',
     description: 'How we turn 500MB STEP assemblies into fast WebGL configurators: tessellation, retopology, Draco vs Meshopt, KTX2, LOD streaming, and budgets.',
@@ -948,6 +957,7 @@ function staticArticleSchemas(slugStr, meta) {
   const isNewOctober = isInteractive3d || isUkArchViz || isArProduct || isCadToWebgl || isAutomotiveConfigurator || isAuProductConfigurator;
 
   const getPublishedDate = () => {
+    if (slugStr === '3d-configurator-payback-period-calculator') return '2026-12-28';
     if (slugStr === 'cad-to-webgl-optimization-2027') return '2026-12-16';
     if (slugStr === 'interactive-3d-product-visuals-vs-traditional-studio-photography-2027') return '2026-12-10';
     if (slugStr === '3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027') return '2026-12-09';
@@ -1390,6 +1400,8 @@ function staticArticleSchemas(slugStr, meta) {
 
   if (slugStr === '3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027') extraSchemas = [buildFaqSchema(PRICING_GUIDE_FAQ), authorSchema];
   if (slugStr === 'interactive-3d-product-visuals-vs-traditional-studio-photography-2027') extraSchemas = [buildFaqSchema(STUDIO_PHOTO_FAQ), authorSchema];
+
+  if (slugStr === '3d-configurator-payback-period-calculator') extraSchemas = [buildFaqSchema(PAYBACK_PERIOD_FAQ)];
 
   if (slugStr === 'cad-to-webgl-optimization-2027') extraSchemas = [buildFaqSchema(CAD_WEBGL_2027_FAQ), authorSchema];
 
