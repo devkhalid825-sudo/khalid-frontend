@@ -331,7 +331,7 @@ const CadToWebglOptimization2027Article = () => (
 
     <Section>
       <P className="max-w-4xl">
-        Explore our <Int href="/us/services/3d-product-configurators">3D product configurator service and request a CAD feasibility audit</Int>. For the broader view, read our <Int href="/blog/cad-to-webgl-enterprise-3d-optimization-pipeline-2026">2026 guide to CAD to WebGL conversion</Int>.
+        Explore our <Int href="/us/services/3d-product-configurators">3D product configurator service and request a CAD feasibility audit</Int>. For the broader view, read our <Int href="/blog/cad-to-webgl-enterprise-3d-optimization-pipeline-2026">2026 guide to CAD to WebGL conversion</Int>. Before you send files or issue an RFP, work through our <Int href="/blog/cad-to-3d-configurator-prep-guide">CAD to configurator prep guide</Int>.
       </P>
     </Section>
 

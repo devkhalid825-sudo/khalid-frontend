@@ -62,6 +62,8 @@ import gsplatCardRaw from '../assets/ElipseImages/personal/Digital twins.webp';
 import pricingGuideCardRaw from '../assets/About-page/volvo-s90-ue5-hero.webp';
 import studioPhotoCardRaw from '../assets/About-page/towel.webp';
 import paybackCardRaw from '../assets/About-page/cap-23.webp';
+import manufacturerRoiCardRaw from '../assets/About-page/bean-6-hd.webp';
+import cadPrepCardRaw from '../assets/About-page/technology.webp';
 import cadWebgl2027CardRaw from '../assets/About-page/golf-2.webp';
 import tradeShowCardRaw from '../assets/About-page/aerospace-booth-hero.webp';
 import leadGenCardRaw from '../assets/About-page/volvo-s90-ue5-hero.webp';
@@ -117,6 +119,8 @@ const pricingGuideCard = getImgSrc(pricingGuideCardRaw);
 const studioPhotoCard = getImgSrc(studioPhotoCardRaw);
 const cadWebgl2027Card = getImgSrc(cadWebgl2027CardRaw);
 const paybackCard = getImgSrc(paybackCardRaw);
+const manufacturerRoiCard = getImgSrc(manufacturerRoiCardRaw);
+const cadPrepCard = getImgSrc(cadPrepCardRaw);
 const tradeShowCard = getImgSrc(tradeShowCardRaw);
 
 const staticImages = {
@@ -126,6 +130,24 @@ const staticImages = {
 };
 
 const staticPosts = [
+    {
+        id: 'static-3d-product-configurator-roi-manufacturers-2027',
+        title: '3D Product Configurator ROI for Manufacturers in 2027: How to Measure Quote Speed, Conversion Lift, and Return Reduction',
+        excerpt: 'How to measure 3D product configurator ROI: quote speed, conversion lift, fewer configuration errors and a simple payback formula for manufacturers.',
+        image: manufacturerRoiCard,
+        date: 'DECEMBER 30, 2026',
+        category: '3D Configurators',
+        url: '/blog/3d-product-configurator-roi-manufacturers-2027',
+    },
+    {
+        id: 'static-cad-to-3d-configurator-prep-guide',
+        title: 'CAD to Configurator Prep Guide: How Manufacturers Turn STEP and SolidWorks Files Into Fast 3D Web Builds (2027)',
+        excerpt: 'What to send, what to strip, and how to pick WebGL or Unreal Engine 5 before you issue an RFP. Includes a CAD readiness checklist.',
+        image: cadPrepCard,
+        date: 'DECEMBER 30, 2026',
+        category: 'WebGL Engineering',
+        url: '/blog/cad-to-3d-configurator-prep-guide',
+    },
     {
         id: 'static-3d-configurator-payback-period-calculator',
         title: '3D Configurator Payback Period: How to Calculate It Before You Build',

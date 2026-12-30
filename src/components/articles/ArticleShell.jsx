@@ -69,8 +69,9 @@ const ArticleShell = ({ trackId, titleAccent, titleRest, subtitle, byline, meta,
 
         {/* MARQUEE */}
         <section className="my-6 sm:my-10 md:my-12 overflow-hidden border-y border-zinc-200 py-3 sm:py-4 -mx-3 sm:-mx-6 md:-mx-10 lg:-mx-14 xl:-mx-16" style={{ backgroundColor: '#0B0D14' }}>
-          <div className="flex space-x-12 animate-marquee-custom whitespace-nowrap text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight">
-            {[...marquee, ...marquee].map((item, i) => (
+          <div style={{ animationDuration: '135s' }} className="flex space-x-12 pr-12 animate-marquee-custom whitespace-nowrap text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight">
+            {/* Six copies so the strip never runs out on wide screens; the CSS scrolls exactly half, so keep the count even. */}
+            {Array.from({ length: 6 }, () => marquee).flat().map((item, i) => (
               <span key={i} style={{ color: item === '✦' ? '#3B82F6' : '#FFFFFF' }}>{item}</span>
             ))}
           </div>
@@ -105,16 +106,18 @@ const ArticleShell = ({ trackId, titleAccent, titleRest, subtitle, byline, meta,
             <p className="text-zinc-600 font-sans text-xs sm:text-sm md:text-base leading-relaxed mb-4 max-w-2xl mx-auto">{ctaBody}</p>
             <p className="text-zinc-600 font-sans text-xs sm:text-sm md:text-base leading-relaxed mb-8 max-w-2xl mx-auto">{ctaBody2}</p>
 
-            <div className="grid grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center justify-center gap-3 max-w-md sm:max-w-2xl mx-auto">
-              <a data-track-id={`article-calendly-${trackId}-footer`} href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="col-span-2 w-full sm:w-auto whitespace-nowrap px-6 py-3.5 rounded-full bg-[#3558D4] hover:bg-[#2c49b3] active:scale-95 text-white font-sans font-semibold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
-                <span>Book a Scoping Call</span>
-                <FiArrowRight className="text-sm" />
+            <div className="grid grid-cols-3 sm:flex sm:flex-row items-stretch sm:items-center justify-center gap-2 sm:gap-3 max-w-md sm:max-w-2xl mx-auto">
+              <a data-track-id={`article-calendly-${trackId}-footer`} href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto whitespace-nowrap px-2 sm:px-6 py-3.5 rounded-full bg-[#3558D4] hover:bg-[#2c49b3] active:scale-95 text-white font-sans font-semibold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <span className="sm:hidden">Book Call</span>
+                <span className="hidden sm:inline">Book a Scoping Call</span>
+                <FiArrowRight className="text-sm shrink-0" />
               </a>
-              <Link href="/contact" className="w-full sm:w-auto whitespace-nowrap px-4 sm:px-6 py-3.5 rounded-full border border-zinc-300 hover:bg-zinc-100 active:scale-95 text-zinc-800 font-sans font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer">
-                Contact Our Team
+              <Link href="/contact" className="w-full sm:w-auto whitespace-nowrap px-2 sm:px-6 py-3.5 rounded-full border border-zinc-300 hover:bg-zinc-100 active:scale-95 text-zinc-800 font-sans font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+                <span className="sm:hidden">Contact</span>
+                <span className="hidden sm:inline">Contact Our Team</span>
               </Link>
-              <button onClick={handleCopyLink} className="w-full sm:w-auto whitespace-nowrap px-4 sm:px-6 py-3.5 rounded-full border border-zinc-300 hover:bg-zinc-100 active:scale-95 text-zinc-800 font-sans font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer">
-                {copied ? (<><FiCheck className="text-black" /><span>Link Copied</span></>) : (<><FiCopy className="text-zinc-800" /><span>Share Guide</span></>)}
+              <button onClick={handleCopyLink} className="w-full sm:w-auto whitespace-nowrap px-2 sm:px-6 py-3.5 rounded-full border border-zinc-300 hover:bg-zinc-100 active:scale-95 text-zinc-800 font-sans font-semibold text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+                {copied ? (<><FiCheck className="text-black" /><span className="sm:hidden">Copied</span><span className="hidden sm:inline">Link Copied</span></>) : (<><FiCopy className="text-zinc-800" /><span className="sm:hidden">Share</span><span className="hidden sm:inline">Share Guide</span></>)}
               </button>
             </div>
 

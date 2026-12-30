@@ -4,6 +4,8 @@ import { PRICING_GUIDE_FAQ } from '@/data/pricingGuideFaq';
 import { STUDIO_PHOTO_FAQ } from '@/data/studioPhotographyFaq';
 import { CAD_WEBGL_2027_FAQ } from '@/data/cadToWebgl2027Faq';
 import { PAYBACK_PERIOD_FAQ } from '@/data/paybackPeriodFaq';
+import { MANUFACTURER_ROI_FAQ } from '@/data/manufacturerRoiFaq';
+import { CAD_PREP_GUIDE_FAQ } from '@/data/cadPrepGuideFaq';
 import { buildMetadata, buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema, buildVideoObjectSchema } from '@/lib/seo';
 import BlogArticle from '@/components/BlogArticle';
 import { MultiJsonLd } from '@/components/seo/JsonLd';
@@ -12,6 +14,8 @@ import { extractEmbeddedJsonLd, normalizeFoundingYear } from '@/utils/cmsHtml';
 import dynamic from 'next/dynamic';
 
 const staticArticles = {
+  '3d-product-configurator-roi-manufacturers-2027': dynamic(() => import('@/components/articles/ManufacturerConfiguratorRoiArticle')),
+  'cad-to-3d-configurator-prep-guide': dynamic(() => import('@/components/articles/CadConfiguratorPrepGuideArticle')),
   '3d-configurator-payback-period-calculator': dynamic(() => import('@/components/articles/ConfiguratorPaybackPeriodArticle')),
   'cad-to-webgl-optimization-2027': dynamic(() => import('@/components/articles/CadToWebglOptimization2027Article')),
   '3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027': dynamic(() => import('@/components/articles/TradeShowKioskOfflineVsCloudArticle')),
@@ -88,6 +92,20 @@ const staticArticles = {
 };
 
 const staticArticleMetadata = {
+  '3d-product-configurator-roi-manufacturers-2027': {
+    title: '3D Product Configurator ROI for Manufacturers (2027 Guide)',
+    description: 'How to measure 3D product configurator ROI: quote speed, conversion lift, fewer configuration errors and a simple payback formula for manufacturers.',
+    keywords: ['3D product configurator ROI', 'B2B 3D configurator business case', 'custom manufacturing configurator ROI', 'interactive 3D configurator conversion rate', 'spatial commerce ROI'],
+    canonical: `${SITE_URL}/blog/3d-product-configurator-roi-manufacturers-2027`,
+    ogImage: `${SITE_URL}/assets/blog/3d-configurator-roi-manufacturers.webp`,
+  },
+  'cad-to-3d-configurator-prep-guide': {
+    title: 'CAD to 3D Configurator: Prep Guide for STEP Files',
+    description: 'CAD to 3D configurator prep: what to send, what to strip, and how to pick WebGL or Unreal Engine 5 before you issue an RFP. Includes a readiness checklist.',
+    keywords: ['CAD to 3D configurator', 'STEP file to WebGL configurator', 'SolidWorks to Three.js PlayCanvas', '3D configurator CAD optimization cost', 'NDA CAD handling 3D agency'],
+    canonical: `${SITE_URL}/blog/cad-to-3d-configurator-prep-guide`,
+    ogImage: `${SITE_URL}/assets/blog/cad-to-3d-configurator-prep-guide.webp`,
+  },
   '3d-configurator-payback-period-calculator': {
     title: '3D Configurator Payback Period: Formula and Cases',
     description: 'Work out your 3D configurator payback period before you build: three levers, a simple formula, and conservative, baseline and strong scenarios.',
@@ -957,6 +975,7 @@ function staticArticleSchemas(slugStr, meta) {
   const isNewOctober = isInteractive3d || isUkArchViz || isArProduct || isCadToWebgl || isAutomotiveConfigurator || isAuProductConfigurator;
 
   const getPublishedDate = () => {
+    if (slugStr === '3d-product-configurator-roi-manufacturers-2027' || slugStr === 'cad-to-3d-configurator-prep-guide') return '2026-12-30';
     if (slugStr === '3d-configurator-payback-period-calculator') return '2026-12-28';
     if (slugStr === 'cad-to-webgl-optimization-2027') return '2026-12-16';
     if (slugStr === 'interactive-3d-product-visuals-vs-traditional-studio-photography-2027') return '2026-12-10';
@@ -1400,6 +1419,9 @@ function staticArticleSchemas(slugStr, meta) {
 
   if (slugStr === '3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027') extraSchemas = [buildFaqSchema(PRICING_GUIDE_FAQ), authorSchema];
   if (slugStr === 'interactive-3d-product-visuals-vs-traditional-studio-photography-2027') extraSchemas = [buildFaqSchema(STUDIO_PHOTO_FAQ), authorSchema];
+
+  if (slugStr === '3d-product-configurator-roi-manufacturers-2027') extraSchemas = [buildFaqSchema(MANUFACTURER_ROI_FAQ)];
+  if (slugStr === 'cad-to-3d-configurator-prep-guide') extraSchemas = [buildFaqSchema(CAD_PREP_GUIDE_FAQ)];
 
   if (slugStr === '3d-configurator-payback-period-calculator') extraSchemas = [buildFaqSchema(PAYBACK_PERIOD_FAQ)];
 

@@ -245,7 +245,7 @@ const ConfiguratorPricingGuideArticle = () => (
 
       <H4>A payback formula you can use on your own numbers</H4>
       <P className="mb-5 max-w-4xl">
-        Divide the year one midpoint by the gross margin on one incremental order. The answer is how many extra orders the configurator must influence to pay for itself. With an illustrative $6,000 margin per order, the midpoints work out as follows.
+        Divide the year one midpoint by the gross margin on one incremental order. The answer is how many extra orders the configurator must influence to pay for itself. With an illustrative $6,000 margin per order, the midpoints work out as follows. To add quote, error and photography savings to this math, see our <Int href="/blog/3d-product-configurator-roi-manufacturers-2027">3D product configurator ROI guide</Int>.
       </P>
       <DataTable
         title="Break-even orders"

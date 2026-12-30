@@ -3,7 +3,7 @@
 // Small presentational helpers shared by the 2027 pricing / product-visual guides.
 import React, { useId, useState } from 'react';
 import Link from 'next/link';
-import { FiPlus, FiZap } from 'react-icons/fi';
+import { FiCheck, FiPlus, FiZap } from 'react-icons/fi';
 
 export const Ext = ({ href, children }) => (
   <a href={href} target="_blank" rel="noopener noreferrer" className="underline font-semibold text-zinc-900 hover:text-[#2563EB]">
@@ -17,10 +17,10 @@ export const Int = ({ href, children }) => (
   </Link>
 );
 
-export const Frame = ({ src, cap, alt }) => (
+export const Frame = ({ src, cap, alt, position }) => (
   <div className="flex flex-col gap-2.5 w-full">
     <figure className="relative aspect-video overflow-hidden rounded-2xl bg-zinc-100 border border-zinc-200 shadow-sm w-full">
-      <img alt={alt || cap || 'Interactive 3D work by Elipse Studio'} src={src} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+      <img alt={alt || cap || 'Interactive 3D work by Elipse Studio'} src={src} loading="lazy" decoding="async" className="w-full h-full object-cover" style={position ? { objectPosition: position } : undefined} />
     </figure>
     {cap && <p className="font-serif italic text-xs sm:text-sm text-zinc-500 text-center sm:text-left">{cap}</p>}
   </div>
@@ -109,7 +109,19 @@ export const DataTable = ({ title, cols, rows }) => (
   </div>
 );
 
-export const Split = ({ n, pill, title, intro, frame, children, align = 'items-start', frameClassName = 'md:pt-6' }) => (
+export const Split = ({ n, pill, title, intro, frame, children, align = 'items-start', frameClassName = 'md:pt-6', headAbove = false }) => (headAbove ? (
+  // Heading on its own row, with the text centred against the image below it.
+  <div className="mb-8">
+    <EntryHead n={n} pill={pill} title={title} />
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 items-center">
+      <div>
+        <P className="mb-4">{intro}</P>
+        {children}
+      </div>
+      <div>{frame}</div>
+    </div>
+  </div>
+) : (
   <div className={`grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 mb-8 ${align}`}>
     <div>
       <EntryHead n={n} pill={pill} title={title}>
@@ -119,25 +131,61 @@ export const Split = ({ n, pill, title, intro, frame, children, align = 'items-s
     </div>
     <div className={frameClassName}>{frame}</div>
   </div>
-);
+));
 
 export const Section = ({ children }) => (
   <article className="py-10 sm:py-14 border-b border-zinc-200">{children}</article>
 );
 
-export const RelatedLinks = ({ links }) => (
+export const RelatedLinks = ({ links, centered = false }) => (
   <Section>
+    <div className={centered ? 'text-center' : ''}>
     <Pill>Related Work</Pill>
     <h3 className="font-serif font-medium text-xl sm:text-2xl md:text-3xl text-zinc-900 leading-tight mb-5">Explore Elipse Studio 3D Work</h3>
-    <div className="flex flex-wrap gap-2.5 sm:gap-3">
+    </div>
+    <div className={`flex gap-2.5 sm:gap-3 ${centered ? 'flex-col sm:flex-row sm:flex-wrap sm:justify-center' : 'flex-wrap'}`}>
       {links.map((item) => (
-        <Link key={item.href} href={item.href} className="px-4 py-2 rounded-full border border-zinc-300 bg-zinc-50 hover:bg-zinc-100 hover:border-zinc-400 text-xs sm:text-sm font-medium text-zinc-800 transition-colors">
+        <Link key={item.href} href={item.href} className="text-center px-4 py-2 rounded-full border border-zinc-300 bg-zinc-50 hover:bg-zinc-100 hover:border-zinc-400 text-xs sm:text-sm font-medium text-zinc-800 transition-colors">
           {item.label}
         </Link>
       ))}
     </div>
   </Section>
 );
+
+/** Tickable list with a progress count. Ticks last only while the page is open. */
+export const Checklist = ({ title, items }) => {
+  const [done, setDone] = useState([]);
+  const toggle = (i) => setDone((d) => (d.includes(i) ? d.filter((x) => x !== i) : [...d, i]));
+  return (
+    <div className="max-w-4xl mx-auto my-4 rounded-2xl border border-zinc-300 bg-white shadow-sm overflow-hidden">
+      <div className="px-4 sm:px-6 py-4 border-b border-zinc-200 bg-zinc-50">
+        <div className="flex items-center justify-between gap-4 mb-3">
+          <p className="font-bold text-sm sm:text-base text-zinc-900">{title}</p>
+          <p className="text-xs sm:text-sm font-semibold text-zinc-600 whitespace-nowrap" aria-live="polite">{done.length} / {items.length} ready</p>
+        </div>
+        <div className="h-1.5 rounded-full bg-zinc-200 overflow-hidden">
+          <div className="h-full rounded-full bg-[#3558D4] transition-all duration-300" style={{ width: `${(done.length / items.length) * 100}%` }} />
+        </div>
+      </div>
+      <ul className="divide-y divide-zinc-200">
+        {items.map((item, i) => {
+          const on = done.includes(i);
+          return (
+            <li key={item}>
+              <button type="button" role="checkbox" aria-checked={on} onClick={() => toggle(i)} className="w-full flex items-center gap-3 sm:gap-4 px-4 sm:px-6 py-3.5 text-left cursor-pointer hover:bg-zinc-50 transition-colors">
+                <span aria-hidden="true" className={`shrink-0 w-5 h-5 rounded-md border-2 flex items-center justify-center transition-colors ${on ? 'bg-[#3558D4] border-[#3558D4]' : 'bg-white border-zinc-400'}`}>
+                  {on && <FiCheck className="text-sm" style={{ color: '#FFFFFF' }} />}
+                </span>
+                <span className={`text-xs sm:text-sm md:text-base leading-relaxed ${on ? 'text-zinc-500' : 'text-zinc-900'}`}>{item}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+};
 
 const FaqItem = ({ q, a, isOpen, onToggle }) => {
   const id = useId();
