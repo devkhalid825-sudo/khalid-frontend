@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { apiCall, API_BASE_URL } from '../../utils/api';
+import { splitBlurb, joinBlurb } from '@/constants/clientName';
 import { getAdminToken } from '../../utils/auth';
 import { FiPlus, FiTrash2, FiX, FiSave, FiMove, FiEdit2 } from '@/components/ui/Icons';
 import { DndContext, closestCenter, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
@@ -9,7 +10,8 @@ import { SortableContext, verticalListSortingStrategy, useSortable } from '@dnd-
 import { CSS } from '@dnd-kit/utilities';
 
 const INP = 'w-full bg-[#0D0D0D]/10 text-[#0D0D0D] px-4 py-3 rounded-xl border border-[#0D0D0D]/20 focus:outline-none focus:border-[#4169E1] transition-all text-sm';
-const LBL = 'block text-[#0D0D0D]/60 text-[8px] uppercase tracking-widest mb-2 font-bold';
+const LBL = 'block text-[#0D0D0D]/70 text-[11px] uppercase tracking-wider mb-2 font-bold';
+const HINT = 'text-[11px] text-[#0D0D0D]/50 mt-1.5 leading-relaxed';
 const LOGO_TEXT_PREFIX = 'logo-text:';
 
 const parseTextLogo = (val = '') => {
@@ -26,7 +28,7 @@ const parseTextLogo = (val = '') => {
 };
 
 const EMPTY = {
-  clients: { name: '', logo: '', logoWhite: false, industry: '', blurb: '', caseStudySlug: '' },
+  clients: { name: '', clientName: '', logo: '', logoWhite: false, industry: '', blurb: '', caseStudySlug: '' },
   'hero-cards': { image: '', label: '', caseStudySlug: '' },
 };
 
@@ -36,6 +38,7 @@ const Row = ({ item, kind, caseStudies, onEdit, onDelete }) => {
   const img = kind === 'clients' ? item.logo : item.image;
   const textLogo = kind === 'clients' ? parseTextLogo(img) : null;
   const title = kind === 'clients' ? item.name : item.label;
+  const person = kind === 'clients' ? splitBlurb(item.blurb).clientName : '';
   const cs = caseStudies.find((c) => c.slug === item.caseStudySlug);
   return (
     <div ref={setNodeRef} style={style} className="bg-white border border-[#0D0D0D]/20 p-3 md:p-4 rounded-[1rem] flex items-center gap-3 md:gap-4">
@@ -50,7 +53,8 @@ const Row = ({ item, kind, caseStudies, onEdit, onDelete }) => {
       )}
       <div className="flex-1 min-w-0">
         <h4 className="text-xs md:text-base font-black tracking-tight text-[#0D0D0D] truncate">{title}</h4>
-        <p className="text-[8px] md:text-[9px] text-[#0D0D0D]/60 font-bold uppercase tracking-[0.15em] mt-0.5 truncate">
+        <p className="text-[10px] md:text-[11px] text-[#0D0D0D]/60 font-bold uppercase tracking-[0.15em] mt-0.5 truncate">
+          {person ? `${person} · ` : ''}
           {kind === 'clients' && item.industry ? `${item.industry} · ` : ''}
           {cs ? `Case study: ${cs.title.trim()}` : item.caseStudySlug ? `URL: ${item.caseStudySlug}` : 'Opens Home'}
         </p>
@@ -96,7 +100,7 @@ const Section = ({ kind, title, addLabel, token, caseStudies, showMsg }) => {
     setLogoMode(parsed !== null ? 'text' : 'image');
     setLogoText(parsed || '');
     setForm(kind === 'clients'
-      ? { name: it.name, logo: it.logo || '', logoWhite: !!it.logoWhite, industry: it.industry || '', blurb: it.blurb || '', caseStudySlug: it.caseStudySlug || '' }
+      ? { name: it.name, ...splitBlurb(it.blurb), logo: it.logo || '', logoWhite: !!it.logoWhite, industry: it.industry || '', caseStudySlug: it.caseStudySlug || '' }
       : { image: it.image || '', label: it.label, caseStudySlug: it.caseStudySlug || '' });
     setShowForm(true);
   };
@@ -140,17 +144,22 @@ const Section = ({ kind, title, addLabel, token, caseStudies, showMsg }) => {
     }
 
     if (!label || !resolvedMedia) {
-      showMsg(kind === 'clients' ? 'Name and logo image (or Text Logo) are required' : 'Label and image are required');
+      showMsg(kind === 'clients' ? 'Company name and logo image (or Text Logo) are required' : 'Label and image are required');
       return;
     }
 
     const payload = { ...form, [imgKey]: resolvedMedia, caseStudySlug: slugOrUrl };
+    if (kind === 'clients') {
+      payload.blurb = joinBlurb(form.clientName, form.blurb);
+      delete payload.clientName;
+    }
     setSaving(true);
     const { status, data } = editing
       ? await apiCall(`${path}/${editing.id}`, 'PUT', payload, token)
       : await apiCall(path, 'POST', payload, token);
     showMsg(status === 200 || status === 201 ? 'Saved' : (data?.message || 'Failed to save'));
     setSaving(false);
+    if (status !== 200 && status !== 201) return;
     setShowForm(false);
     load();
   };
@@ -175,7 +184,7 @@ const Section = ({ kind, title, addLabel, token, caseStudies, showMsg }) => {
     <div className="mb-12">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
         <h3 className="text-[#0D0D0D] text-xl font-black tracking-tight uppercase">{title}</h3>
-        <button onClick={openNew} className="flex items-center justify-center gap-2 bg-[#3558D4] text-white font-black px-5 py-3 rounded-xl hover:bg-[#0D0D0D] transition-all text-[8px] uppercase tracking-[0.2em]"><FiPlus /> {addLabel}</button>
+        <button onClick={openNew} className="flex items-center justify-center gap-2 bg-[#3558D4] text-white font-black px-5 py-3 rounded-xl hover:bg-[#0D0D0D] transition-all text-[11px] uppercase tracking-[0.15em]"><FiPlus /> {addLabel}</button>
       </div>
 
       {loading ? <div className="text-[#0D0D0D]/40 text-center py-8">Loading...</div> : items.length === 0 ? (
@@ -198,11 +207,33 @@ const Section = ({ kind, title, addLabel, token, caseStudies, showMsg }) => {
               <button onClick={() => setShowForm(false)} className="text-[#0D0D0D]/40 hover:text-[#0D0D0D] p-1"><FiX /></button>
             </div>
             <form onSubmit={save} className="p-4 md:p-6 space-y-4">
-              <div>
-                <label className={LBL}>{kind === 'clients' ? 'Company Name *' : 'Label * (e.g. Marine configurator)'}</label>
-                <input type="text" className={INP} value={kind === 'clients' ? form.name : form.label}
-                  onChange={(e) => setForm({ ...form, [kind === 'clients' ? 'name' : 'label']: e.target.value })} />
-              </div>
+              {kind === 'clients' ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className={LBL} htmlFor="company-name">Company Name *</label>
+                    <input id="company-name" type="text" className={INP} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="e.g. Ahmed Foods" />
+                    <p className={HINT}>Used for the logo. Not written on the card.</p>
+                  </div>
+                  <div>
+                    <label className={LBL} htmlFor="client-name">Client Name (optional)</label>
+                    <input id="client-name" type="text" className={INP} value={form.clientName} onChange={(e) => setForm({ ...form, clientName: e.target.value })} placeholder="e.g. Tanner VanValkenburg" />
+                    <p className={HINT}>Shown on the card. Leave empty to hide it.</p>
+                  </div>
+                  <div>
+                    <label className={LBL} htmlFor="client-industry">Industry</label>
+                    <input id="client-industry" type="text" list="client-industries" className={INP} value={form.industry} onChange={(e) => setForm({ ...form, industry: e.target.value })} placeholder="e.g. Real Estate" />
+                    <datalist id="client-industries">
+                      {Array.from(new Set(items.map((it) => it.industry).filter(Boolean))).map((i) => <option key={i} value={i} />)}
+                    </datalist>
+                    <p className={HINT}>Used by the industry filter.</p>
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  <label className={LBL}>Label * (e.g. Marine configurator)</label>
+                  <input type="text" className={INP} value={form.label} onChange={(e) => setForm({ ...form, label: e.target.value })} />
+                </div>
+              )}
               <div>
                 <div className="flex items-center justify-between gap-2 mb-2">
                   <label className={`${LBL} mb-0`}>{kind === 'clients' ? 'Logo *' : 'Image *'}</label>
@@ -271,16 +302,11 @@ const Section = ({ kind, title, addLabel, token, caseStudies, showMsg }) => {
                 )}
               </div>
               {kind === 'clients' && (
-                <>
-                  <div>
-                    <label className={LBL}>Industry</label>
-                    <input type="text" className={INP} value={form.industry} onChange={(e) => setForm({ ...form, industry: e.target.value })} placeholder="e.g. Real Estate" />
-                  </div>
-                  <div>
-                    <label className={LBL}>Short Text</label>
-                    <textarea rows={3} className={INP} value={form.blurb} onChange={(e) => setForm({ ...form, blurb: e.target.value })} placeholder="Shown on the card" />
-                  </div>
-                </>
+                <div>
+                  <label className={LBL}>Short Text</label>
+                  <textarea rows={3} className={INP} value={form.blurb} onChange={(e) => setForm({ ...form, blurb: e.target.value })} placeholder="One or two lines about the work" />
+                  <p className={HINT}>{form.blurb.length} characters</p>
+                </div>
               )}
               <div>
                 <label className={LBL}>Redirect URL or Case Study Slug (opens on click)</label>
@@ -304,8 +330,8 @@ const Section = ({ kind, title, addLabel, token, caseStudies, showMsg }) => {
                 )}
               </div>
               <div className="flex gap-3 pt-4 border-t border-[#0D0D0D]/20">
-                <button type="button" onClick={() => setShowForm(false)} className="flex-1 border border-[#0D0D0D]/20 text-[#0D0D0D]/40 font-black py-3.5 rounded-xl hover:bg-[#0D0D0D]/10 text-[8px] uppercase tracking-[0.2em]">Cancel</button>
-                <button type="submit" disabled={saving} className="flex-1 bg-[#3558D4] text-white font-black py-3.5 rounded-xl hover:bg-[#0D0D0D] disabled:opacity-50 text-[8px] uppercase tracking-[0.2em] flex items-center justify-center gap-2"><FiSave /> {saving ? 'Saving...' : 'Save'}</button>
+                <button type="button" onClick={() => setShowForm(false)} className="flex-1 border border-[#0D0D0D]/20 text-[#0D0D0D]/60 font-black py-3.5 rounded-xl hover:bg-[#0D0D0D]/10 text-[11px] uppercase tracking-[0.2em]">Cancel</button>
+                <button type="submit" disabled={saving} className="flex-1 bg-[#3558D4] text-white font-black py-3.5 rounded-xl hover:bg-[#0D0D0D] disabled:opacity-50 text-[11px] uppercase tracking-[0.2em] flex items-center justify-center gap-2"><FiSave /> {saving ? 'Saving...' : 'Save'}</button>
               </div>
             </form>
           </div>

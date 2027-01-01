@@ -9,6 +9,7 @@ import ClientReviews from './features/ClientReviews';
 import { useTheme } from './providers/ThemeProvider';
 import { HERO_ASSETS } from '@/constants/assets';
 import { caseStudyPath } from '@/constants/caseStudyRedirects';
+import { splitBlurb } from '@/constants/clientName';
 
 const CALENDLY_URL = 'https://calendly.com/bilal-lania-elipsestudio/15-mins-meeting';
 const FALLBACK_BLURB = 'Immersive 3D, VR and interactive work delivered by Elipse Studio.';
@@ -42,6 +43,25 @@ const caseStudyHref = (slug) => {
   return caseStudyPath(clean);
 };
 
+const ClientLogo = ({ src, alt, className }) => {
+  const [compact, setCompact] = useState(false);
+  // A ref as well as onLoad: a server-rendered image can finish loading before hydration.
+  const measure = (img) => {
+    if (img?.complete && img.naturalHeight) setCompact(img.naturalWidth / img.naturalHeight < 1.4);
+  };
+  return (
+    <img
+      ref={measure}
+      onLoad={(e) => measure(e.currentTarget)}
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      className={`${compact ? 'max-h-20' : 'max-h-12'} max-w-[180px] w-auto object-contain object-left ${className}`}
+    />
+  );
+};
+
 const ClientsPage = ({ clients: clientList = [], reviews = [] }) => {
   const { isLight } = useTheme();
   const [industry, setIndustry] = useState('All industries');
@@ -66,7 +86,8 @@ const ClientsPage = ({ clients: clientList = [], reviews = [] }) => {
       const href = caseStudyHref(c.caseStudySlug);
       return {
         ...c,
-        blurb: c.blurb || FALLBACK_BLURB,
+        clientName: splitBlurb(c.blurb).clientName,
+        blurb: splitBlurb(c.blurb).blurb || FALLBACK_BLURB,
         href,
         isExternal: /^https?:\/\//i.test(href),
         logoText: parseTextLogo(c.logo),
@@ -239,49 +260,41 @@ const ClientsPage = ({ clients: clientList = [], reviews = [] }) => {
                 }`;
               const cardContent = (
                 <>
-                  <div className="h-14 flex items-center mb-5">
+                  {/* Row 1: logo */}
+                  <div className="h-20 flex items-center mb-5">
                     {c.logoText || !c.logo ? (
                       <span className={`font-bold text-xl sm:text-2xl tracking-tight leading-none ${isLight ? 'text-zinc-900' : 'text-white'}`}>
                         {c.logoText || c.name}
                       </span>
                     ) : (
-                      <img
+                      <ClientLogo
                         src={c.logo}
                         alt={`${c.name} logo`}
-                        loading="lazy"
-                        decoding="async"
-                        className={`max-h-12 max-w-[180px] w-auto object-contain object-left ${c.logoWhite ? (isLight ? 'brightness-0' : 'brightness-0 invert') : ''
-                          }`}
+                        className={c.logoWhite ? (isLight ? 'brightness-0' : 'brightness-0 invert') : ''}
                       />
                     )}
                   </div>
-                  {c.industry && (
-                    <span
-                      className={`inline-block self-start text-[11px] font-bold uppercase tracking-wider rounded-full px-3 py-1 mb-3 ${isLight
-                        ? 'text-[#3558D4] bg-[#3558D4]/10'
-                        : 'text-[#7b9cff] bg-[#3558D4]/15'
-                        }`}
-                    >
-                      {c.industry}
-                    </span>
+                  {/* Row 2: client name left, category right */}
+                  {(c.clientName || c.industry) && (
+                    <div className={`flex min-h-[64px] items-center justify-between gap-3 border-y py-3 mb-5 ${isLight ? 'border-zinc-200' : 'border-white/10'}`}>
+                      {c.clientName && (
+                        <h3 className={`min-w-0 text-base sm:text-lg font-semibold tracking-tight leading-snug break-words ${isLight ? 'text-zinc-900' : 'text-white'}`}>
+                          {c.clientName}
+                        </h3>
+                      )}
+                      {c.industry && (
+                        <span className={`${c.clientName ? 'ml-auto max-w-[48%]' : ''} shrink-0 text-center text-[10px] font-bold uppercase tracking-[0.1em] rounded-full px-3 py-1.5 ${isLight ? 'text-[#3558D4] bg-[#3558D4]/[0.08]' : 'text-[#9db4ff] bg-[#3558D4]/15'}`}>
+                          {c.industry}
+                        </span>
+                      )}
+                    </div>
                   )}
-                  <p
-                    className={`text-sm sm:text-base leading-relaxed flex-1 mb-6 ${isLight ? 'text-zinc-700' : 'text-zinc-300'
-                      }`}
-                  >
+                  <p className={`text-sm sm:text-[15px] leading-relaxed flex-1 mb-7 ${isLight ? 'text-zinc-600' : 'text-zinc-300'}`}>
                     {c.blurb}
                   </p>
-                  <div
-                    className={`flex items-center justify-between border-t pt-4 ${isLight ? 'border-zinc-200' : 'border-white/10'
-                      }`}
-                  >
-                    <span className={`text-sm font-semibold ${isLight ? 'text-zinc-900' : 'text-white'}`}>
-                      Case study
-                    </span>
-                    <span
-                      className={`flex h-9 w-9 items-center justify-center rounded-full border transition-colors group-hover:bg-[#3558D4] group-hover:border-[#3558D4] group-hover:text-white ${isLight ? 'border-zinc-300 text-zinc-700' : 'border-white/20 text-zinc-300'
-                        }`}
-                    >
+                  <div className={`flex items-center justify-between gap-4 border-t pt-5 ${isLight ? 'border-zinc-200' : 'border-white/10'}`}>
+                    <span className={`text-sm font-semibold ${isLight ? 'text-zinc-900' : 'text-white'}`}>Case study</span>
+                    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors group-hover:bg-[#3558D4] group-hover:border-[#3558D4] group-hover:text-white ${isLight ? 'border-zinc-300 text-zinc-700' : 'border-white/20 text-zinc-300'}`}>
                       <FiArrowRight />
                     </span>
                   </div>
