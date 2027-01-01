@@ -6,6 +6,8 @@ import { CAD_WEBGL_2027_FAQ } from '@/data/cadToWebgl2027Faq';
 import { PAYBACK_PERIOD_FAQ } from '@/data/paybackPeriodFaq';
 import { MANUFACTURER_ROI_FAQ } from '@/data/manufacturerRoiFaq';
 import { CAD_PREP_GUIDE_FAQ } from '@/data/cadPrepGuideFaq';
+import { DEALERSHIP_KIOSK_FAQ } from '@/data/dealershipKioskFaq';
+import { CPQ_ERP_FAQ } from '@/data/cpqErpFaq';
 import { buildMetadata, buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema, buildVideoObjectSchema } from '@/lib/seo';
 import BlogArticle from '@/components/BlogArticle';
 import { MultiJsonLd } from '@/components/seo/JsonLd';
@@ -14,6 +16,8 @@ import { extractEmbeddedJsonLd, normalizeFoundingYear } from '@/utils/cmsHtml';
 import dynamic from 'next/dynamic';
 
 const staticArticles = {
+  '3d-configurator-cpq-erp-integration': dynamic(() => import('@/components/articles/CpqErpIntegrationArticle')),
+  '3d-configurator-dealerships-trade-shows-web-vs-kiosk': dynamic(() => import('@/components/articles/DealershipKioskWebVsOfflineArticle')),
   '3d-product-configurator-roi-manufacturers-2027': dynamic(() => import('@/components/articles/ManufacturerConfiguratorRoiArticle')),
   'cad-to-3d-configurator-prep-guide': dynamic(() => import('@/components/articles/CadConfiguratorPrepGuideArticle')),
   '3d-configurator-payback-period-calculator': dynamic(() => import('@/components/articles/ConfiguratorPaybackPeriodArticle')),
@@ -92,6 +96,34 @@ const staticArticles = {
 };
 
 const staticArticleMetadata = {
+  '3d-configurator-cpq-erp-integration': {
+    title: '3D Configurator CPQ Integration Guide',
+    description: '3D configurator CPQ integration for manufacturers: connect live pricing, BOM rules and dealer quotes to your ERP, with three tiers and a checklist.',
+    keywords: [
+      '3D configurator CPQ integration',
+      '3D configurator ERP integration',
+      'manufacturing CPQ 3D product builder',
+      'live pricing rules 3D configurator',
+      'dealer portal 3D configurator cost',
+    ],
+    canonical: `${SITE_URL}/blog/3d-configurator-cpq-erp-integration`,
+    ogImage: `${SITE_URL}/assets/blog/3d-configurator-cpq-erp-integration.webp`,
+    publishedAt: '2027-01-01',
+  },
+  '3d-configurator-dealerships-trade-shows-web-vs-kiosk': {
+    title: '3D Configurator: Web Demo vs Kiosk Guide',
+    description: '3D configurator for dealerships and trade shows: compare a browser demo, cloud streaming and an offline kiosk, and reuse one build for all of them.',
+    keywords: [
+      '3D configurator for dealerships',
+      'trade show 3D configurator kiosk',
+      'offline Unreal Engine 5 configurator',
+      'showroom 3D product builder',
+      'dealership virtual showroom cost',
+    ],
+    canonical: `${SITE_URL}/blog/3d-configurator-dealerships-trade-shows-web-vs-kiosk`,
+    ogImage: `${SITE_URL}/assets/blog/3d-configurator-dealerships-trade-shows-web-vs-kiosk.webp`,
+    publishedAt: '2027-01-01',
+  },
   '3d-product-configurator-roi-manufacturers-2027': {
     title: '3D Product Configurator ROI for Manufacturers (2027 Guide)',
     description: 'How to measure 3D product configurator ROI: quote speed, conversion lift, fewer configuration errors and a simple payback formula for manufacturers.',
@@ -1420,6 +1452,8 @@ function staticArticleSchemas(slugStr, meta) {
   if (slugStr === '3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027') extraSchemas = [buildFaqSchema(PRICING_GUIDE_FAQ), authorSchema];
   if (slugStr === 'interactive-3d-product-visuals-vs-traditional-studio-photography-2027') extraSchemas = [buildFaqSchema(STUDIO_PHOTO_FAQ), authorSchema];
 
+  if (slugStr === '3d-configurator-cpq-erp-integration') extraSchemas = [buildFaqSchema(CPQ_ERP_FAQ)];
+  if (slugStr === '3d-configurator-dealerships-trade-shows-web-vs-kiosk') extraSchemas = [buildFaqSchema(DEALERSHIP_KIOSK_FAQ)];
   if (slugStr === '3d-product-configurator-roi-manufacturers-2027') extraSchemas = [buildFaqSchema(MANUFACTURER_ROI_FAQ)];
   if (slugStr === 'cad-to-3d-configurator-prep-guide') extraSchemas = [buildFaqSchema(CAD_PREP_GUIDE_FAQ)];
 

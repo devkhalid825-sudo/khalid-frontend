@@ -63,6 +63,8 @@ import pricingGuideCardRaw from '../assets/About-page/volvo-s90-ue5-hero.webp';
 import studioPhotoCardRaw from '../assets/About-page/towel.webp';
 import paybackCardRaw from '../assets/About-page/cap-23.webp';
 import manufacturerRoiCardRaw from '../assets/About-page/bean-6-hd.webp';
+import dealershipKioskCardRaw from '../assets/About-page/volvo-ui.webp';
+import cpqErpCardRaw from '../assets/About-page/bean-5.webp';
 import cadPrepCardRaw from '../assets/About-page/technology.webp';
 import cadWebgl2027CardRaw from '../assets/About-page/golf-2.webp';
 import tradeShowCardRaw from '../assets/About-page/aerospace-booth-hero.webp';
@@ -120,6 +122,8 @@ const studioPhotoCard = getImgSrc(studioPhotoCardRaw);
 const cadWebgl2027Card = getImgSrc(cadWebgl2027CardRaw);
 const paybackCard = getImgSrc(paybackCardRaw);
 const manufacturerRoiCard = getImgSrc(manufacturerRoiCardRaw);
+const dealershipKioskCard = getImgSrc(dealershipKioskCardRaw);
+const cpqErpCard = getImgSrc(cpqErpCardRaw);
 const cadPrepCard = getImgSrc(cadPrepCardRaw);
 const tradeShowCard = getImgSrc(tradeShowCardRaw);
 
@@ -130,6 +134,24 @@ const staticImages = {
 };
 
 const staticPosts = [
+    {
+        id: 'static-3d-configurator-cpq-erp-integration',
+        title: '3D Configurator CPQ and ERP Integration: How Manufacturers Connect Live Pricing, BOM Rules, and Dealer Quotes (2027)',
+        excerpt: '3D configurator CPQ integration for manufacturers: connect live pricing, BOM rules and dealer quotes to your ERP, with three tiers and a checklist.',
+        image: cpqErpCard,
+        date: 'JANUARY 1, 2027',
+        category: '3D Configurators',
+        url: '/blog/3d-configurator-cpq-erp-integration',
+    },
+    {
+        id: 'static-3d-configurator-dealerships-trade-shows-web-vs-kiosk',
+        title: '3D Configurators for Dealerships and Trade Shows: Web Browser Demo vs Offline Showroom Kiosk (2027)',
+        excerpt: '3D configurator for dealerships and trade shows: compare a browser demo, cloud streaming and an offline kiosk, and reuse one build for all of them.',
+        image: dealershipKioskCard,
+        date: 'JANUARY 1, 2027',
+        category: '3D Configurators',
+        url: '/blog/3d-configurator-dealerships-trade-shows-web-vs-kiosk',
+    },
     {
         id: 'static-3d-product-configurator-roi-manufacturers-2027',
         title: '3D Product Configurator ROI for Manufacturers in 2027: How to Measure Quote Speed, Conversion Lift, and Return Reduction',

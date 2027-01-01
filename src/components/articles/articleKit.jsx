@@ -70,8 +70,8 @@ export const UL = ({ items }) => (
   </ul>
 );
 
-export const EntryHead = ({ n, pill, title, children }) => (
-  <div className="mb-6">
+export const EntryHead = ({ n, pill, title, children, className = 'mb-6' }) => (
+  <div className={className}>
     {n && <EntryNumber n={n} />}
     <Pill>{pill}</Pill>
     <h3 className="font-serif font-medium text-xl sm:text-2xl md:text-3xl text-zinc-900 leading-tight mb-3">{title}</h3>
@@ -110,10 +110,10 @@ export const DataTable = ({ title, cols, rows }) => (
 );
 
 export const Split = ({ n, pill, title, intro, frame, children, align = 'items-start', frameClassName = 'md:pt-6', headAbove = false }) => (headAbove ? (
-  // Heading on its own row, with the text centred against the image below it.
+  // Heading on its own row, with the body copy and image aligned cleanly right beneath it.
   <div className="mb-8">
-    <EntryHead n={n} pill={pill} title={title} />
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 items-center">
+    <EntryHead n={n} pill={pill} title={title} className="mb-2" />
+    <div className={`grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10 ${align}`}>
       <div>
         <P className="mb-4">{intro}</P>
         {children}

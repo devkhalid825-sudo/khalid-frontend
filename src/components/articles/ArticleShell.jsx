@@ -33,19 +33,21 @@ const ArticleShell = ({ trackId, titleAccent, titleRest, subtitle, byline, meta,
         {/* HERO */}
         <section className="relative bg-white text-neutral-900 pt-0 pb-6 sm:pb-8 md:pt-1 md:pb-10 overflow-hidden mb-4 sm:mb-8">
           <div className="max-w-5xl mx-auto flex flex-col items-center text-center pt-8 md:pt-0">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-bold tracking-tight text-neutral-900 max-w-4xl leading-[1.18] mb-3 sm:mb-4 px-3 sm:px-4 [text-wrap:balance]">
-              <span style={{ color: '#4169E1' }}>{titleAccent}</span> {titleRest}
+            <h1 className="text-[21px] sm:text-3xl md:text-4xl lg:text-[44px] font-bold tracking-tight text-neutral-900 max-w-4xl leading-[1.22] sm:leading-[1.18] mb-5 sm:mb-7 px-2 sm:px-4 [text-wrap:balance]">
+              <span className="block sm:inline" style={{ color: '#4169E1' }}>{titleAccent}</span>{' '}
+              <span className="block sm:inline mt-0.5 sm:mt-0">{titleRest}</span>
             </h1>
-            <p className="text-base sm:text-lg md:text-xl font-semibold text-zinc-800 max-w-3xl mb-3 px-3 leading-snug">{subtitle}</p>
-            <p className="text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-neutral-500 mb-2 px-2">{byline}</p>
-            <p className="text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-neutral-500 mb-6 sm:mb-8 px-2">{meta}</p>
 
-            <div className="w-full max-w-4xl lg:max-w-5xl mx-auto px-2 sm:px-4 mb-8 sm:mb-10 relative">
+            <div className="w-full max-w-4xl lg:max-w-5xl mx-auto px-2 sm:px-4 mb-6 sm:mb-8 relative">
               <div className="absolute inset-0 max-w-3xl mx-auto bg-blue-100/60 rounded-full blur-3xl -z-10 pointer-events-none" />
               <div className="relative w-full aspect-video rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-white bg-black z-10">
                 <img src={heroImg} alt={heroAlt} className={`w-full h-full object-cover ${heroImgClassName}`} decoding="async" />
               </div>
             </div>
+
+            <p className="text-base sm:text-lg md:text-xl font-semibold text-zinc-800 max-w-3xl mb-3 px-3 leading-snug">{subtitle}</p>
+            <p className="text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-neutral-500 mb-2 px-2">{byline}</p>
+            <p className="text-[11px] sm:text-xs font-semibold tracking-widest uppercase text-neutral-500 mb-6 sm:mb-8 px-2">{meta}</p>
 
             <div className="mt-2 hidden sm:flex flex-row items-center gap-4 px-6 py-3 rounded-full shadow-xl" style={{ backgroundColor: '#0B0D14', color: '#FFFFFF' }}>
               <a data-track-id={`article-calendly-${trackId}-1`} href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" className="text-xs sm:text-sm font-semibold underline transition-opacity hover:opacity-80" style={{ color: '#FFFFFF' }}>

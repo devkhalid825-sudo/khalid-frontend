@@ -3,6 +3,8 @@ import { apiCall, SITE_URL } from '@/utils/api';
 export const dynamic = 'force-dynamic';
 
 const staticBlogSlugs = [
+  '3d-configurator-cpq-erp-integration',
+  '3d-configurator-dealerships-trade-shows-web-vs-kiosk',
   '3d-product-configurator-roi-manufacturers-2027',
   'cad-to-3d-configurator-prep-guide',
   '3d-configurator-payback-period-calculator',

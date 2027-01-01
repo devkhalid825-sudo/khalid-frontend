@@ -250,6 +250,16 @@ const Section = ({ kind, title, addLabel, token, caseStudies, showMsg }) => {
                         {uploading ? 'Uploading...' : (form[imgKey] && !parseTextLogo(form[imgKey]) ? 'Change' : 'Upload')}
                         <input type="file" accept="image/*" disabled={uploading} onChange={upload} className="hidden" />
                       </label>
+                      {form[imgKey] && !parseTextLogo(form[imgKey]) && (
+                        <button
+                          type="button"
+                          disabled={uploading}
+                          onClick={() => setForm((p) => ({ ...p, [imgKey]: '', ...(kind === 'clients' ? { logoWhite: false } : {}) }))}
+                          className="inline-flex items-center gap-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-600 text-[11px] px-4 py-2 rounded-xl font-bold uppercase tracking-wider disabled:opacity-50"
+                        >
+                          <FiTrash2 /> Remove
+                        </button>
+                      )}
                     </div>
                     {kind === 'clients' && (
                       <label className="mt-2 flex items-center gap-2 text-[#0D0D0D]/60 text-[10px] font-bold uppercase tracking-wider cursor-pointer">
