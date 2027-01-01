@@ -54,9 +54,9 @@ const breadcrumb = {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: 'Immersive 3D, AR & VR Services Australia | Elipse Studio Sydney',
+    title: 'Immersive 3D, AR & VR Services Australia',
     description:
-      "Elipse Studio is Australia's immersive studio for 3D product configurators, AR, VR, architectural visualisation, 3D animation, VFX, virtual showrooms, and interactive web experiences — from one Sydney and Melbourne team.",
+      'Elipse Studio is an immersive studio for 3D product configurators, AR, VR, architectural visualisation, 3D animation, and VFX in Sydney and Melbourne.',
     canonical: `${SITE_URL}/au/services`,
     ogImage: HUB_OG_IMAGES.services,
     ...getRegionalSeoOptions('au', 'services-hub'),

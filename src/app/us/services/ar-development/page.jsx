@@ -7,7 +7,8 @@ import UsArDevelopmentPage from '@/components/us/UsArDevelopmentPage';
 
 const meta = {
   title: 'Augmented Reality (AR) Development Services in the USA',
-  description: 'WebAR and app-based AR development for US brands — virtual try-on, in-room product placement, and QR-triggered marketing. 8th Wall, ARKit, and ARCore from Elipse Studio Illinois.',
+  seoTitle: 'AR Development Services in the USA',
+  description: 'AR development for US brands: virtual try-on, in-room product placement, and QR-triggered marketing with 8th Wall, ARKit, and ARCore from Elipse Studio.',
   keywords: 'ar development usa, augmented reality development illinois, webar development usa, virtual try-on ar, arkit arcore development usa',
   ogImage: getServiceOgImage('ar-development'),
   schemaType: 'Service',
@@ -40,7 +41,7 @@ function buildSchemas() {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: meta.title,
+    title: meta.seoTitle || meta.title,
     description: meta.description,
     canonical: `${SITE_URL}/us/services/ar-development`,
     keywords: meta.keywords,

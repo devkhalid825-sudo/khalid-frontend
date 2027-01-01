@@ -7,7 +7,7 @@ import UkProductConfiguratorsPage from '@/components/uk/UkProductConfiguratorsPa
 
 const meta = {
   title: '3D Product Configurator Services in the UK',
-  description: 'Real-time WebGL 3D product configurators for UK ecommerce brands on Shopify, WooCommerce, and Magento. CAD-accurate PBR renders, no app download, GBP + VAT integration — from Elipse Studio.',
+  description: 'Real-time WebGL 3D product configurators for UK ecommerce brands on Shopify, WooCommerce, and Magento. CAD-accurate renders, no app download, GBP and VAT.',
   keywords: '3d product configurator uk, web configurator uk, shopify 3d configurator, real-time product configurator uk, interactive 3d configurator london, woocommerce 3d configurator',
   ogImage: getServiceOgImage('3d-product-configurators'),
   schemaType: 'Service',

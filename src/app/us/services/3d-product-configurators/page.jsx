@@ -7,7 +7,8 @@ import UsProductConfiguratorsPage from '@/components/us/UsProductConfiguratorsPa
 
 const meta = {
   title: '3D Product Configurator Development Services in the USA',
-  description: 'Real-time WebGL 3D product configurators for US ecommerce brands. Shopify and WooCommerce native, USD pricing, CAD-accurate PBR renders from Elipse Studio Illinois.',
+  seoTitle: '3D Product Configurator Development USA',
+  description: 'Real-time WebGL 3D product configurators for US ecommerce brands. Native Shopify and WooCommerce, USD pricing, and CAD-accurate renders from Elipse Studio.',
   keywords: '3d product configurator usa, 3d configurator development illinois, shopify 3d configurator usa, webgl configurator usa, real-time product configurator',
   ogImage: getServiceOgImage('3d-product-configurators'),
   schemaType: 'Service',
@@ -40,7 +41,7 @@ function buildSchemas() {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: meta.title,
+    title: meta.seoTitle || meta.title,
     description: meta.description,
     canonical: `${SITE_URL}/us/services/3d-product-configurators`,
     keywords: meta.keywords,

@@ -7,7 +7,8 @@ import AuVfxVirtualProductionPage from '@/components/au/AuVfxVirtualProductionPa
 
 const meta = {
   title: 'VFX & Virtual Production Services in Australia',
-  description: 'Visual effects and virtual production for Australian brand campaigns, TV commercials, and digital content. CGI integration, LED volume production, and broadcast-grade compositing from Elipse Studio.',
+  seoTitle: 'VFX & Virtual Production Australia',
+  description: 'Visual effects and virtual production for Australian brand campaigns, TV commercials, and digital content. CGI integration and LED volume production.',
   keywords: 'vfx services australia, virtual production australia, led volume australia, cgi integration sydney, broadcast vfx australia, virtual production studio australia',
   ogImage: getServiceOgImage('vfx-virtual-production'),
   schemaType: 'Service',
@@ -40,7 +41,7 @@ function buildSchemas() {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: meta.title,
+    title: meta.seoTitle || meta.title,
     description: meta.description,
     canonical: `${SITE_URL}/au/services/vfx-virtual-production`,
     keywords: meta.keywords,

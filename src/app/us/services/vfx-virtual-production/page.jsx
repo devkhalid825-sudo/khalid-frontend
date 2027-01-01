@@ -7,7 +7,7 @@ import UsVfxVirtualProductionPage from '@/components/us/UsVfxVirtualProductionPa
 
 const meta = {
   title: 'VFX & Virtual Production Services in the USA',
-  description: 'CGI integration, environment replacement, and real-time LED volume production support for US brand campaigns and commercials, delivered from Elipse Studio Illinois.',
+  description: 'CGI integration, environment replacement, and real-time LED volume production support for US brand campaigns and commercials from Elipse Studio.',
   keywords: 'vfx services usa, virtual production illinois, led volume production usa, cgi integration usa, broadcast vfx usa',
   ogImage: getServiceOgImage('vfx-virtual-production'),
   schemaType: 'Service',

@@ -7,7 +7,7 @@ import UkVfxVirtualProductionPage from '@/components/uk/UkVfxVirtualProductionPa
 
 const meta = {
   title: 'VFX & Virtual Production Services in the UK',
-  description: 'Visual effects and virtual production for UK brand campaigns, TV commercials, and digital content. CGI integration, LED volume production, and broadcast-grade compositing from Elipse Studio.',
+  description: 'Visual effects and virtual production for UK brand campaigns, TV commercials, and digital content. CGI integration, LED volume work, and compositing.',
   keywords: 'vfx services uk, virtual production uk, led volume uk, cgi integration london, broadcast vfx uk, virtual production studio uk',
   ogImage: getServiceOgImage('vfx-virtual-production'),
   schemaType: 'Service',

@@ -6,8 +6,8 @@
     "category": "Real Estate & ArchViz",
     "icon": "HiOutlineBuildingOffice2",
     "meta": {
-      "seoTitle": "Real Estate Virtual Tours & Off-Plan Visualization | Elipse Studio",
-      "metaDescription": "Sell off-plan properties faster with Unreal Engine 5 interactive virtual tours, VR sales galleries, 360 web tours, and 4K architectural films from Elipse Studio.",
+      "seoTitle": "Real Estate Virtual Tours & Visualization | Elipse Studio",
+      "metaDescription": "Sell off-plan properties faster with Unreal Engine 5 virtual tours, VR sales galleries, 360 web tours, and 4K architectural films from Elipse Studio.",
       "keywords": "real estate virtual tours, off-plan property sales, real estate visualization, UE5 virtual tours, VR property sales, 360 web tours, architectural films Dubai",
       "ogImage": "/assets/industies-hero-image/zenith.webp",
       "ogImageAlt": "Real Estate Virtual Tours & Off-Plan Visualization"
@@ -82,7 +82,7 @@
     "category": "Real Estate & ArchViz",
     "icon": "LuRuler",
     "meta": {
-      "seoTitle": "Architectural Visualization & Real-Time Competition Renders | Elipse Studio",
+      "seoTitle": "Architectural Visualization & Renders | Elipse Studio",
       "metaDescription": "Win design competitions and planning approvals with photorealistic 3D architectural renders, masterplan animations, and real-time Unreal Engine 5 walkthroughs.",
       "keywords": "architectural visualization, architectural renders, competition renders, BIM Unreal Engine, masterplan animations, drone matchmoving, planning approval renders",
       "ogImage": "/assets/industies-hero-image/tim-barth.webp",
@@ -158,7 +158,7 @@
     "category": "Real Estate & ArchViz",
     "icon": "LuSofa",
     "meta": {
-      "seoTitle": "Interior Design 3D Visualization & Material Configurators | Elipse Studio",
+      "seoTitle": "Interior Design 3D Visualization | Elipse Studio",
       "metaDescription": "Photorealistic interior 3D renders, real-time finish swappers, and custom kitchen, wardrobe, and hospitality space visualizers by Elipse Studio.",
       "keywords": "interior design visualization, interior 3D renders, material configurator, kitchen configurator, wardrobe visualizer, PBR shaders interior, hospitality interior CGI",
       "ogImage": "/assets/industies-hero-image/modern-villas.webp",
@@ -233,7 +233,7 @@
     "category": "Automotive & Manufacturing",
     "icon": "LuFactory",
     "meta": {
-      "seoTitle": "Manufacturing 3D Product Builders & Industrial CPQ | Elipse Studio",
+      "seoTitle": "Manufacturing 3D Product Builders & CPQ | Elipse Studio",
       "metaDescription": "Automate complex B2B quoting with real-time 3D product builders, parametric CPQ rules, exploded CAD animations, and HubSpot or ERP integration.",
       "keywords": "manufacturing 3D configurator, industrial CPQ, 3D product builder, parametric CPQ, exploded CAD animation, HubSpot 3D configurator, ERP 3D integration",
       "ogImage": "/assets/actuallogo.webp",
@@ -307,8 +307,8 @@
     "category": "E-Commerce & Retail",
     "icon": "HiOutlineShoppingCart",
     "meta": {
-      "seoTitle": "E-Commerce 3D Product Configurators & Shopify Plus WebGL | Elipse Studio",
-      "metaDescription": "Boost online conversion and cut returns with headless 3D product configurators, sub-2MB Draco WebGL models, AR previews, and native Shopify Plus checkout integration.",
+      "seoTitle": "E-Commerce 3D Configurators & Shopify Plus | Elipse Studio",
+      "metaDescription": "Boost online conversion and cut returns with headless 3D product configurators, lightweight WebGL models, AR previews, and Shopify Plus checkout.",
       "keywords": "Shopify 3D configurator, ecommerce product visualizer, WebGL Shopify Plus, WebAR product preview, 3D product customizer, Draco compression 3D, headless commerce 3D",
       "ogImage": "/assets/actuallogo.webp",
       "ogImageAlt": "E-Commerce 3D Product Configurators & Shopify Plus WebGL"
@@ -383,7 +383,7 @@
     "category": "Automotive & Manufacturing",
     "icon": "HiOutlineTruck",
     "meta": {
-      "seoTitle": "Automotive 3D Vehicle Configurators & Virtual Showrooms | Elipse Studio",
+      "seoTitle": "Automotive 3D Configurators & Showrooms | Elipse Studio",
       "metaDescription": "Real-time 3D car configurators built with PlayCanvas WebGL and Unreal Engine 5 Pixel Streaming, featuring Day/Night/Studio lighting and 360 cockpit views.",
       "keywords": "automotive 3D configurator, car configurator, Unreal Engine 5 pixel streaming automotive, PlayCanvas car builder, 360 cockpit view, virtual showroom automotive",
       "ogImage": "/assets/industies-hero-image/zenith.webp",
@@ -458,7 +458,7 @@
     "category": "E-Commerce & Retail",
     "icon": "LuSofa",
     "meta": {
-      "seoTitle": "Furniture 3D Configurators & AR Room Placement | Elipse Studio",
+      "seoTitle": "Furniture 3D Configurators & AR Placement | Elipse Studio",
       "metaDescription": "Modular 3D sofa, shelving, and cabinetry configurators with photorealistic fabric shaders, WebAR room placement, and studio catalog CGI renders.",
       "keywords": "furniture 3D configurator, sofa modular configurator, WebAR furniture, room placement AR, 3D furniture rendering, KTX2 fabric textures, catalog CGI furniture",
       "ogImage": "/assets/industies-hero-image/zenith.webp",
@@ -606,7 +606,7 @@
     "category": "Training & Hospitality",
     "icon": "HiOutlineBuildingOffice",
     "meta": {
-      "seoTitle": "Hospitality Virtual Resort Tours & Event Space Visualizers | Elipse Studio",
+      "seoTitle": "Hospitality Virtual Tours & Visualizers | Elipse Studio",
       "metaDescription": "Drive direct group bookings and investor confidence with interactive resort virtual tours, 3D banquet space planners, and 4K hospitality launch films.",
       "keywords": "hospitality virtual tour, resort 3D visualization, hotel event space planner, banquet 3D visualizer, hospitality pre-opening marketing, luxury hotel CGI",
       "ogImage": "/assets/industies-hero-image/zenith.webp",
@@ -680,8 +680,8 @@
     "category": "E-Commerce & Retail",
     "icon": "HiOutlineBuildingStorefront",
     "meta": {
-      "seoTitle": "Retail 3D Product CGI, Virtual Showrooms & Anamorphic Displays | Elipse Studio",
-      "metaDescription": "Command shelf and street-level attention with photorealistic CPG 3D product animation, AI-assisted commercials, virtual flagships, and 3D anamorphic LED billboards.",
+      "seoTitle": "Retail 3D Product CGI & Virtual Showrooms | Elipse Studio",
+      "metaDescription": "Win shelf and street-level attention with 3D product animation, AI-assisted commercials, virtual flagships, and 3D anamorphic LED billboards.",
       "keywords": "retail 3D product CGI, CPG 3D animation, anamorphic 3D billboard, naked eye 3D LED, virtual retail showroom, FMCG product twin, AI commercial production",
       "ogImage": "/assets/industies-hero-image/zenith.webp",
       "ogImageAlt": "Retail 3D Product CGI, Virtual Showrooms & Anamorphic Displays"

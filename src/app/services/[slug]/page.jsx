@@ -41,7 +41,7 @@ const serviceMeta = {
   },
   'architectural-visualization': {
     title: 'Architectural Visualization',
-    seoTitle: 'Architectural Visualization & VR Walkthroughs',
+    seoTitle: 'Architectural Visualization & VR Tours',
     serviceType: 'Architectural Visualization',
     description: 'Unreal Engine 5 architectural visualization, real-time VR walkthroughs, and spatial AR for property developers. Presell off-plan projects 6–12 months early.',
     keywords: 'architectural visualization services, 3d architectural rendering, photoreal visualization, arch viz, architectural rendering company, 3d rendering services',
@@ -50,7 +50,7 @@ const serviceMeta = {
   },
   'real-time-archviz-spatial-vr-ar': {
     title: 'Real-Time ArchViz & Spatial VR/AR',
-    description: 'Unreal Engine 5 virtual walkthroughs, immersive VR sales galleries, digital twins, and WebAR architectural visualization built specifically for property developers, architects, and luxury real estate pre-sales.',
+    description: 'Unreal Engine 5 walkthroughs, VR sales galleries, and digital twins for property developers, architects, and luxury real estate pre-sales.',
     keywords: 'archviz, spatial vr, ar development, architectural visualization, unreal engine 5, vr walkthrough',
     ogImage: SERVICE_OG_IMAGES['architectural-visualization'],
     schemaType: 'Service',

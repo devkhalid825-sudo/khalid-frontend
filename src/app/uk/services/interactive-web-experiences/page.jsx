@@ -7,7 +7,8 @@ import UkInteractiveWebExperiencesPage from '@/components/uk/UkInteractiveWebExp
 
 const meta = {
   title: 'Interactive Web Experiences Services in the UK',
-  description: 'WebGL-powered interactive experiences, 3D landing pages, and immersive brand microsites for UK digital campaigns. GSAP, Three.js, and Unreal Pixel Streaming — from Elipse Studio London.',
+  seoTitle: 'Interactive Web Experiences in the UK',
+  description: 'WebGL interactive experiences, 3D landing pages, and brand microsites for UK campaigns. GSAP, Three.js, and Unreal Pixel Streaming from Elipse Studio.',
   keywords: 'interactive web experiences uk, webgl development uk, 3d website uk, immersive microsite uk, three.js developer uk, pixel streaming uk',
   ogImage: getServiceOgImage('interactive-web-experiences'),
   schemaType: 'Service',
@@ -44,7 +45,7 @@ function buildSchemas() {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: meta.title,
+    title: meta.seoTitle || meta.title,
     description: meta.description,
     canonical: `${SITE_URL}/uk/services/interactive-web-experiences`,
     keywords: meta.keywords,

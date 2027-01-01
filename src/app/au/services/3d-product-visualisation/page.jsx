@@ -7,7 +7,8 @@ import AUProductVisualisationPage from '@/components/au/AuProductVisualisationPa
 
 const meta = {
   title: '3D Rendering Studio Australia | Product Visualisation',
-  description: 'Photoreal 3D product renders for Australian brands — every colour, material & finish from one CAD model. Transactional buyers. No photoshoot. Free sample render. AUD pricing.',
+  seoTitle: '3D Product Visualisation Australia',
+  description: 'Photoreal 3D product renders for Australian brands: every colour, material, and finish from one CAD model. No photoshoot needed. Free sample render.',
   keywords: '3d product visualisation australia, 3d product rendering australia, product visualisation services australia, e-commerce 3d rendering australia, photorealistic product rendering, 3d rendering studio sydney',
   ogImage: getServiceOgImage('3d-product-visualization'),
   schemaType: 'Service',
@@ -40,7 +41,7 @@ function buildSchemas() {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: meta.title,
+    title: meta.seoTitle || meta.title,
     description: meta.description,
     canonical: `${SITE_URL}/au/services/3d-product-visualisation`,
     keywords: meta.keywords,

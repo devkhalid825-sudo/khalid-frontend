@@ -54,9 +54,9 @@ const breadcrumb = {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: 'Immersive 3D, AR & VR Services UK | Elipse Studio London',
+    title: 'Immersive 3D, AR & VR Services UK',
     description:
-      "Elipse Studio is the UK's immersive studio for 3D product configurators, AR, VR, architectural visualisation, 3D animation, VFX, virtual showrooms, and interactive web experiences — from one London team.",
+      'Elipse Studio is a London immersive studio for 3D product configurators, AR, VR, architectural visualisation, 3D animation, VFX, and virtual showrooms.',
     canonical: `${SITE_URL}/uk/services`,
     ogImage: HUB_OG_IMAGES.services,
     ...getRegionalSeoOptions('uk', 'services-hub'),

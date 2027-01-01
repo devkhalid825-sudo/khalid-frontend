@@ -82,12 +82,13 @@ export function buildMetadata({
   noIndex = false,
   type = 'website',
   keywords,
+  brandSuffix = true,
 }) {
   let cleanTitle = title || '';
   if (cleanTitle) {
     cleanTitle = cleanTitle.replace(/(\s*([|—–]|-)\s*(Elipse\s*Studio|Elipse))+$/i, '').trim();
   }
-  const fullTitle = cleanTitle ? `${cleanTitle} | ${SITE_NAME}` : SITE_NAME;
+  const fullTitle = !cleanTitle ? SITE_NAME : brandSuffix ? `${cleanTitle} | ${SITE_NAME}` : cleanTitle;
   const fullDescription =
     description ||
     'Elipse Studio delivers premium 3D rendering, walkthrough animation, interactive configurators, and AR/VR experiences for global developers and brands.';

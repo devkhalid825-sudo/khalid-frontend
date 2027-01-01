@@ -7,7 +7,7 @@ import UKProductVisualisationPage from '@/components/uk/UkProductVisualisationPa
 
 const meta = {
   title: '3D Product Visualisation Services in the UK',
-  description: 'Photorealistic 3D product visualisation services for UK e-commerce brands, manufacturers, and DTC companies. Hero renders, 360-degree views, lifestyle shots, and exploded assemblies from Elipse Studio.',
+  description: '3D product visualisation for UK e-commerce brands and manufacturers: hero renders, 360-degree views, lifestyle shots, and exploded assemblies.',
   keywords: '3d product visualisation uk, 3d product rendering uk, product visualisation services uk, e-commerce 3d rendering uk, photorealistic product rendering, 3d product viz london',
   ogImage: getServiceOgImage('3d-product-visualization'),
   schemaType: 'Service',

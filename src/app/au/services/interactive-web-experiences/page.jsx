@@ -7,7 +7,8 @@ import AuInteractiveWebExperiencesPage from '@/components/au/AuInteractiveWebExp
 
 const meta = {
   title: 'Interactive Web Experiences Services in Australia',
-  description: 'WebGL-powered interactive experiences, 3D landing pages, and immersive brand microsites for Australian digital campaigns. GSAP, Three.js, and Unreal Pixel Streaming — from Elipse Studio.',
+  seoTitle: 'Interactive Web Experiences Australia',
+  description: 'WebGL interactive experiences, 3D landing pages, and brand microsites for Australian campaigns. GSAP, Three.js, and Unreal Pixel Streaming.',
   keywords: 'interactive web experiences australia, webgl development australia, 3d website australia, immersive microsite australia, three.js developer australia, pixel streaming australia',
   ogImage: getServiceOgImage('interactive-web-experiences'),
   schemaType: 'Service',
@@ -40,7 +41,7 @@ function buildSchemas() {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: meta.title,
+    title: meta.seoTitle || meta.title,
     description: meta.description,
     canonical: `${SITE_URL}/au/services/interactive-web-experiences`,
     keywords: meta.keywords,

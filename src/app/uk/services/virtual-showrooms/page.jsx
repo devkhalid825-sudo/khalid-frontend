@@ -7,7 +7,8 @@ import UkVirtualShowroomsPage from '@/components/uk/UkVirtualShowroomsPage';
 
 const meta = {
   title: 'Virtual Showroom & Digital Twin Services in the UK',
-  description: 'Interactive 3D virtual showrooms and digital twins for UK manufacturers, property developers, and retail brands. Browser-accessible, 24/7 immersive environments from Elipse Studio.',
+  seoTitle: 'Virtual Showrooms & Digital Twins in the UK',
+  description: 'Interactive 3D virtual showrooms and digital twins for UK manufacturers, developers, and retail brands. Browser accessible and open 24/7.',
   keywords: 'virtual showroom uk, digital twin uk, 3d virtual showroom london, online showroom development uk, digital twin development uk',
   ogImage: getServiceOgImage('virtual-showrooms-digital-twins'),
   schemaType: 'Service',
@@ -44,7 +45,7 @@ function buildSchemas() {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: meta.title,
+    title: meta.seoTitle || meta.title,
     description: meta.description,
     canonical: `${SITE_URL}/uk/services/virtual-showrooms`,
     keywords: meta.keywords,

@@ -7,7 +7,8 @@ import AuArchitecturalVisualisationPage from '@/components/au/AuArchitecturalVis
 
 const meta = {
   title: 'Architectural Visualisation Services Australia | 3D Renders & Walkthroughs',
-  description: 'Photoreal architectural visualisation for Australian property developers and architects — 3D renders, walkthroughs & VR tours. Sydney, Melbourne, Brisbane. AUD pricing. Free estimate.',
+  seoTitle: 'Architectural Visualisation Australia',
+  description: 'Photoreal architectural visualisation for Australian developers and architects: 3D renders, walkthroughs, and VR tours in Sydney, Melbourne, and Brisbane.',
   keywords: 'architectural visualisation australia, cgi renders australia, 3d architectural rendering australia, planning application visuals australia, property visualisation sydney, arch viz australia',
   ogImage: getServiceOgImage('architectural-visualization'),
   schemaType: 'Service',
@@ -40,7 +41,7 @@ function buildSchemas() {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: meta.title,
+    title: meta.seoTitle || meta.title,
     description: meta.description,
     canonical: `${SITE_URL}/au/services/architectural-visualisation`,
     keywords: meta.keywords,

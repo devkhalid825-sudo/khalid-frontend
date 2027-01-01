@@ -7,6 +7,7 @@ import UsInteractiveWebExperiencesPage from '@/components/us/UsInteractiveWebExp
 
 const meta = {
   title: 'Interactive Web Experiences Services in the USA',
+  seoTitle: 'Interactive Web Experiences in the USA',
   description: 'WebGL-powered 3D landing pages, scroll-driven storytelling, and immersive microsites for US digital campaigns, delivered from Elipse Studio Illinois.',
   keywords: 'interactive web experiences usa, webgl development illinois, 3d landing page usa, three.js development usa, unreal pixel streaming usa',
   ogImage: getServiceOgImage('interactive-web-experiences'),
@@ -40,7 +41,7 @@ function buildSchemas() {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: meta.title,
+    title: meta.seoTitle || meta.title,
     description: meta.description,
     canonical: `${SITE_URL}/us/services/interactive-web-experiences`,
     keywords: meta.keywords,

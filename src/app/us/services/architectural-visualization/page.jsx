@@ -7,6 +7,7 @@ import UsArchitecturalVisualizationPage from '@/components/us/UsArchitecturalVis
 
 const meta = {
   title: 'Architectural Visualization Services in the USA',
+  seoTitle: 'Architectural Visualization Services USA',
   description: 'Photoreal exterior and interior CGI, walkthroughs, and entitlement visuals for US property developers and architects. Delivered from Elipse Studio Illinois.',
   keywords: 'architectural visualization usa, arch vis illinois, 3d rendering for developers usa, entitlement visuals usa, architectural cgi usa',
   ogImage: getServiceOgImage('architectural-visualization'),
@@ -40,7 +41,7 @@ function buildSchemas() {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: meta.title,
+    title: meta.seoTitle || meta.title,
     description: meta.description,
     canonical: `${SITE_URL}/us/services/architectural-visualization`,
     keywords: meta.keywords,

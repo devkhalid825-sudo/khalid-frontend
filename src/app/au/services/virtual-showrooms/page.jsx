@@ -7,7 +7,8 @@ import AuVirtualShowroomsPage from '@/components/au/AuVirtualShowroomsPage';
 
 const meta = {
   title: 'Virtual Showroom & Digital Twin Services in Australia',
-  description: 'Interactive 3D virtual showrooms and digital twins for Australian manufacturers, property developers, and retail brands. Browser-accessible, 24/7 immersive environments from Elipse Studio.',
+  seoTitle: 'Virtual Showrooms & Digital Twins Australia',
+  description: 'Interactive 3D virtual showrooms and digital twins for Australian manufacturers, developers, and retailers. Browser accessible and open 24/7.',
   keywords: 'virtual showroom australia, digital twin australia, 3d virtual showroom sydney, online showroom development australia, digital twin development australia',
   ogImage: getServiceOgImage('virtual-showrooms-digital-twins'),
   schemaType: 'Service',
@@ -40,7 +41,7 @@ function buildSchemas() {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: meta.title,
+    title: meta.seoTitle || meta.title,
     description: meta.description,
     canonical: `${SITE_URL}/au/services/virtual-showrooms`,
     keywords: meta.keywords,

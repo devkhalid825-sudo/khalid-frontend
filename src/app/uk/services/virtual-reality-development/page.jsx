@@ -7,7 +7,8 @@ import UkVirtualRealityDevelopmentPage from '@/components/uk/UkVirtualRealityDev
 
 const meta = {
   title: 'Virtual Reality (VR) Development Services in the UK',
-  description: 'Custom VR development for UK enterprise training, product demos, property walkthroughs, and virtual showrooms. Meta Quest, PC VR, and WebVR from Elipse Studio London.',
+  seoTitle: 'VR Development Services in the UK',
+  description: 'Custom VR development for UK enterprise training, product demos, property walkthroughs, and virtual showrooms. Meta Quest and PC VR from Elipse Studio.',
   keywords: 'vr development uk, virtual reality development london, vr training uk, meta quest development uk, vr app development uk',
   ogImage: getServiceOgImage('vr-development'),
   schemaType: 'Service',
@@ -44,7 +45,7 @@ function buildSchemas() {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: meta.title,
+    title: meta.seoTitle || meta.title,
     description: meta.description,
     canonical: `${SITE_URL}/uk/services/virtual-reality-development`,
     keywords: meta.keywords,

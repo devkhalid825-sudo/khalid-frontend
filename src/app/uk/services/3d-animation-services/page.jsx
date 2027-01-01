@@ -7,7 +7,7 @@ import UKAnimationPage from '@/components/uk/UkAnimationPage';
 
 const meta = {
   title: '3D Animation Services in the UK',
-  description: 'Cinematic 3D animation and motion graphics services for UK brands and enterprises. Architectural walkthroughs, product animation, explainer videos, and character work from Elipse Studio.',
+  description: 'Cinematic 3D animation and motion graphics for UK brands: architectural walkthroughs, product animation, explainer videos, and character work.',
   keywords: '3d animation services uk, 3d animation company uk, motion graphics uk, product animation uk, architectural animation uk, explainer video uk, 3d animation london',
   ogImage: getServiceOgImage('3d-animation'),
   schemaType: 'Service',

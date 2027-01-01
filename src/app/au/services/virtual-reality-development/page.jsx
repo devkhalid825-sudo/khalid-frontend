@@ -7,7 +7,8 @@ import AuVirtualRealityDevelopmentPage from '@/components/au/AuVirtualRealityDev
 
 const meta = {
   title: 'VR Development Australia | Virtual Reality Studio',
-  description: 'Custom VR development for Australian brands — training simulations, property walkthroughs & product demos. Meta Quest & WebVR. Sydney & Melbourne. AUD pricing. Free estimate.',
+  seoTitle: 'VR Development Studio Australia',
+  description: 'Custom VR development for Australian brands: training simulations, property walkthroughs, and product demos. Meta Quest and WebVR in Sydney and Melbourne.',
   keywords: 'vr development australia, virtual reality development sydney, vr training australia, meta quest development australia, vr app development australia',
   ogImage: getServiceOgImage('vr-development'),
   schemaType: 'Service',
@@ -40,7 +41,7 @@ function buildSchemas() {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: meta.title,
+    title: meta.seoTitle || meta.title,
     description: meta.description,
     canonical: `${SITE_URL}/au/services/virtual-reality-development`,
     keywords: meta.keywords,

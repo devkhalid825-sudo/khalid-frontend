@@ -7,7 +7,8 @@ import UkArchitecturalVisualisationPage from '@/components/uk/UkArchitecturalVis
 
 const meta = {
   title: 'Architectural Visualisation Services in the UK',
-  description: 'Photorealistic architectural visualisation for UK property developers, architects, and construction firms. Exterior renders, interior CGI, walkthrough animation, and planning application visuals from Elipse Studio.',
+  seoTitle: 'Architectural Visualisation Services UK',
+  description: 'Photorealistic architectural visualisation for UK developers, architects, and construction firms: exterior renders, interior CGI, and planning visuals.',
   keywords: 'architectural visualisation uk, cgi renders uk, 3d architectural rendering uk, planning application visuals uk, property visualisation london, arch viz uk',
   ogImage: getServiceOgImage('architectural-visualization'),
   schemaType: 'Service',
@@ -44,7 +45,7 @@ function buildSchemas() {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: meta.title,
+    title: meta.seoTitle || meta.title,
     description: meta.description,
     canonical: `${SITE_URL}/uk/services/architectural-visualisation`,
     keywords: meta.keywords,

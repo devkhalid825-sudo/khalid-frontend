@@ -154,21 +154,21 @@ const staticArticleMetadata = {
   },
   'interactive-3d-product-visuals-vs-traditional-studio-photography-2027': {
     title: "Interactive 3D Product Visuals vs Studio Photography: 2027 Cost & ROI Guide | Elipse Studio",
-    description: 'Studio photography vs interactive 3D product visuals for ecommerce: per-image costs, variant multiplication, WebGL viewer pricing, conversion and return data, and a framework for choosing by catalog size.',
+    description: 'Studio photography vs interactive 3D product visuals for ecommerce: per image costs, variant scale, WebGL viewer pricing, and choosing by catalog size.',
     keywords: ['3d product photography vs studio shoot', 'threejs 3d product viewer ecommerce', 'interactive 3d product visuals', 'replace product photography with 3d', 'Elipse Studio', 'Bilal Lania'],
     canonical: `${SITE_URL}/blog/interactive-3d-product-visuals-vs-traditional-studio-photography-2027`,
     ogImage: `${SITE_URL}/assets/About-page/towel.webp`,
   },
   '3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027': {
     title: '3D Product Configurator Pricing in 2027: WebGL vs Unreal Engine 5 | Elipse Studio',
-    description: 'What a custom 3D product configurator really costs in 2027. We compare a WebGL build against Unreal Engine 5 Pixel Streaming over 10,000 monthly sessions, with hosting fees, 12-month total cost of ownership, and a fixed-milestone pilot.',
+    description: 'What a custom 3D configurator costs in 2027. We compare WebGL and Unreal Engine 5 Pixel Streaming at 10,000 monthly sessions, with hosting and TCO.',
     keywords: ['3d configurator pricing', 'webgl vs unreal engine 5 configurator', 'custom 3d product configurator cost', 'pixel streaming vs threejs roi', 'Elipse Studio', 'Bilal Lania'],
     canonical: `${SITE_URL}/blog/3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027`,
     ogImage: `${SITE_URL}/assets/blog/volvo-s90-ue5-hero.webp`,
   },
   '3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027': {
     title: '3D Interactive Showrooms and Trade Show Kiosks for Manufacturing and Aerospace Brands: Offline Builds vs Cloud Streaming (2027 Guide) | Elipse Studio',
-    description: 'Commercial architecture guide for manufacturing marketing directors, aerospace product leads, and trade show managers planning booth experiences. Covers offline UE5 kiosk builds vs Pixel Streaming, 4K attract-loop UI design, QR lead capture and CRM integration, and unified asset reuse across booths, sales laptops, and WebGL.',
+    description: 'Guide for manufacturing and aerospace teams planning booth experiences: offline UE5 kiosk builds vs Pixel Streaming, lead capture, and CRM integration.',
     keywords: [
       'interactive 3d trade show kiosk',
       'manufacturing 3d showroom offline',
@@ -182,7 +182,7 @@ const staticArticleMetadata = {
   },
   '3d-configurator-lead-generation-progressive-scoping-funnels-2027': {
     title: '3D Configurator Lead Generation & Progressive Scoping Funnels: Turning Interactive 3D Views Into Booked Calls (2027 Guide) | Elipse Studio',
-    description: 'A 2027 guide for B2B manufacturers, custom vehicle builders, and property developers on converting high-engagement WebGL and UE5 Pixel Streaming 3D configurator sessions into booked calls using sticky scoping CTAs, three-tap progressive funnels, automated build summaries, and GA4 event tracking.',
+    description: 'How to turn high-engagement WebGL and UE5 Pixel Streaming configurator sessions into booked calls with sticky CTAs, three-tap funnels, and GA4 tracking.',
     keywords: [
       '3d configurator lead generation',
       'progressive scoping funnel',
@@ -198,7 +198,7 @@ const staticArticleMetadata = {
   },
   'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027': {
     title: 'Gaussian Splatting vs Traditional 3D Modeling for Real Estate and Construction Site Twins (2027 Guide) | Elipse Studio',
-    description: 'Technical and commercial buyer guide comparing drone-captured 3D Gaussian Splatting against traditional 3D modeling in Unreal Engine 5 for property developers, contractors and archviz teams. Covers cloud vs local splatting, hybrid UE5 workflows, stakeholder delivery and site-type scoping.',
+    description: 'Compare drone captured 3D Gaussian Splatting with traditional 3D modeling in Unreal Engine 5 for developers, contractors, and archviz teams.',
     keywords: [
       'gaussian splatting real estate 3d',
       '3dgs vs photogrammetry archviz',
@@ -212,7 +212,7 @@ const staticArticleMetadata = {
   },
   'unreal-engine-virtual-tour-vs-matterport-off-plan-real-estate-2026': {
     title: 'Interactive 3D Virtual Tours vs Matterport for Luxury Real Estate & Off-Plan Pre-Sales (2026 Comparison Guide) | Elipse Studio',
-    description: 'Unreal Engine 5 real-time walkthroughs vs Matterport 360 scans: which technology sells off-plan penthouses and masterplanned communities before groundbreaking? Covers 6DOF, material swapping, Meta Quest home delivery and PAK streaming.',
+    description: 'Unreal Engine 5 walkthroughs vs Matterport 360 scans: which sells off-plan penthouses and communities before groundbreaking? Covers material swaps and VR.',
     keywords: [
       'unreal engine virtual tour vs matterport',
       'off plan real estate 3d walkthrough',
@@ -227,7 +227,7 @@ const staticArticleMetadata = {
   },
   'mixed-reality-passthrough-multi-user-vr-training-trade-energy-2026': {
     title: 'Mixed Reality Passthrough & Multi-User VR Training for Trade & Energy Workforce Upskilling (2026 Enterprise Guide) | Elipse Studio',
-    description: 'How Meta Quest 3 MR passthrough and multi-user Unreal Engine 5 labs let utility and trade workforces practice LOTO, switchgear isolation, and arc-flash procedures without risk to people or hardware, with verified PwC, EPRI, and OSHA/Eaton cost data.',
+    description: 'How Meta Quest 3 passthrough and multi-user Unreal Engine 5 labs let trade and energy workforces practice safety procedures without risk to people.',
     keywords: [
       'mixed reality vr training',
       'meta quest 3 passthrough training',
@@ -242,7 +242,7 @@ const staticArticleMetadata = {
   },
   'custom-headwear-teamwear-3d-configurator-playcanvas-2026': {
     title: '3D Configurators for Custom Apparel, Headwear & Teamwear | Elipse Studio',
-    description: 'How Elipse Studio builds PlayCanvas WebGL 3D apparel and cap configurators with 3ds Max baked lighting, metallic embroidery shaders, dual desktop/mobile builds, and live zone pricing.',
+    description: 'How Elipse Studio builds PlayCanvas WebGL apparel and cap configurators with baked lighting, embroidery shaders, dual builds, and live pricing.',
     keywords: [
       '3d apparel configurator webgl',
       'custom hat 3d builder playcanvas',
@@ -255,7 +255,7 @@ const staticArticleMetadata = {
   },
   'cross-platform-vr-architecture-runtime-pak-streaming-quest-3-2026': {
     title: 'Cross-Platform VR Architecture & Runtime PAK Streaming on Quest 3 | Elipse Studio',
-    description: 'How Elipse Studio ships a ~480 MB Unreal Engine 5.6 base shell to Meta Quest 3, streams property PAK files in under 5 minutes, and connects VR buyers with Windows PC architects at 72 to 90 FPS.',
+    description: 'How Elipse Studio ships an Unreal Engine 5.6 base shell to Meta Quest 3, streams property PAK files in minutes, and connects VR buyers with PC architects.',
     keywords: [
       'unreal engine 5 vr architecture',
       'meta quest 3 runtime pak streaming',
@@ -268,7 +268,7 @@ const staticArticleMetadata = {
   },
   'ue5-webgl-automotive-configurators-dealerships-restomod-2027': {
     title: 'Unreal Engine 5 and WebGL Automotive Configurators for Dealerships and Restomod Builders: Paint Shaders, Trim Bundles and Studio Lighting (2027 Guide) | Elipse Studio',
-    description: 'Compare PlayCanvas WebGL and UE5 Pixel Streaming for automotive configurators: metallic paint shaders, carbon weave, interior cockpit views, rule validation and CRM integration for dealerships and restomod builders in the US, UK and Australia.',
+    description: 'Compare PlayCanvas WebGL and UE5 Pixel Streaming for automotive configurators: paint shaders, interior views, rule validation, and CRM integration.',
     keywords: [
       'automotive 3d configurator unreal engine',
       'restomod car 3d builder',
@@ -281,7 +281,7 @@ const staticArticleMetadata = {
   },
   'custom-door-millwork-window-3d-configurator-2026': {
     title: '3D Configurators for Luxury Doors, Architectural Millwork and Custom Windows (2027 Guide) | Elipse Studio',
-    description: 'Wood grain PBR, hardware and dealer quotes: how to build a WebGL 3D configurator for luxury doors, architectural millwork and custom windows, with parametric rules, mobile performance targets and HubSpot quote workflow.',
+    description: 'How to build a WebGL 3D configurator for luxury doors, millwork, and custom windows: wood grain PBR, parametric rules, mobile targets, and quote workflow.',
     keywords: [
       'custom door 3d configurator',
       'architectural millwork 3d builder',
@@ -296,7 +296,7 @@ const staticArticleMetadata = {
   },
   'industrial-equipment-hardware-3d-configurator-2026': {
     title: 'Industrial Equipment & Hardware 3D Configurators: Exploded CAD Views, Technical Specs & Field Sales ROI (2026 Guide)',
-    description: 'How B2B machinery and heavy equipment manufacturers replace costly physical demo units with exploded CAD views, SolidWorks-to-WebGL optimisation, offline PWA field tools, and HubSpot/Salesforce CPQ integration.',
+    description: 'How machinery and heavy equipment makers replace physical demo units with exploded CAD views, WebGL optimization, offline field tools, and CPQ integration.',
     keywords: [
       'industrial equipment 3d configurator',
       'exploded cad view webgl',
@@ -343,7 +343,7 @@ const staticArticleMetadata = {
   },
   'boat-yacht-3d-configurator-marine-2026': {
     title: 'Interactive 3D Boat, Yacht & Marine Configurators: Hull Finishes, Cabin Layouts & Dealer Quoting (2026 Guide)',
-    description: 'PlayCanvas WebGL vs Unreal Engine 5 Pixel Streaming for marine OEMs, custom builders and dealerships: gelcoat and teak shaders, HubSpot dealer quoting, PDF build sheets and a 6–10 week rollout from CAD to live configurator.',
+    description: 'PlayCanvas WebGL vs Unreal Engine 5 Pixel Streaming for marine builders and dealers: gelcoat and teak shaders, dealer quoting, and a 6 to 10 week rollout.',
     keywords: [
       'boat 3d configurator',
       'yacht 3d visualizer webgl',
@@ -360,7 +360,7 @@ const staticArticleMetadata = {
   },
   'enterprise-3d-configurator-usa-uk-australia-2026': {
     title: 'Interactive 3D Configurators for US, UK & Australian Enterprise Brands: WebGL vs Unreal Engine 5, Latency & ROI (2026 Guide)',
-    description: 'PlayCanvas WebGL vs Unreal Engine 5 Pixel Streaming for enterprise buyers in the US, UK and Australia: latency, infrastructure cost, Shopify Plus / HubSpot / SAP integration, a 36-month custom vs SaaS TCO model and an 8-week sprint plan.',
+    description: 'PlayCanvas WebGL vs Unreal Engine 5 Pixel Streaming for enterprise buyers in the US, UK, and Australia: latency, infrastructure cost, and a 36 month TCO.',
     keywords: [
       'enterprise 3d configurator usa uk australia',
       'webgl vs pixel streaming enterprise',
@@ -377,7 +377,7 @@ const staticArticleMetadata = {
   },
   'campervan-3d-configurator': {
     title: '3D Campervan & Overland Interior Configurators: Layout Builders, Modular Bundles & Asset Scoping (2026 Guide)',
-    description: 'How custom van upfitters and overland vehicle builders can deploy real-time 3D interior configurators with collision-free layout logic, modular electrical bundles, and CRM build-sheet handoff. Full 2026 technical and commercial guide.',
+    description: 'How van upfitters and overland builders deploy real-time 3D interior configurators with layout logic, modular bundles, and CRM build sheet handoff.',
     keywords: [
       'campervan 3d configurator',
       'sprinter van interior 3d builder',
@@ -393,7 +393,7 @@ const staticArticleMetadata = {
   },
   'unreal-engine-pixel-streaming-vs-standalone-build': {
     title: 'Unreal Engine Pixel Streaming vs Standalone Build: Trade Show & Enterprise Delivery Guide (2026)',
-    description: 'Cloud pixel streaming or standalone .exe / Mac builds for UE5? Venue Wi-Fi limits, air-gapped and training use cases, cloud GPU vs hardware break-even, and the one-codebase hybrid model — with French Bee, Bean Trailer and an internal Volvo S90 UE5 benchmark.',
+    description: 'Pixel streaming or standalone UE5 builds? Venue Wi-Fi limits, air-gapped use, cloud GPU vs hardware break-even, and a one-codebase hybrid model.',
     keywords: [
       'unreal engine pixel streaming vs standalone build',
       'trade show 3d configurator offline',
@@ -407,7 +407,7 @@ const staticArticleMetadata = {
   },
   '3d-configurator-ip-ownership-saas-tco': {
     title: '3D Configurator IP Ownership vs SaaS Licensing: 3-Year TCO Guide (2026)',
-    description: 'A CTO guide to 3D configurator IP ownership: a 36-month TCO model comparing custom WebGL builds with SaaS licensing, break-even timing, asset portability, hosting costs and a 5-clause procurement checklist.',
+    description: 'A CTO guide to 3D configurator IP ownership: 36 month TCO of custom WebGL vs SaaS licensing, break-even timing, asset portability, and procurement checks.',
     keywords: [
       '3d configurator ip ownership',
       'custom webgl vs saas tco',
@@ -421,7 +421,7 @@ const staticArticleMetadata = {
   },
   'golf-cart-3d-configurator-lsv': {
     title: 'Golf Cart & LSV 3D Web Configurators: Drive 40% Higher Dealership Quoting Volume (2026)',
-    description: 'How a PlayCanvas/WebGL golf cart 3D configurator with real-time component swapping, five chassis platforms and a dealer CPQ portal lifted dealer quoting volume by 40% — plus the WooCommerce to headless migration path.',
+    description: 'How a PlayCanvas WebGL golf cart configurator with real-time component swapping and a dealer CPQ portal improves dealer quoting, plus a migration path.',
     keywords: [
       'golf cart 3d configurator',
       'lsv 3d customizer',
@@ -437,7 +437,7 @@ const staticArticleMetadata = {
   },
   'interactive-3d-virtual-tours-vs-360-video-luxury-real-estate-2026': {
     title: 'Interactive 3D Virtual Tours vs 360 Video for Luxury Real Estate (2026 Guide)',
-    description: 'Why UE5 real-time walkthroughs close international off-plan buyers better than 360 video: live finish swaps, time-of-day lighting, VR, kiosk and Pixel Streaming, plus ROI vs a physical sales suite.',
+    description: 'Why UE5 real-time walkthroughs close off-plan buyers better than 360 video: live finish swaps, time-of-day lighting, VR, and Pixel Streaming.',
     keywords: [
       'interactive 3d virtual tour real estate',
       '360 virtual tour vs 3d walkthrough',
@@ -453,7 +453,7 @@ const staticArticleMetadata = {
   },
   '3d-anamorphic-billboard-production': {
     title: 'Commercial 3D Anamorphic Billboard Production: Naked-Eye 3D LED Campaigns for Times Square, Piccadilly & Dubai | Elipse Studio',
-    description: '2026 technical production guide to 3D anamorphic billboards: sweet-spot optics, curved LED architecture, 8K–16K render pipeline, genlock playback, media vs production costs, and viral earned-media benchmarks.',
+    description: '2026 production guide to 3D anamorphic billboards: sweet spot optics, curved LED architecture, render pipeline, genlock playback, and cost benchmarks.',
     keywords: [
       '3d anamorphic billboard production',
       'naked eye 3d led screen cost',
@@ -468,7 +468,7 @@ const staticArticleMetadata = {
   },
   'custom-3d-configurator-vs-saas-platform-enterprise-2026': {
     title: 'Custom 3D Configurator vs SaaS Platform: Why Enterprise Brands Outgrow Turnkey SaaS | Elipse Studio',
-    description: 'Why enterprise brands outgrow SaaS configurators like Cylindo, Threekit and Zakeke: render fidelity, parametric geometry, CPQ integration, mobile performance, asset ownership and per-session pricing — plus migration signals, cost, timelines and ROI.',
+    description: 'Why enterprise brands outgrow SaaS configurators like Cylindo, Threekit, and Zakeke: render fidelity, CPQ integration, ownership, and session pricing.',
     keywords: [
       'custom 3d configurator vs saas',
       'custom product configurator development',
@@ -494,7 +494,7 @@ const staticArticleMetadata = {
   },
   'unreal-engine-5-cloud-pixel-streaming-automotive-configurators-2026': {
     title: 'What Is Unreal Engine 5 Cloud Pixel Streaming for Automotive Configurators? | Elipse Studio',
-    description: 'How UE5.5 Cloud Pixel Streaming delivers hardware ray-traced, photorealistic automotive configurators to any device. WebGL vs pixel streaming, Nanite tessellation, showroom iPad deployment, latency, and production requirements for OEMs in 2026.',
+    description: 'How UE5.5 Cloud Pixel Streaming delivers ray traced automotive configurators to any device: WebGL vs streaming, latency, and production needs for OEMs.',
     keywords: [
       'unreal engine 5 pixel streaming automotive',
       'cloud pixel streaming car configurator',
@@ -519,7 +519,7 @@ const staticArticleMetadata = {
   },
   'enterprise-3d-configurator-development-webgl-threejs-playcanvas-vs-pixel-streaming-2026': {
     title: 'Enterprise 3D Configurator Development: WebGL, PlayCanvas and Three.js vs Cloud Pixel Streaming — The 2026 CTO Decision Matrix | Elipse Studio',
-    description: 'Should your enterprise 3D configurator render browser-native or stream via cloud GPUs? Complete architectural evaluation: Three.js and PlayCanvas vs UE5 Pixel Streaming. Memory budgets, Draco/KTX2 optimization, Shopify Cart Transform API, and 3-year TCO.',
+    description: 'Browser native or cloud GPU streaming for your enterprise 3D configurator? Three.js and PlayCanvas vs UE5 Pixel Streaming, memory budgets, and 3 year TCO.',
     keywords: [
       'enterprise 3d configurator development',
       'webgl vs pixel streaming',
@@ -581,7 +581,7 @@ const staticArticleMetadata = {
   },
   '3d-anamorphic-billboards-forced-perspective-production-pipeline-2026': {
     title: 'High-Fidelity 3D Anamorphic Billboards: Creative Storyboarding, Forced-Perspective Mathematics & Production Pipeline in 2026 | Elipse Studio',
-    description: 'How we engineered the Rooh Afza 90° corner LED anamorphic billboard. Forced-perspective sweet spot geometry, pedestrian timing maps, 180GB Houdini FLIP fluid simulations, and 6,500+ nits outdoor daylight calibration.',
+    description: 'How we engineered the Rooh Afza 90 degree corner LED anamorphic billboard: forced-perspective geometry, timing maps, Houdini simulations, and calibration.',
     keywords: [
       '3D anamorphic billboards',
       'naked eye 3d billboard production',
@@ -709,7 +709,7 @@ const staticArticleMetadata = {
   },
   'real-time-archviz-vr-luxury-real-estate-presales-2026': {
     title: 'Real-Time ArchViz & Spatial VR: How Luxury Real Estate Developers Presell Properties 6–12 Months Before Groundbreak | Elipse Studio',
-    description: 'A £4.2M unbuilt villa sold with zero show home visits. How developers use real-time WebGL walkthroughs, WebXR spatial VR, and material configurators to close off-plan sales 6–12 months before groundbreak.',
+    description: 'How developers use real-time walkthroughs, spatial VR, and material configurators to close off-plan sales months before groundbreaking.',
     keywords: [
       'real time archviz web',
       'architectural visualization vr',
@@ -724,7 +724,7 @@ const staticArticleMetadata = {
   },
   '3d-product-configurator-australia-2026': {
     title: '3D Product Configurators for Australian E-Commerce Brands (2026 Guide) | Elipse Studio',
-    description: 'How interactive WebGL 3D product configurators and WebAR are lifting conversions by 40% and reducing return rates across Australian retail, furniture, building materials, and Shopify Plus stores.',
+    description: 'How interactive 3D product configurators help Australian retail, furniture, building materials, and Shopify Plus stores lift conversions and cut returns.',
     keywords: [
       '3d product configurator australia',
       'interactive product configurator au',
@@ -755,7 +755,7 @@ const staticArticleMetadata = {
   },
   'automotive-3d-configurator-dealership-conversion-2026': {
     title: 'Automotive 3D Configurators: How Real-Time Car Visualizers Drive Dealership Foot Traffic and Online Reservations (2026 Benchmark) | Elipse Studio',
-    description: 'BMW, KIA. See how our dual-engine automotive configurator framework — browser WebGL for accessories and Unreal Engine 5 Pixel Streaming for full vehicle builds — increases lead generation by 40% and average invoice value by 28%.',
+    description: 'How a dual-engine automotive configurator, browser WebGL for accessories and UE5 Pixel Streaming for full builds, supports dealership lead generation.',
     keywords: [
       'automotive 3d configurator',
       'real-time car configurator web',
@@ -771,7 +771,7 @@ const staticArticleMetadata = {
   },
   '3d-architectural-visualisation-uk-property-developers-guide': {
     title: '3D Architectural Visualisation for UK Property Developers: The 2026 Guide | Elipse Studio',
-    description: 'UK property developers are using 3D architectural visualisation to sell off-plan units faster, win planning in conservation areas, and reduce buyer dropout. Costs, use cases, and how to brief a studio.',
+    description: 'How UK property developers use 3D architectural visualisation to sell off-plan faster, win planning in conservation areas, and cut buyer dropout.',
     keywords: [
       'architectural visualisation UK',
       '3d rendering UK property developers',
@@ -787,7 +787,7 @@ const staticArticleMetadata = {
   },
   'ar-product-visualization-ecommerce-brands-2026-guide': {
     title: 'AR Product Visualization for Ecommerce Brands: The 2026 Guide | Elipse Studio',
-    description: 'Your customers cannot touch your product online. AR product visualization solves that — letting buyers place, rotate, and inspect your product in their real space before buying. Here is how it works and what it costs.',
+    description: 'Customers cannot touch your product online. AR lets buyers place, rotate, and inspect it in their space. How it works and what it costs.',
     keywords: [
       'ar product visualization',
       'augmented reality product visualization',
@@ -803,7 +803,7 @@ const staticArticleMetadata = {
   },
   'interactive-3d-vs-cgi-production-pipeline-2026': {
     title: 'Cinematic CGI and Interactive 3D: Why High-Growth Brands Need a Unified Pipeline in 2026 | Elipse Studio',
-    description: 'Why leading brands no longer choose between CGI and interactive 3D. How building a unified 3D pipeline delivers 4K commercial visuals and web-native configurators from a single master asset.',
+    description: 'Why leading brands no longer choose between CGI and interactive 3D. One unified pipeline delivers 4K visuals and web configurators from a single asset.',
     keywords: [
       '3d product rendering services',
       'custom 3d product configurator development',
@@ -824,13 +824,13 @@ const staticArticleMetadata = {
   },
   'why-product-photography-budget-3d-rendering-2026': {
     title: 'Why Your Product Photography Budget Is Going to the Wrong Place in 2026 | Elipse Studio',
-    description: 'Most brands spend $2,000–$8,000 per product shoot on photos that can\'t be reused. Here\'s why 3D product rendering is a smarter long-term investment — and when photography still wins.',
+    description: 'Product shoots produce images that are hard to reuse. Why 3D product rendering is a smarter long-term investment, and when photography still wins.',
     keywords: ['product rendering services', '3d product rendering', 'product visualization', 'replace product photography 3d', 'Elipse Studio', 'Bilal Lania'],
     ogImage: `${SITE_URL}/assets/ElipseImages/projects/3D-rendering.webp`,
   },
   'virtual-showrooms-vs-physical-retail-2026-roi-guide': {
     title: 'Virtual Showrooms vs Physical Retail: 2026 Financial Case & ROI | Elipse Studio',
-    description: 'Why enterprise brands treat virtual showrooms as 365-day conversion hubs alongside trade shows. Hard financial benchmarks, WebGL architecture, and ROI breakdown.',
+    description: 'Why enterprise brands treat virtual showrooms as year round conversion hubs alongside trade shows: financial benchmarks, WebGL architecture, and ROI.',
     keywords: ['virtual showroom ROI', '3D commerce 2026', 'trade show vs virtual showroom', 'WebGL 3D configurator', 'Unreal Engine 5 showroom', 'enterprise 3D strategy', 'Elipse Studio', 'Bilal Lania'],
     ogImage: `${SITE_URL}/assets/ElipseImages/projects/elipse-artitecture.webp`,
   },
@@ -848,7 +848,7 @@ const staticArticleMetadata = {
   },
   'vfx-services-us-2026': {
     title: 'Anamorphic 3D Animation Services & LED Billboard Content USA (2026) | Elipse Studio',
-    description: 'Forced-perspective anamorphic 3D animation and LED billboard content for US brands. Product breakouts, full-scene environments & real-time OOH loops. Transparent USD pricing.',
+    description: 'Forced-perspective anamorphic 3D animation and LED billboard content for US brands: product breakouts, full-scene environments, and real-time OOH loops.',
     keywords: ['anamorphic animation USA', 'anamorphic 3D content', 'LED billboard animation', 'forced perspective animation', 'DOOH content USA', 'OOH advertising 3D', 'Elipse Studio'],
     ogImage: `${SITE_URL}/assets/About-page/QORDEN.webp`,
   },
@@ -860,7 +860,7 @@ const staticArticleMetadata = {
   },
   'leap-2026-wrap-up': {
     title: 'LEAP 2026 Wrap Up: Social Posts and In-Depth Insights | Bilal Lania',
-    description: 'Ground reality lessons from LEAP Riyadh for creative tech founders. 3D interactive configurators, enterprise VR, digital twins, and anamorphic 3D in Saudi Arabia.',
+    description: 'Ground reality lessons from LEAP Riyadh for creative tech founders: 3D configurators, enterprise VR, digital twins, and anamorphic 3D in Saudi Arabia.',
     keywords: ['LEAP 2026', 'LEAP Riyadh', '3D interactive configurators', 'enterprise VR AR', 'digital twins Saudi Arabia', 'anamorphic 3D', 'creative tech Saudi Arabia', 'Bilal Lania'],
     ogImage: `${SITE_URL}/assets/leap-2026/leap-hero.jpg`,
   },
@@ -872,7 +872,7 @@ const staticArticleMetadata = {
   },
   'unreal-engine-5-pixel-streaming-vs-webgl-2026': {
     title: 'Unreal Engine 5 Pixel Streaming vs WebGL: The Enterprise Decision Framework for Interactive 3D (2026) | Elipse Studio',
-    description: 'Every enterprise 3D project in 2026 reaches this architectural fork: client-side WebGL or UE5 cloud pixel streaming? AWS GPU costs, WebRTC latency budgets, and conversion benchmarks from BMW and an internal Volvo S90 UE5 benchmark.',
+    description: 'Client-side WebGL or UE5 cloud pixel streaming? The enterprise 3D fork: GPU costs, WebRTC latency budgets, and conversion benchmarks.',
     keywords: [
       'Unreal Engine 5 Pixel Streaming vs WebGL',
       'WebGL vs Unreal Engine 2026',
@@ -913,7 +913,7 @@ const staticArticleMetadata = {
   },
   'industrial-animation': {
     title: 'Industrial 3D Animation & Machinery Visualization | Elipse Studio',
-    description: 'Elipse Studio creates industrial 3D animations from CAD files — heavy machinery visualization, process simulations, and trade show reels for manufacturers in the US, UK, and GCC.',
+    description: 'Industrial 3D animation from CAD files: heavy machinery visualization, process simulations, and trade show reels for manufacturers in the US, UK, and GCC.',
     keywords: ['industrial animation', 'industrial 3D animation', 'machinery animation', 'engineering animation', 'manufacturing animation UK', 'CAD animation', 'mechanical animation', 'exploded view animation', 'B2B animation'],
     ogImage: `${SITE_URL}/assets/industrial-animation/industrial-hero.webp`,
   },
@@ -1679,20 +1679,51 @@ function apiArticleSchemas(slugStr, data) {
 // slug so every alias URL gets the same title. Only the <title>/og:title
 // change: slugs, H1s and the Article schema headline stay as they are.
 const SEO_TITLE_OVERRIDES = {
-  'industrial-equipment-hardware-3d-configurator-2026': 'Industrial Equipment 3D Configurators: Exploded CAD & ROI Guide (2026)',
-  'custom-3d-configurator-vs-saas-platform-enterprise-2026': 'Custom 3D Configurator vs SaaS: Why Enterprise Brands Switch (2026)',
-  'unreal-engine-5-cloud-pixel-streaming-automotive-configurators-2026': 'Unreal Engine 5 Pixel Streaming for Automotive Configurators: 2026 Guide',
-  'enterprise-3d-configurator-development-webgl-threejs-playcanvas-vs-pixel-streaming-2026': 'WebGL vs Unreal Pixel Streaming: Enterprise 3D Decision Guide 2026',
+  'industrial-equipment-hardware-3d-configurator-2026': 'Industrial Equipment 3D Configurators: Exploded CAD Guide',
+  'custom-3d-configurator-vs-saas-platform-enterprise-2026': 'Custom 3D Configurator vs SaaS: Why Enterprises Switch',
+  'unreal-engine-5-cloud-pixel-streaming-automotive-configurators-2026': 'UE5 Pixel Streaming for Automotive Configurators (2026)',
+  'enterprise-3d-configurator-development-webgl-threejs-playcanvas-vs-pixel-streaming-2026': 'WebGL vs Unreal Pixel Streaming: Enterprise 3D Guide',
   // Not "3D Anamorphic Billboard Production": /blog/3d-anamorphic-billboard-production
   // already targets that phrase, and two posts on one keyword compete.
-  '3d-anamorphic-billboards-forced-perspective-production-pipeline-2026': '3D Anamorphic Billboards: Storyboarding & Forced-Perspective Guide 2026',
+  '3d-anamorphic-billboards-forced-perspective-production-pipeline-2026': '3D Anamorphic Billboards: Forced-Perspective Pipeline',
   'commercial-cgi-vs-traditional-product-photography': 'CGI vs Product Photography: Why CPG Brands Switch to 3D (2026 Data)',
   'cad-to-webgl-enterprise-3d-optimization-pipeline-2026': 'CAD to WebGL Conversion: Sub-2MB 3D (2026)',
-  'virtual-showrooms-vs-physical-retail-2026-roi-guide': 'Virtual Showrooms vs Physical Retail: 2026 ROI & Strategy Guide',
-  'ai-powered-3d-product-visualization-workflow-ecommerce-2026': 'AI 3D Product Visualization Workflow for E-Commerce Brands 2026',
-  'real-time-archviz-vr-luxury-real-estate-presales-2026': 'Real-Time ArchViz & Spatial VR: How Developers Presell Off-Plan Properties (2026)',
+  'virtual-showrooms-vs-physical-retail-2026-roi-guide': 'Virtual Showrooms vs Physical Retail: 2026 ROI Guide',
+  'ai-powered-3d-product-visualization-workflow-ecommerce-2026': 'AI 3D Product Visualization Workflow for Ecommerce',
+  'real-time-archviz-vr-luxury-real-estate-presales-2026': 'Real-Time ArchViz and Spatial VR for Off-Plan Presales',
   'spatial-commerce-b2b-luxury-retail-2026-benchmark': 'Spatial Commerce for B2B & Luxury Retail: 2026 Conversion Benchmark Report',
   'webgl-vs-unreal-engine-3d-configurator': 'WebGL vs Unreal Engine 3D Configurator',
+  'industrial-animation': 'Industrial 3D Animation and Machinery Visualization',
+  '3d-product-configurator-pricing-webgl-vs-unreal-engine-5-2027': '3D Configurator Pricing 2027: WebGL vs Unreal Engine 5',
+  'interactive-3d-product-visuals-vs-traditional-studio-photography-2027': '3D Product Visuals vs Studio Photography: 2027 Cost Guide',
+  '3d-configurator-lead-generation-progressive-scoping-funnels-2027': '3D Configurator Lead Generation: Progressive Scoping Funnels',
+  '3d-trade-show-kiosk-manufacturing-aerospace-offline-builds-vs-cloud-streaming-2027': '3D Trade Show Kiosks: Offline Builds vs Cloud Streaming',
+  'gaussian-splatting-vs-3d-modeling-real-estate-construction-site-twins-2027': 'Gaussian Splatting vs 3D Modeling for Real Estate Twins',
+  'ue5-webgl-automotive-configurators-dealerships-restomod-2027': 'UE5 and WebGL Automotive Configurators for Dealerships',
+  'custom-door-millwork-window-3d-configurator-2026': '3D Configurators for Luxury Doors, Millwork & Windows',
+  'unreal-engine-virtual-tour-vs-matterport-off-plan-real-estate-2026': '3D Virtual Tours vs Matterport for Off-Plan Real Estate',
+  'custom-headwear-teamwear-3d-configurator-playcanvas-2026': '3D Configurators for Apparel, Headwear & Teamwear',
+  'cross-platform-vr-architecture-runtime-pak-streaming-quest-3-2026': 'Cross-Platform VR and Runtime PAK Streaming on Quest 3',
+  'mixed-reality-passthrough-multi-user-vr-training-trade-energy-2026': 'Mixed Reality Passthrough for Multi-User VR Training',
+  'boat-yacht-3d-configurator-marine-2026': '3D Boat and Yacht Configurators for Marine Builders',
+  'enterprise-3d-configurator-usa-uk-australia-2026': 'Enterprise 3D Configurators: WebGL vs Unreal Engine 5',
+  'campervan-3d-configurator': '3D Campervan and Overland Interior Configurators',
+  'unreal-engine-pixel-streaming-vs-standalone-build': 'Unreal Pixel Streaming vs Standalone Build: Which Fits?',
+  '3d-anamorphic-billboard-production': '3D Anamorphic Billboard Production for Naked-Eye LED',
+  '3d-configurator-ip-ownership-saas-tco': '3D Configurator IP Ownership vs SaaS: 3-Year TCO (2026)',
+  'interactive-3d-virtual-tours-vs-360-video-luxury-real-estate-2026': 'Interactive 3D Virtual Tours vs 360 Video for Real Estate',
+  'golf-cart-3d-configurator-lsv': 'Golf Cart and LSV 3D Web Configurators for Dealerships',
+  '3d-product-configurator-australia-2026': '3D Product Configurators for Australian Ecommerce Brands',
+  'automotive-3d-configurator-dealership-conversion-2026': 'Automotive 3D Configurators for Dealership Conversion',
+  '3d-architectural-visualisation-uk-property-developers-guide': '3D Architectural Visualisation for UK Developers: 2026',
+  'ar-product-visualization-ecommerce-brands-2026-guide': 'AR Product Visualization for Ecommerce Brands: 2026',
+  'interactive-3d-vs-cgi-production-pipeline-2026': 'Cinematic CGI and Interactive 3D: One Unified Pipeline',
+  'why-product-photography-budget-3d-rendering-2026': 'Why Your Product Photography Budget Is Misplaced in 2026',
+  'leap-2026-wrap-up': 'LEAP 2026 Wrap Up: Social Posts and In-Depth Insights',
+  'unreal-engine-5-pixel-streaming-vs-webgl-2026': 'Unreal Engine 5 Pixel Streaming vs WebGL: Decision Guide',
+  'interactive-web-experiences-au-2026': 'Interactive Web Experiences Australia: WebGL & 3D Sites',
+  'vfx-services-us-2026': 'Anamorphic 3D Animation and LED Billboard Content USA',
+  '3d-animation-services-uk-2026': '3D Animation Services UK: Commercial and Product CGI',
 };
 
 function seoTitleFor(canonicalUrl, fallback) {
@@ -1715,6 +1746,7 @@ export async function generateMetadata({ params }) {
       ogImage: meta.ogImage,
       keywords: meta.keywords,
       type: 'article',
+      brandSuffix: false,
     });
   }
 
@@ -1735,6 +1767,7 @@ export async function generateMetadata({ params }) {
     canonical: `${SITE_URL}/blog/${slugStr}`,
     ogImage: image,
     type: 'article',
+    brandSuffix: false,
   });
 }
 

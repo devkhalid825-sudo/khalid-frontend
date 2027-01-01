@@ -7,7 +7,8 @@ import AuProductConfiguratorsPage from '@/components/au/AuProductConfiguratorsPa
 
 const meta = {
   title: '3D Product Configurator Australia | Shopify & WooCommerce',
-  description: 'Custom 3D product configurators for Australian e-commerce brands — Shopify & WooCommerce native. Real-time WebGL. No app download. AUD + GST checkout. Free estimate.',
+  seoTitle: '3D Product Configurators Australia',
+  description: 'Custom 3D product configurators for Australian e-commerce brands, native to Shopify and WooCommerce. Real-time WebGL, no app download, AUD and GST.',
   keywords: '3d product configurator australia, web configurator australia, shopify 3d configurator, real-time product configurator australia, interactive 3d configurator sydney, woocommerce 3d configurator',
   ogImage: getServiceOgImage('3d-product-configurators'),
   schemaType: 'Service',
@@ -40,7 +41,7 @@ function buildSchemas() {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: meta.title,
+    title: meta.seoTitle || meta.title,
     description: meta.description,
     canonical: `${SITE_URL}/au/services/3d-product-configurators`,
     keywords: meta.keywords,

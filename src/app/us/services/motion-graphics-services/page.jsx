@@ -7,7 +7,7 @@ import UsMotionGraphicsPage from '@/components/us/UsMotionGraphicsPage';
 
 const meta = {
   title: 'Motion Graphics Services in the USA',
-  description: '2D/3D motion graphics, kinetic typography, animated explainers, and social ad creative for US brands — After Effects + Cinema 4D pipeline from Elipse Studio Illinois.',
+  description: '2D and 3D motion graphics, kinetic typography, animated explainers, and social ad creative for US brands, built with After Effects and Cinema 4D.',
   keywords: 'motion graphics services usa, motion design illinois, kinetic typography usa, social media ad creative usa, animated explainer video usa',
   ogImage: getServiceOgImage('creative-services'),
   schemaType: 'Service',

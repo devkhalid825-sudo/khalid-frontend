@@ -7,6 +7,7 @@ import UsVirtualShowroomsPage from '@/components/us/UsVirtualShowroomsPage';
 
 const meta = {
   title: 'Virtual Showrooms & Digital Twins Services in the USA',
+  seoTitle: 'Virtual Showrooms & Digital Twins USA',
   description: 'Browser-accessible 3D showrooms and digital twins for US manufacturers, developers, and retail brands, delivered from Elipse Studio Illinois.',
   keywords: 'virtual showroom usa, digital twin illinois, 3d showroom development usa, browser 3d showroom usa',
   ogImage: getServiceOgImage('virtual-showrooms-digital-twins'),
@@ -40,7 +41,7 @@ function buildSchemas() {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: meta.title,
+    title: meta.seoTitle || meta.title,
     description: meta.description,
     canonical: `${SITE_URL}/us/services/virtual-showrooms`,
     keywords: meta.keywords,

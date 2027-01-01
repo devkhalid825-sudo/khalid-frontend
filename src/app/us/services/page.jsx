@@ -56,9 +56,9 @@ const breadcrumb = {
 
 export function generateMetadata() {
   return buildMetadata({
-    title: 'Immersive 3D, AR & VR Services USA | Elipse Studio Illinois',
+    title: 'Immersive 3D, AR & VR Services USA',
     description:
-      "Elipse Studio is the USA's immersive studio for 3D product configurators, AR, VR, architectural visualization, 3D animation, motion graphics, VFX, virtual showrooms, and interactive web experiences — from one Illinois team.",
+      'Elipse Studio is an Illinois immersive studio for 3D product configurators, AR, VR, architectural visualization, 3D animation, motion graphics, and VFX.',
     canonical: `${SITE_URL}/us/services`,
     ogImage: HUB_OG_IMAGES.services,
     ...getRegionalSeoOptions('us', 'services-hub'),
